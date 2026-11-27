@@ -20,8 +20,9 @@ export const pages = [
   /* ---------------------------------------------------------------- services */
   {
     route: '/services/onboarding-kyc-audit/', kind: 'service', crumb: ['Services', '/services/'], name: 'Onboarding & KYC audit',
-    title: 'Fintech & KYC Onboarding UX Audit | Sebs UX Studio',
-    description: 'Find the exact screen where users leave your signup or ID verification flow. Drop-off map, prioritized fixes and a walkthrough call in 5 days.',
+    title: 'UX Audit Services for SaaS & Fintech Onboarding | Sebs UX Studio',
+    description: 'UX audit services for SaaS and fintech teams. We find the step where users quit, rank every fix by impact, and hand over a clear plan in 5 days. $990–$2,500.',
+    lastmod: '2026-11-27',
     eyebrow: 'Onboarding & KYC audit',
     h1: 'A UX audit for fintech <span class="hl">onboarding and KYC</span>',
     lede: 'I find the exact screen where users leave your signup or identity verification flow, and tell you what to fix first. You get a drop-off map, a prioritized fix list and a 30-minute walkthrough call. It takes about 5 days.',
@@ -33,7 +34,7 @@ export const pages = [
         ['Prioritized fix list', 'Each issue ranked by impact, with the screen marked and a fix you can ship.'],
         ['30-minute walkthrough', 'A call to go through the findings with your team and agree what to fix first.'],
       ] },
-      { type: 'prose', title: 'Why an audit before a redesign', html: '<p>Analytics shows where users leave. It does not show why. A drop at the ID upload step could mean a blurry camera view, a vague error, a long wait or a rejection that nobody explained.</p><p>The audit connects the two. I go through your flow screen by screen, line up what I find with your numbers, and rank the problems by how much they cost you. Then you know what to fix first, and what to leave alone.</p><p>I never ask you to remove a verification check. Compliance sets the floor. I make the steps around it clear, so people get through them.</p>' },
+      { type: 'prose', title: 'Why an audit before a redesign', html: '<p>Analytics shows where users leave. It does not show why. A drop at the ID upload step could mean a blurry camera view, a vague error, a long wait or a rejection that nobody explained.</p><p>The audit connects the two. I go through your flow screen by screen, line up what I find with your numbers, and rank the problems by how much they cost you. Then you know what to fix first, and what to leave alone.</p><p>I never ask you to remove a verification check. Compliance sets the floor. I make the steps around it clear, so people get through them.</p><p>New to audits? See <a href="/guides/what-is-a-ux-audit/">what a UX audit includes</a>.</p>' },
       { type: 'prose', title: 'How I review and rate the flow', html: `<p>I review every screen against established usability principles, for example visibility of system status, error prevention, and helping users recognize, diagnose and recover from errors. Each finding names the principle it breaks.</p><p>I rate each finding High, Medium or Low by how often the problem happens, how much it hurts and how long it lasts. That is how the fix list gets its order.</p>` },
       { type: 'list', title: 'What I review', items: ['Signup and account creation', 'Identity verification: document choice, ID upload, selfie or liveness check', 'Error messages and how users recover from them', 'Waiting and pending states', 'Rejections, and how they are explained'] },
       { type: 'prose', title: 'When you need more than a review', html: '<p>If the audit raises questions only users can answer, I can add usability tests with real people, or discovery research such as interviews before design starts. I scope these separately after the audit.</p>' },
@@ -391,13 +392,108 @@ export const pages = [
     ],
     related: [['Calendly gets onboarding right. Except one wall.', '/guides/calendly-onboarding-teardown/'], ['10 sign-up flows worth copying', '/guides/signup-flows-worth-copying/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
   },
+  {
+    route: '/guides/ux-audit-checklist-b2b-saas/', kind: 'guide', slug: 'ux-audit-checklist-b2b-saas', crumb: ['Guides', '/guides/'], name: 'B2B SaaS website UX audit checklist',
+    title: 'B2B SaaS Website UX Audit Checklist: 30 Checks | Sebs UX Studio',
+    description: 'A B2B SaaS website UX audit checklist: 30 checks across your homepage, pricing, sign-up, onboarding and errors, plus the 4 things to gather before you start.',
+    eyebrow: 'Guide · Checklist',
+    h1: 'B2B SaaS website UX audit checklist',
+    heroImg: ['/assets/guides/ux-audit-checklist-what-we-see.webp', 900, 1126, 'Before a UX audit: a test account and your numbers, so we see the product the way new users see it.'],
+    published: '2026-11-27', baLoc: 'guide', relatedLabel: 'Related guides',
+    blocks: [
+      { type: 'prose', html: `<p>Most UX audit checklists start with screens. This one starts before the screens, because a checklist without a goal turns into a list of opinions.</p><p>Use it on your own B2B SaaS website and product. It takes about an hour. You'll end with a short list of problems, ranked by how much they cost you.</p>` },
+      { type: 'prose', title: 'Before you start: gather 4 things', html: `<ol><li><strong>A test account.</strong> Sign up from the live site, as a new user would. Don't use your admin account.</li><li><strong>Your numbers.</strong> How many people start sign-up, and how many finish each step. No analytics? Watch 5 real people try it instead.</li><li><strong>One goal.</strong> One sentence: what does a good new user do in their first week? Every check below is judged against it.</li><li><strong>Your limits.</strong> What can't change: legal rules, verification checks, your tech stack. A fix your team can't build is no fix.</li></ol><figure class="cp-inline"><img src="/assets/guides/ux-audit-checklist-goal-limits.webp" width="900" height="1126" loading="lazy" decoding="async" alt="The goal and limits: so every fix points at one goal."></figure>` },
+      { type: 'check', title: '1. Homepage and message (6 checks)', items: [
+        `In 5 seconds, can a new visitor say what the product does and who it's for?`,
+        `Does the headline describe the customer's problem, not your features?`,
+        `Is there one main call to action, repeated, not three that compete?`,
+        `Does the page match the ad, post or email that brought people here?`,
+        `Is there proof near the top: a client logo, a number or a short quote you can stand behind?`,
+        `Is there a smaller first step than "Book a demo" for people who aren't ready?`,
+      ] },
+      { type: 'check', title: '2. Pricing page (5 checks)', items: [
+        `Can people find the price without talking to sales? If not, say why.`,
+        `Is it clear which plan fits which team?`,
+        `Are limits (seats, usage, features) written in plain words?`,
+        `Does each plan have one clear next step?`,
+        `Do the questions buyers ask on sales calls have answers on the page?`,
+      ] },
+      { type: 'check', title: '3. Sign-up (7 checks)', items: [
+        `Count every field before the first useful screen. Does each one need to be there now?`,
+        `Can people sign up with Google or Microsoft, if your buyers use them at work?`,
+        `Is the password rule shown before people type, not after they fail?`,
+        `Does email verification block people before they see any value? Could it wait?`,
+        `Is the progress clear: how many steps, and which one they're on?`,
+        `Does going back keep what people typed?`,
+        `Does it work at 375px wide on a phone?`,
+      ] },
+      { type: 'check', title: '4. Onboarding and first win (6 checks)', items: [
+        `What is the first win, the moment the product is useful? Can a new user reach it in one session?`,
+        `Is setup separated from value, or do people configure everything before seeing anything?`,
+        `Is there sample data or a template, so the first screen isn't empty?`,
+        `Does a product tour force people through it, or can they skip and come back?`,
+        `Are empty states telling people what to do next?`,
+        `If someone stops halfway, does anything bring them back (an email, a reminder)?`,
+      ] },
+      { type: 'check', title: '5. Errors and trust (6 checks)', items: [
+        `Does every error say what went wrong and what to do next?`,
+        `Do errors keep what the user already entered?`,
+        `When a check fails (payment, verification, import), is there another route?`,
+        `Is there a way to reach a person when stuck?`,
+        `Are security and data-use notes short and placed where people hesitate?`,
+        `Are loading and waiting states clear about how long it takes?`,
+      ] },
+      { type: 'prose', title: 'How to rank what you find', html: `<p>You'll find more problems than one sprint can fix. Score each one on two questions:</p><ol><li><strong>How much does it hurt?</strong> How many people hit it, and how many of them quit there.</li><li><strong>How long is the fix?</strong> Ask your developer: hours, days or weeks.</li></ol><p>Then put each issue on a simple grid.</p><figure class="cp-inline"><img src="/assets/guides/ux-audit-fix-first-grid.webp" width="900" height="1126" loading="lazy" decoding="async" alt="The Fix-First Grid: fix now, plan it, batch it, skip it."></figure><p>Start with the problems that hurt a lot and are fast to fix. The full redesign can wait.</p>` },
+      { type: 'prose', title: 'What this checklist can\'t tell you', html: `<p>A checklist finds common problems. It doesn't tell you <strong>which step</strong> loses the most people, or <strong>why</strong>. For that, you need your funnel numbers and real people using the product. That's the difference between a checklist and an audit.</p><p>If you want that done for you, a <a href="/guides/what-is-a-ux-audit/">UX audit</a> maps your flow, finds the step where users quit, and ranks the fixes. Every <a href="/services/onboarding-kyc-audit/">Sebs UX Studio audit</a> starts with the same 4 things listed above.</p>` },
+    ],
+    related: [['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
+  },
+  {
+    route: '/guides/what-is-a-ux-audit/', kind: 'guide', slug: 'what-is-a-ux-audit', crumb: ['Guides', '/guides/'], name: 'What is a UX audit? What you get, an example and the cost',
+    title: 'UX Audit: What It Includes, an Example and What It Costs | Sebs UX Studio',
+    description: 'What a UX audit is, what you get (with an example of a UX audit report), how fixes are ranked, how long it takes and what it costs. Plain answers from a UX audit service.',
+    eyebrow: 'Guide · UX audit',
+    h1: 'What is a UX audit? What you get, an example and the cost',
+    heroImg: ['/assets/guides/ux-audit-fix-first-grid.webp', 900, 1126, 'Every issue from a UX audit placed on a grid: fix now, plan it, batch it, skip it.'],
+    published: '2026-11-27', baLoc: 'guide', relatedLabel: 'Related guides',
+    blocks: [
+      { type: 'prose', html: `<p>A UX audit is a structured review of your product that finds where people struggle or quit, explains why, and ranks the fixes by impact.</p><p>It is not a redesign. It tells you <strong>what</strong> to fix and <strong>in what order</strong>, so the redesign (if you need one) goes to the right place.</p>` },
+      { type: 'prose', title: 'When a UX audit is worth it', html: `<ul><li>Sign-ups are coming in, but few people reach the first useful moment.</li><li>Your team disagrees about what to fix, and every meeting ends in opinions.</li><li>You're about to redesign and want to know which screens actually matter.</li><li>You built fast (or with AI tools) and the product works, but feels unclear.</li></ul><p>When it isn't worth it: if almost nobody reaches your product yet. Then the problem is traffic or positioning, not UX. A good audit tells you that up front.</p>` },
+      { type: 'prose', title: 'What we ask for before we start', html: `<ol><li>A test account and the live sign-up link.</li><li>Your numbers: how many people start and finish each step.</li><li>One goal: what a good new user does in week one.</li><li>Your limits: legal rules, verification checks, tech stack.</li></ol><p>No analytics is fine. We say so, and test with real users instead. The full list is in our <a href="/guides/ux-audit-checklist-b2b-saas/">B2B SaaS UX audit checklist</a>.</p>` },
+      { type: 'prose', title: 'What a UX audit includes', html: `<div class="cp-tbl cp-tbl-fit" tabindex="0" role="region" aria-label="What a UX audit includes (scrolls sideways on small screens)"><table><thead><tr><th>Part</th><th>What it is</th><th>What you get</th></tr></thead><tbody><tr><td>Flow-by-flow review</td><td>Every screen from first visit to first win, as a new user</td><td>Annotated screens, each issue pinned</td></tr><tr><td>Drop-off map</td><td>Where people leave, from your numbers or user tests</td><td>The one step losing the most people</td></tr><tr><td>Ranked fix list</td><td>Each issue scored on impact and effort</td><td>What to fix now, plan, batch or skip</td></tr><tr><td>Walkthrough call</td><td>30 minutes with your team</td><td>Questions answered, next steps agreed</td></tr></tbody></table></div>` },
+      { type: 'prose', title: 'An example of a UX audit finding', html: `<p>Here is what one finding looks like in a report. This is an illustrative example, not client data.</p><blockquote><p><strong>Issue 2 · Medium: "Import failed" gives no reason or next step.</strong><br><strong>Where:</strong> Set up your workspace, step 2.<br><strong>What people see:</strong> an error with one button, "Try again". No file format, no example.<br><strong>Why it matters:</strong> people who can't import their data never see the product working.<br><strong>Fix:</strong> say what failed ("This file has no email column"), link an example file, keep the upload so people don't start again.<br><strong>Effort:</strong> low. Copy change plus one example file.</p></blockquote><p>Every finding in a report follows the same shape: where, what people see, why it matters, the fix, and the effort.</p>` },
+      { type: 'prose', title: 'How the fixes are ranked', html: `<p>An audit always finds more problems than one sprint can fix. So every issue gets two scores:</p><ol><li><strong>How much does it hurt?</strong> How many people hit it, and how many quit there.</li><li><strong>How long is the fix?</strong> Hours, days or weeks, checked with your developer.</li></ol><p>Then each issue goes on a grid. "Fix now" means it hurts a lot and is fast to fix. "Plan it" means it hurts but needs a sprint. "Batch it" is small polish. "Skip it" looks important but isn't.</p><p>This is the part most audits miss. A list of 40 problems with no order is hard to act on. A ranked list tells your team what to build on Monday.</p>` },
+      { type: 'prose', title: 'How long a UX audit takes', html: `<p>About 5 days:</p><ul><li><strong>Day 1:</strong> a short call to understand your product, users and goal.</li><li><strong>Days 2–5:</strong> we map the flow, find the drop-off points, and rank the fixes.</li></ul><p>If you want the fixes designed, that's a separate redesign sprint (2–3 weeks).</p>` },
+      { type: 'prose', title: 'What a UX audit costs', html: `<p>Our audits are a fixed fee of <strong>$990–$2,500</strong>, depending on how many flows we review. One flow (for example, sign-up to first win) is at the lower end. Sign-up, verification and onboarding together are at the higher end.</p><p>You get a quote within 24 hours of a free 20-minute call, so you know the price before we start.</p>` },
+      { type: 'prose', title: 'How to choose a UX audit service', html: `<p>Ask any UX audit service these 4 questions:</p><ol><li><strong>What do you need from us before you start?</strong> If the answer is "nothing", they'll be guessing.</li><li><strong>How do you rank the problems?</strong> Look for impact and effort, not "high, medium, low" with no reason.</li><li><strong>Can I see an example report?</strong> You should see the shape of a finding before you pay.</li><li><strong>What happens after the report?</strong> A walkthrough with your team matters more than a PDF.</li></ol><p>Want one for your product? See the <a href="/services/onboarding-kyc-audit/">onboarding and KYC UX audit</a> or <a href="/start/" data-ba="guide_body">book your audit</a>.</p>` },
+    ],
+    related: [['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
+  },
+  {
+    route: '/guides/signup-drop-off-analysis/', kind: 'guide', slug: 'signup-drop-off-analysis', crumb: ['Guides', '/guides/'], name: 'Sign-up flow drop-off analysis: find where users quit',
+    title: 'Sign-up Flow Drop-off Analysis: Find Where Users Quit | Sebs UX Studio',
+    description: 'How to run a sign-up flow drop-off analysis in 3 steps, with a real worked example: Perplexity\'s first run, where a sign-in wall comes after the user\'s question.',
+    eyebrow: 'Guide · Analysis',
+    h1: 'Sign-up flow drop-off analysis: find where users quit',
+    heroImg: ['/assets/guides/signup-drop-off-perplexity-cover.webp', 900, 1126, 'Teardown of Perplexity\'s first run: I asked my question, it asked for my email.'],
+    published: '2026-11-27', baLoc: 'guide', relatedLabel: 'Related guides',
+    blocks: [
+      { type: 'prose', html: `<p>A sign-up drop-off analysis answers one question: <strong>at which step do people give up, and why?</strong></p><p>Most teams skip the first half. They guess the step, then redesign it. Here is how to do it properly, with a real example at the end.</p>` },
+      { type: 'prose', title: 'Step 1: List every step, in order', html: `<p>Write down every screen from the first click to the first useful moment. Include the ones that feel small: email verification, permission pop-ups, cookie banners, "choose a plan".</p><p>The first useful moment is the step where the product actually helps. For a search tool, it's seeing an answer. For a scheduling tool, it's sharing a booking link.</p>` },
+      { type: 'prose', title: 'Step 2: Count who reaches each step', html: `<p>Use any analytics tool with a funnel report. For each step, note how many people reach it.</p><div class="cp-tbl cp-tbl-fit" tabindex="0" role="region" aria-label="Step 2: Count who reaches each step (scrolls sideways on small screens)"><table><thead><tr><th>Step</th><th>People who reach it (example)</th><th>Lost at this step</th></tr></thead><tbody><tr><td>Start sign-up</td><td>1,000</td><td></td></tr><tr><td>Create password</td><td>840</td><td>16%</td></tr><tr><td>Verify email</td><td>760</td><td>10%</td></tr><tr><td>Workspace details</td><td>410</td><td><strong>46%</strong></td></tr><tr><td>First project</td><td>360</td><td>12%</td></tr></tbody></table></div><p><em>Example numbers, not client data.</em></p><p>The step with the biggest loss is where you start. Here, it's "Workspace details". Everything else waits.</p><p>No analytics yet? Watch 5 real people try the flow. Note where each one hesitates, goes back or stops.</p>` },
+      { type: 'prose', title: 'Step 3: Find the why at that step', html: `<p>Numbers tell you <strong>where</strong>. To find <strong>why</strong>, look at the step itself:</p><ul><li><strong>Order:</strong> does it ask for something before giving anything back?</li><li><strong>Effort:</strong> how many fields, decisions or uploads does it need?</li><li><strong>Clarity:</strong> do people know why you're asking and what happens next?</li><li><strong>Errors:</strong> when something fails, does the page say what to do?</li><li><strong>Memory:</strong> if people leave or go back, is their work still there?</li></ul><p>Then fix that one step, and agree how you'll measure it before anyone builds it.</p>` },
+      { type: 'prose', title: 'Worked example: Perplexity\'s first run', html: `<p>We ran Perplexity's first-time experience as a new user, logged out, on desktop, on 27 November 2026. Here is what we saw, step by step.</p><p><strong>Step 1: Home.</strong> The page promises "fast and accurate answers". A big, empty box invites you to type. Nothing says you'll need an account.</p><p><strong>Step 2: Press Enter.</strong> A sign-in wall appears: "Sign in to continue using Perplexity". The answer page loads behind it, out of reach.</p><figure class="cp-inline"><img src="/assets/guides/signup-drop-off-perplexity-wall.webp" width="900" height="1126" loading="lazy" decoding="async" alt="After pressing Enter, a sign-in wall covers the answer."></figure><p><strong>Step 3: Click "Back home".</strong> The typed question is gone. A second sign-in box covers part of the search box.</p><figure class="cp-inline"><img src="/assets/guides/signup-drop-off-perplexity-question-lost.webp" width="900" height="1126" loading="lazy" decoding="async" alt="After going back, the question is gone and a second sign-in box covers the search box."></figure><p>Products test different flows, so yours may see something different. The pattern is what matters.</p><h3>What the analysis says</h3><ul><li><strong>Where:</strong> between pressing Enter and seeing an answer. That's the step before the first useful moment.</li><li><strong>Why (order):</strong> the ask comes after the user's effort, but before any value.</li><li><strong>Why (memory):</strong> going back clears the question, so the next attempt starts from zero.</li></ul><h3>The fix</h3><p>Keep the same steps. Change the order.</p><figure class="cp-inline"><img src="/assets/guides/signup-drop-off-better-order.webp" width="900" height="1126" loading="lazy" decoding="async" alt="Same steps, better order: ask, answer, then sign in to save."></figure><ol><li><strong>Answer first, then ask.</strong> Show the first answer, then "Sign in to save this".</li><li><strong>If the wall must stay, keep the question.</strong> Hold it through sign-in and run it the moment the user is in. Then the email feels like a step toward the answer, not a reset.</li><li><strong>One ask at a time.</strong> Don't show a second sign-in box while the first is still on screen.</li></ol>` },
+      { type: 'prose', title: 'The rule behind it', html: `<p>Ask for the account after the first win, not before. Once people have what they came for, they have a reason to sign in.</p><p>This is step 1 of the <a href="/guides/drop-off-method/">Drop-off Method</a>: find the step before you fix anything. If you want it done on your product, a <a href="/guides/what-is-a-ux-audit/">UX audit</a> maps your whole flow and ranks every fix.</p>` },
+    ],
+    related: [['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/']],
+  },
 ];
 
 
 export const guidesIndex = {
   route: '/guides/', kind: 'index',
-  title: 'UX Guides for KYC and Onboarding | Sebs UX Studio',
-  description: 'Practical guides on identity verification UX: why users drop off, an ID upload checklist and how to explain an AI rejection.',
+  title: 'UX Guides for SaaS, Fintech and AI Onboarding | Sebs UX Studio',
+  description: 'Practical guides on sign-up and onboarding UX for SaaS, fintech and AI products: find where users quit, run a UX audit, and fix the step that matters.',
 };
 
 export const servicesIndex = {
@@ -450,17 +546,30 @@ ${rel}
 {{> footer}}`;
 }
 
+const FIRST = ['drop-off-method', 'what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'signup-drop-off-analysis']; // shown first, in this order
+function orderedGuides(all) { return [...FIRST.map(sl => all.find(g => g.slug === sl)).filter(Boolean), ...all.filter(g => !FIRST.includes(g.slug))]; }
+const guideCard = g => `<li><a href="${g.route}"><span class="t-label eyebrow-g">${g.eyebrow}</span><h3>${g.name}</h3><p>${g.description}</p><span class="cc-link"><span>Read the guide</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></span></a></li>`;
+
+// "Latest guides" block for the home page, just above the FAQ
+export function latestGuidesSection() {
+  const g = ['what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'signup-drop-off-analysis'].map(sl => pages.find(p => p.slug === sl));
+  return `<section class="section lg-sec" id="guides" aria-labelledby="lg-title"><div class="wrap">
+  <div class="lg-head"><h2 class="t-h1" id="lg-title">Latest guides</h2><a class="lg-all" href="/guides/">See all guides <span aria-hidden="true">→</span></a></div>
+  <ul class="cp-cards cp-guides" data-n="3">${g.map(guideCard).join('')}</ul>
+</div></section>`;
+}
+
 export function guidesIndexBody() {
   const all = pages.filter(p => p.kind === 'guide');
-  const gs = [...all.filter(g => g.slug === 'drop-off-method'), ...all.filter(g => g.slug !== 'drop-off-method')]; // the Drop-off Method first
+  const gs = orderedGuides(all);
   return `{{> nav}}
 <main id="main">
 <section class="work-head cp-head"><div class="wrap">
   <p class="t-label eyebrow-g">Guides</p>
-  <h1 class="work-title t-display">Practical guides on <span class="hl">identity verification UX</span></h1>
-  <p class="t-xl work-sub">Short, specific guides for teams who lose users at signup, ID upload and the selfie step.</p>
+  <h1 class="work-title t-display">Practical guides on <span class="hl">sign-up and onboarding UX</span></h1>
+  <p class="t-xl work-sub">Short, specific guides for teams who lose users at sign-up, onboarding and identity checks.</p>
 </div></section>
-<section class="cp-sec cp-last"><div class="wrap"><h2 class="sr-only">All guides</h2><ul class="cp-cards cp-guides">${gs.map(g => `<li><a href="${g.route}"><span class="t-label eyebrow-g">${g.eyebrow}</span><h3>${g.name}</h3><p>${g.description}</p><span class="cc-link"><span>Read the guide</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></span></a></li>`).join('')}</ul></div></section>
+<section class="cp-sec cp-last"><div class="wrap"><h2 class="sr-only">All guides</h2><ul class="cp-cards cp-guides">${gs.map(guideCard).join('')}</ul></div></section>
 {{> cta-flush}}
 </main>
 {{> footer}}`;

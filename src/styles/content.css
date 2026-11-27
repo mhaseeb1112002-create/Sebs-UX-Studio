@@ -144,3 +144,12 @@
 .cp-tbl-fit table{min-width:0}
 .cp-tbl-fit th,.cp-tbl-fit td{padding:12px 14px}
 @media (min-width:1024px){.cp-prose.cp-noh>:nth-child(2){margin-top:12px}}
+
+/* guide extras: inline figures, h3 */
+.cp-prose h3{margin-top:22px;font:700 20px/28px var(--font-head);letter-spacing:-.01em;color:var(--primitive-ink-900)}
+.cp-inline{margin:18px 0 0}
+.cp-inline img{display:block;width:100%;max-width:380px;height:auto;border:1px solid var(--primitive-gray-200);border-radius:var(--radius-lg)}
+.lg-sec{padding-top:0}
+.lg-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.lg-all{font:600 16px/24px var(--font-body);color:var(--primitive-ink-900);text-underline-offset:3px;padding-block:10px}
+.lg-sec .cp-cards[data-n="3"]{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}

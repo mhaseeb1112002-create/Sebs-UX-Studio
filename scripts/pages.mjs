@@ -7,7 +7,8 @@ const home = {
   title: 'UX Audits & Redesigns for SaaS and Fintech | Sebs UX Studio',
   description: 'Find where users drop off in signup, onboarding and KYC. UX audits, redesign sprints, new product builds and AI-built product polish. Book your audit.',
   body: '<<home>>',
-  vars: { home: '/', workcurrent: '', faqitems },
+  vars: { home: '/', workcurrent: '', faqitems, latestguides: latestGuidesSection() },
+  lastmod: '2026-11-27',
   jsonld: { '@context': 'https://schema.org', '@graph': [
     { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE, logo: SITE + '/assets/favicon.svg', email: 'hello@sebsuxstudio.com', telephone: '+92 337 2186894', address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' }, areaServed: 'Worldwide', founder: { '@type': 'Person', name: 'Muhammad Haseeb' },
       sameAs: ['https://www.linkedin.com/in/muhammad-haseeb-ux/', 'https://www.behance.net/muhammadhaseeb194', 'https://dribbble.com/m-haseeb1112002', 'https://www.instagram.com/sebs.studio_ux/'],
@@ -18,7 +19,7 @@ const home = {
 };
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';
-import { pages as cpages, guidesIndex, servicesIndex, servicesIndexBody, contentBody, guidesIndexBody, jsonld as cpJsonld } from './content-pages.mjs';
+import { pages as cpages, guidesIndex, servicesIndex, servicesIndexBody, latestGuidesSection, contentBody, guidesIndexBody, jsonld as cpJsonld } from './content-pages.mjs';
 const sub = { home: '/', workcurrent: 'aria-current="page"' };
 const work = [];
 for (const [k, label] of filters) {
@@ -34,7 +35,7 @@ const nf = { route: '/404', title: 'Page not found | Sebs UX Studio', descriptio
 const start = { route: '/start/', title: 'Start a Project | Sebs UX Studio', description: 'Book your audit, a redesign or a new product design. Tell me what you need and I reply by email with next steps and pricing.', body: startBody, vars: { home: '/', workcurrent: '' } };
 const privacy = { route: '/privacy/', title: 'Privacy policy | Sebs UX Studio', description: 'What Sebs UX Studio collects, why, and how to ask for your messages to be deleted.', body: privacyBody, vars: { home: '/', workcurrent: '' } };
 const newest = cpages.map(p => p.published).filter(Boolean).sort().at(-1);
-const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(p.published ? { og: { src: p.heroImg[0], w: p.heroImg[1], h: p.heroImg[2], alt: p.heroImg[3] }, lastmod: p.published } : {}) }));
+const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.published ? { og: { src: p.heroImg[0], w: p.heroImg[1], h: p.heroImg[2], alt: p.heroImg[3] }, lastmod: p.published } : {}) }));
 const guidesTpl = { route: guidesIndex.route, title: guidesIndex.title, description: guidesIndex.description, body: guidesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
 const servicesTpl = { route: servicesIndex.route, title: servicesIndex.title, description: servicesIndex.description, body: servicesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
 export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, guidesTpl, start, privacy, nf];

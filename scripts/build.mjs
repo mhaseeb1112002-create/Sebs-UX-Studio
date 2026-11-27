@@ -20,8 +20,7 @@ const CK_ORIGIN = origins.join(' ');
 const GA_RAW = (process.env.GA_ID || '').trim(); // optional: GA4 measurement ID, loaded only after the visitor accepts analytics cookies
 const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(GA_RAW) ? GA_RAW : '';
 const GA_ON = !!GA_ID;
-let SITE_DATE = new Date().toISOString().slice(0, 10); // lastmod for pages without their own date: the date of the latest commit
-try { SITE_DATE = execSync('git log -1 --format=%cs', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || SITE_DATE; } catch (_) {}
+const SITE_DATE = '2026-11-17'; // lastmod for pages without their own date: the last site-wide content change. Pages set their own (guides: published).
 const OWNER_LINK = ADMIN_ON ? ' · <a href="/admin/login/" rel="nofollow">Owner log in</a>' : '';
 const read = p => fs.readFileSync(src(p), 'utf8');
 const partial = n => read(`partials/${n}.html`);
@@ -53,7 +52,7 @@ const pages = (await import('./pages.mjs')).default;
 const shell = read('partials/shell.html');
 for (const pg of pages) {
   const bodySrc = pg.body.startsWith('<<') ? read(`pages/${pg.body.slice(2, -2)}.html`) : pg.body;
-  const body = subst(include(bodySrc), { ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: GA_ON ? COOKIE_ON : COOKIE_OFF, ...(pg.vars || {}) });
+  const body = subst(subst(include(bodySrc), { ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: GA_ON ? COOKIE_ON : COOKIE_OFF, ...(pg.vars || {}) }), {});
   const canonical = SITE + (pg.canonical || pg.route);
   let html = subst(shell, {
     gainit: GA_ON ? '<script src="/cc-init.js"></script>\n' : '',
