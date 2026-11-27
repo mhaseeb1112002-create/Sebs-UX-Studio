@@ -26,7 +26,7 @@
   if (document.body.classList.contains('cx') && 'IntersectionObserver' in window && !reduce) {
     document.documentElement.classList.add('cx-js');
     const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('cx-in'); io2.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('main > section').forEach((sec, i) => { if (i === 0) return; sec.classList.add('cx-reveal'); io2.observe(sec); });
+    $$('main > section').forEach((sec, i) => { if (i === 0 || sec.getBoundingClientRect().top < innerHeight) return; sec.classList.add('cx-reveal'); io2.observe(sec); }); /* sections already on screen stay visible */
   }
 
   /* home: the hero story plays once, "Replay the story" restarts it. With reduced motion the final state shows and nothing animates. */

@@ -474,3 +474,44 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .u162{font-size:13px}
 .cx .u163{padding-top:104px;padding-bottom:104px;text-align:center;max-width:860px}
 .cx .u164{margin:18px auto 0;font-size:19px;line-height:29px;max-width:620px}
+
+/* /services/ */
+
+.cx .v1{padding-top:40px;padding-bottom:72px}
+.cx .v2{display:block}
+.cx .v3{margin-top:40px}
+.cx .v4{margin:14px 0 0;font-weight:800;max-width:900px}
+.cx .v5{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:32px}
+.cx .v6{background:#EEF3F0}
+.cx .v7{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,72px);align-items:center}
+.cx .v8{flex:1 1 420px;min-width:0}
+.cx .v9{margin:12px 0 0;font-weight:800}
+.cx .v10{color:inherit;text-decoration:none}
+.cx .v11{font-size:18px;line-height:28px}
+.cx .v12{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:20px}
+.cx .v13{font-size:40px;font-weight:800;letter-spacing:-0.03em}
+.cx .v14{font-size:16px}
+.cx .v15{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:24px}
+.cx .v16{flex:1 1 320px}
+.cx .v17{margin:72px 0 20px}
+.cx .v18{display:flex;flex-direction:column;gap:10px}
+.cx .v19{margin-top:10px;font-size:13px}
+.cx .v20{font-size:26px;line-height:32px}
+.cx .v21{margin:0}
+.cx .v22{margin:14px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.02em}
+.cx .v23{margin-top:auto;align-self:flex-start}
+.cx .v24{font-size:20px;vertical-align:-4px}
+.cx .v25{display:flex;flex-wrap:wrap;gap:40px clamp(32px,6vw,96px)}
+.cx .v26{flex:1 1 340px}
+.cx .v27{margin:14px 0 0;font-weight:800}
+.cx .v28{flex:1 1 520px}
+.cx .v29{font-weight:700}
+.cx .v30{border-top:1px solid #DCE5E0}
+.cx .v31{margin:14px 0 48px;font-weight:800}
+.cx .v32{list-style:none;margin:0;padding:0}
+.cx .v33{margin-top:18px}
+.cx .v34{background:#2BD98C}
+.cx .v35{padding-top:104px;padding-bottom:104px;text-align:center;max-width:860px}
+.cx .v36{margin:0;font-weight:800}
+.cx .v37{margin:18px auto 0;font-size:19px;line-height:29px;max-width:620px}
+.cx .v38{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:32px}

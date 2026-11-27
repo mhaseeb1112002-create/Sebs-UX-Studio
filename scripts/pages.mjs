@@ -16,7 +16,7 @@ const home = {
 };
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';
-import { pages as cpages, guidesIndex, servicesIndex, servicesIndexBody, latestGuidesSection, coverOg, guideLastmod, contentBody, guidesIndexBody, jsonld as cpJsonld } from './content-pages.mjs';
+import { pages as cpages, guidesIndex, latestGuidesSection, coverOg, guideLastmod, contentBody, guidesIndexBody, jsonld as cpJsonld } from './content-pages.mjs';
 const sub = { home: '/', workcurrent: 'aria-current="page"' };
 const work = [];
 for (const [k, label] of filters) {
@@ -34,5 +34,10 @@ const privacy = { route: '/privacy/', title: 'Privacy policy | Sebs UX Studio', 
 const newest = guideLastmod();
 const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), ...(p.pageClass ? { pageClass: p.pageClass } : {}), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.og && p.kind !== 'guide' ? { og: p.og } : {}), ...(p.kind === 'guide' ? { og: { src: coverOg(p), w: 1200, h: 630, alt: p.coverAlt }, lastmod: guideLastmod() } : {}) }));
 const guidesTpl = { route: guidesIndex.route, title: guidesIndex.title, description: guidesIndex.description, body: guidesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
-const servicesTpl = { route: servicesIndex.route, title: servicesIndex.title, description: servicesIndex.description, body: servicesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
+const servicesTpl = {
+  route: '/services/', title: 'UX Design & Consulting Services for Startups | Sebs UX Studio',
+  description: 'UI/UX design and consulting services for SaaS and fintech startups: UX audits, redesign sprints, AI-built product polish and team coaching. Free call.',
+  body: '<<services>>', pageClass: 'cx', vars: { home: '/', workcurrent: '' }, lastmod: '2026-11-27',
+  jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+};
 export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, guidesTpl, start, privacy, nf];
