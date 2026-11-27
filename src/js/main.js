@@ -131,6 +131,30 @@
     if ('onscrollend' in window && !reduce) { addEventListener('scrollend', go, { once: true }); setTimeout(go, 1200); } else setTimeout(go, reduce ? 0 : 700);
   }));
 
+  /* /guides/ topic chips: filter without reloading (without JS everything stays visible) */
+  const chips = $('.gx-chips');
+  if (chips) {
+    chips.hidden = false;
+    const groups = $$('.gx-group'), start = $('#gx-start'), status = $('#gx-status');
+    $$('.gx-chip', chips).forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      $$('.gx-chip', chips).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (start) start.hidden = f !== 'all';
+      let n = 0; groups.forEach(g => { const on = f === 'all' || g.dataset.topic === f; g.hidden = !on; if (on) n += $$('.gc', g).length; });
+      if (status) status.textContent = f === 'all' ? '' : `Showing ${n} ${n === 1 ? 'guide' : 'guides'}`;
+    }));
+  }
+
+  /* guide pages: highlight the current section in the table of contents while scrolling */
+  const gd = $('[data-gd]');
+  if (gd && 'IntersectionObserver' in window) {
+    const heads = $$('.gd-body .cp-h2[id]'), links = $$('.gd-toc a, .gd-toc-m a', gd);
+    const mark = id => links.forEach(a => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const io = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) mark(v.target.id); }, { rootMargin: '-90px 0px -65% 0px' });
+    heads.forEach(h => io.observe(h));
+    $$('.gd-toc-m a', gd).forEach(a => a.addEventListener('click', () => { const d = a.closest('details'); if (d) d.open = false; }));
+  }
+
   /* mobile menu */
   const menu = $('#mobile-menu'), burger = $('.nav-burger');
   const setMenu = open => {

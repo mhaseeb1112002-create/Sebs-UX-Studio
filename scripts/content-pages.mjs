@@ -132,14 +132,19 @@ export const pages = [
   },
   /* ------------------------------------------------------------------ guides */
   {
-    route: '/guides/kyc-drop-off-ux/', kind: 'guide', crumb: ['Guides', '/guides/'], name: 'Why users drop off at ID verification',
+    route: '/guides/kyc-drop-off-ux/', kind: 'guide', slug: 'kyc-drop-off-ux', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: an ID card marked with a red cross and an arrow pointing away.',
+    takeaways: [
+      'Published estimates say between 25% and 60% of people leave during identity verification, and most did not decide against verifying: one screen confused them.',
+      'Ten UX causes explain most of the why, from vague errors to unexplained AI rejections, each with a fix.',
+      'To find your worst step, map the steps, count who reaches each one, and watch about five people go through it.',
+    ], crumb: ['Guides', '/guides/'], name: 'Why users drop off at ID verification',
     title: 'Why Users Drop Off at ID Verification | Sebs UX Studio',
     description: 'Ten UX causes of KYC drop-off, from vague errors to unexplained AI rejections, with a fix for each and a way to find your own worst step.',
     eyebrow: 'Guide · KYC',
     h1: 'Why users drop off at <span class="hl">ID verification</span>',
-    lede: 'Published estimates say between 25% and 60% of people leave during identity verification, depending on the market and the checks involved. Most of them did not decide against verifying. One screen confused them.',
-    secondary: ['Get an audit of your flow', '/services/onboarding-kyc-audit/'],
+    published: '2026-11-01',
     blocks: [
+      { type: 'prose', html: '<p>Published estimates say between 25% and 60% of people leave during identity verification, depending on the market and the checks involved. Most of them did not decide against verifying. One screen confused them.</p>' },
       { type: 'prose', title: 'Where people leave', html: `<p>A few steps lose most people: taking the ID photo, the selfie or liveness check, and waiting for the result. Your own funnel shows which step is yours. The <a href="/guides/drop-off-method/">Drop-off Method</a> shows how to find it.</p><p>Analytics tells you where. It does not tell you why. The causes below explain most of the why, and each one maps to a usability principle.</p>` },
       { type: 'table', title: 'What the research says', head: ['Finding', 'Figure', 'Source'], rows: [
         ['Digital bank accounts abandoned before completion', 'Up to 60%', 'UserTesting research (year not stated)'],
@@ -174,14 +179,19 @@ export const pages = [
     related: [['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/'], ['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/']],
   },
   {
-    route: '/guides/id-upload-ux-checklist/', kind: 'guide', crumb: ['Guides', '/guides/'], name: 'ID upload UX checklist',
+    route: '/guides/id-upload-ux-checklist/', kind: 'guide', slug: 'id-upload-ux-checklist', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: a phone scanning an ID card inside a frame, with a green tick.',
+    takeaways: [
+      'Review the ID upload and selfie steps on a real phone, on a slow connection, in poor light, and mark every line you can\'t tick.',
+      'The checks cover before, during and after capture, permissions, failures, selfie and liveness, and accessibility.',
+      'Rate each unticked line High, Medium or Low, and fix the High one nearest the step where most users leave first.',
+    ], crumb: ['Guides', '/guides/'], name: 'ID upload UX checklist',
     title: 'ID Upload UX Checklist for KYC Flows | Sebs UX Studio',
     description: 'A practical checklist for ID upload and selfie steps: before capture, during capture, after capture and what to show when it fails.',
     eyebrow: 'Guide · Checklist',
     h1: 'ID upload UX checklist for <span class="hl">KYC flows</span>',
-    lede: 'Use this list to review the ID upload and selfie steps of your flow. Each group starts from a usability principle, and each line is one thing to check. Adjust it to your own risk and compliance requirements.',
-    secondary: ['Have me run this on your flow', '/services/onboarding-kyc-audit/'],
+    published: '2026-11-01',
     blocks: [
+      { type: 'prose', html: '<p>Use this list to review the ID upload and selfie steps of your flow. Each group starts from a usability principle, and each line is one thing to check. Adjust it to your own risk and compliance requirements.</p>' },
       { type: 'figure', src: wk('kyc-id-upload-redesign-screen-2.webp'), w: 1176, h: 840, alt: 'A guided ID scan screen and a selfie screen', caption: 'A guided scan screen and a selfie screen (concept).' },
       { type: 'prose', title: 'How to use it', html: `<p>Go through your flow on a real phone, on a slow connection, in poor light. Mark every line you cannot tick.</p><p>Then rate each unticked line High, Medium or Low by how often it happens, how much it hurts and whether it lasts. The first fix is the High one nearest the step where most users leave. Not sure which step that is? Use the <a href="/guides/drop-off-method/">Drop-off Method</a>.</p>` },
       { type: 'check', title: 'Before capture', nng: 'Visibility of system status, and match between the system and the real world: tell people what is happening, in words they know.', items: ['Say which documents you accept before the user opens the camera', 'Say why you need it, in one line', 'Say how long it takes, for example "About 2 minutes"', 'Show the step count, for example "Step 2 of 4"', 'Let users pick the document type and show a sample of a good photo', 'Ask only for the data you need, and say why you need it'] },
@@ -196,14 +206,19 @@ export const pages = [
     related: [['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['KYC ID upload: audit and redesign (concept)', '/work/kyc-id-upload-redesign/'], ['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['How to write error messages: what happened + what to do now', '/guides/error-messages/']],
   },
   {
-    route: '/guides/explain-ai-rejections/', kind: 'guide', crumb: ['Guides', '/guides/'], name: 'How to explain an AI rejection to users',
+    route: '/guides/explain-ai-rejections/', kind: 'guide', slug: 'explain-ai-rejections', topic: 'ai', topicLabel: 'AI products', coverAlt: 'Illustration: a rejection card with a red cross, and a speech bubble that asks “why?”.',
+    takeaways: [
+      'Users need three things from a rejection: why it happened, what to do next, and a way to reach a person.',
+      'Four patterns work: a plain-language reason, what to change, a retry that keeps progress, and a person to talk to.',
+      'When a reason can\'t be shown, use a general one such as “We could not verify your details”, and still give a next step and a way to reach a person.',
+    ], crumb: ['Guides', '/guides/'], name: 'How to explain an AI rejection to users',
     title: 'How to Explain an AI Rejection to Users | Sebs UX Studio',
     description: 'When an automated check says no, users need a reason and a next step. Patterns for plain-language reasons, retries and human review.',
     eyebrow: 'Guide · AI products',
     h1: 'How to explain an <span class="hl">AI rejection</span> to users',
-    lede: 'When an automated check says no, most screens show "Not approved" and a Try again button. The user does not know what to change, so they leave or write to support.',
-    secondary: ['Review my rejection screens', '/services/onboarding-kyc-audit/'],
+    published: '2026-11-01',
     blocks: [
+      { type: 'prose', html: '<p>When an automated check says no, most screens show "Not approved" and a Try again button. The user does not know what to change, so they leave or write to support.</p>' },
       { type: 'figure', src: gd('ai-rejection-before-after.webp'), w: 2400, h: 1100, alt: 'A rejection screen that only says Not approved, next to one that gives a reason, a way to retry and a way to talk to a person', caption: 'The same rejection, before and after.' },
       { type: 'prose', title: 'What users need', html: `<p>Three things: why it happened, what to do next, and a way to reach a person if they disagree. Without them, a rejection feels like a wall, and people stop trusting the product.</p><p>Three usability principles apply: help users recognize and recover from errors, give people control and a way out, and keep the system's status visible.</p>` },
       { type: 'cards', title: 'Four patterns that work', items: [
@@ -229,13 +244,17 @@ export const pages = [
     related: [['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['AI should feel accountable, not magical', '/guides/accountability-check/']],
   },
   {
-    route: '/guides/drop-off-method/', kind: 'guide', slug: 'drop-off-method', crumb: ['Guides', '/guides/'], name: 'The Drop-off Method: find it, prove it, fix it',
+    route: '/guides/drop-off-method/', kind: 'guide', slug: 'drop-off-method', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a funnel of narrowing steps with one step marked red and drops falling out.',
+    takeaways: [
+      'Find the step: map the flow, count how many people reach each step, and work on the biggest drop first.',
+      'Prove the why with analytics, session recordings or 5 real people trying the flow.',
+      'Fix that step first, and agree how to measure it before anyone builds it.',
+    ], crumb: ['Guides', '/guides/'], name: 'The Drop-off Method: find it, prove it, fix it',
     title: 'The Drop-off Method: How to Fix the Step Where Users Quit | Sebs UX Studio',
     description: 'A 3-step method for fixing sign-up and onboarding drop-off: find the step, prove why people leave, fix that step first. How every Sebs UX audit works.',
     eyebrow: 'Guide · Method',
     h1: 'The Drop-off Method: find it, prove it, fix it',
-    heroImg: ['/assets/guides/drop-off-method.webp', 900, 1125, 'The Drop-off Method: 01 Find the step, 02 Prove the why, 03 Fix that step first.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>Most teams guess where their sign-up loses people. Then they redesign the screens they dislike most.</p><p>Sign-ups don't move, because people were quitting somewhere else.</p><p>The Drop-off Method is how I avoid that. It has three steps, always in this order.</p>` },
       { type: 'prose', title: '01 Find the step', html: `<p>Map every step of the flow, from the first click to the first useful moment. Then count how many people reach each step.</p><div class="cp-tbl cp-tbl-fit" tabindex="0" role="region" aria-label="01 Find the step (scrolls sideways on small screens)"><table><thead><tr><th>Step</th><th>People who reach it (example)</th></tr></thead><tbody><tr><td>Sign up</td><td>1,000</td></tr><tr><td>Verify email</td><td>820</td></tr><tr><td>Company details</td><td>410</td></tr><tr><td>Connect bank</td><td>370</td></tr><tr><td>First payment</td><td>300</td></tr></tbody></table></div><p><em>Example numbers, not client data.</em></p><p>Here the biggest drop is between "Verify email" and "Company details": half the people leave. That is the step to work on. Everything else waits.</p><p>You can do this yourself in about 10 minutes with any analytics tool that shows a funnel.</p>` },
@@ -247,13 +266,17 @@ export const pages = [
     related: [['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/'], ['10 sign-up flows worth copying', '/guides/signup-flows-worth-copying/'], ['Cut fields, not steps', '/guides/cut-fields-not-steps/']],
   },
   {
-    route: '/guides/ab-test-sign-up/', kind: 'guide', slug: 'ab-test-sign-up', crumb: ['Guides', '/guides/'], name: 'Don\'t A/B test your sign-up yet',
+    route: '/guides/ab-test-sign-up/', kind: 'guide', slug: 'ab-test-sign-up', topic: 'signup', topicLabel: 'Sign-up & forms', coverAlt: 'Illustration: two sign-up screens labelled A and B side by side with a question mark above them.',
+    takeaways: [
+      'To trust a 15% lift on a 2% conversion rate, a standard test needs about 36,700 visitors per version.',
+      'A test tells you who won, not why people were quitting.',
+      'Watch 5 people first, fix what you saw, then test if your traffic allows it.',
+    ], crumb: ['Guides', '/guides/'], name: 'Don\'t A/B test your sign-up yet',
     title: 'Should You A/B Test Your Sign-up? Not Yet | Sebs UX Studio',
     description: 'At 2% conversion, proving a 15% lift needs about 36,700 visitors per version. Watch 5 people first to learn why users quit, then test.',
     eyebrow: 'Guide · Testing',
     h1: 'Don\'t A/B test your sign-up yet',
-    heroImg: ['/assets/guides/ab-test-sign-up.webp', 900, 1125, '36,700 visitors per version to trust a 15% lift at 2% conversion, versus 5 people to see where they get stuck.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>Your sign-up converts 2% of visitors. You've redesigned a screen and want to A/B test it.</p><p>Before you do, check how many visitors you'll need.</p>` },
       { type: 'prose', title: 'The number most early teams don\'t have', html: `<p>To trust a 15% lift on a 2% conversion rate (2% → 2.3%), a standard test needs about <strong>36,700 visitors per version</strong>. That's roughly 73,000 visitors for one test.</p><p><em>How I got this: a two-sided sample-size calculation at 95% confidence and 80% power.</em></p><div class="cp-tbl cp-tbl-fit" tabindex="0" role="region" aria-label="The number most early teams don't have (scrolls sideways on small screens)"><table><thead><tr><th>Your conversion</th><th>Lift you want to detect</th><th>Visitors per version</th></tr></thead><tbody><tr><td>2%</td><td>15%</td><td>~36,700</td></tr><tr><td>2%</td><td>10%</td><td>~80,700</td></tr><tr><td>5%</td><td>15%</td><td>~14,200</td></tr></tbody></table></div><p>Most early SaaS and fintech teams wait months to reach that. Many stop the test early, and early results are often wrong.</p>` },
@@ -265,13 +288,17 @@ export const pages = [
     related: [['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Cut fields, not steps', '/guides/cut-fields-not-steps/']],
   },
   {
-    route: '/guides/cut-fields-not-steps/', kind: 'guide', slug: 'cut-fields-not-steps', crumb: ['Guides', '/guides/'], name: 'Cut fields, not steps',
+    route: '/guides/cut-fields-not-steps/', kind: 'guide', slug: 'cut-fields-not-steps', topic: 'signup', topicLabel: 'Sign-up & forms', coverAlt: 'Illustration: a sign-up form with two fields crossed out.',
+    takeaways: [
+      'Merging screens doesn\'t make a sign-up shorter: the number of fields matters more than the number of steps.',
+      'Cut first: split name fields, optional fields shown by default, anything you can prefill and anything you can ask later.',
+      'For each field decide Now, Later or Never. Move “Later” to after the first win and delete “Never”.',
+    ], crumb: ['Guides', '/guides/'], name: 'Cut fields, not steps',
     title: 'Shorter Sign-up Forms: Cut Fields, Not Steps | Sebs UX Studio',
     description: 'Merging screens doesn\'t make a sign-up shorter. Baymard\'s research shows the number of fields matters more than the number of steps. What to cut first.',
     eyebrow: 'Guide · Forms',
     h1: 'Cut fields, not steps',
-    heroImg: ['/assets/guides/cut-fields-not-steps.webp', 900, 1125, 'Cut fields, not steps: fewer fields matter more than fewer screens.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>When a sign-up feels long, the usual fix is to merge screens. Fourteen fields on five screens become fourteen fields on two.</p><p>It looks shorter. It isn't.</p>` },
       { type: 'prose', title: 'Fields matter more than steps', html: `<p>Baymard Institute studies checkout forms at scale. Their research found that the number of form fields affects completion more than the number of steps. The average checkout they reviewed had <strong>11.3 fields</strong>, while most could work with about <strong>8</strong>.</p><p>Sign-up works the same way. Every field is something people have to read, think about and type. Squeezing them onto fewer screens makes each screen heavier.</p>` },
@@ -285,13 +312,17 @@ export const pages = [
     related: [['10 sign-up flows worth copying', '/guides/signup-flows-worth-copying/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
   },
   {
-    route: '/guides/error-messages/', kind: 'guide', slug: 'error-messages', crumb: ['Guides', '/guides/'], name: 'How to write error messages: what happened + what to do now',
+    route: '/guides/error-messages/', kind: 'guide', slug: 'error-messages', topic: 'signup', topicLabel: 'Sign-up & forms', coverAlt: 'Illustration: an error message with a warning sign and a button showing the next step.',
+    takeaways: [
+      'Funny error messages fail people at their worst moment. Save the personality for your 404 page or an empty state.',
+      'Every error needs two things: what happened and what to do now.',
+      'Use plain words, give one next step, keep what they entered, and never blame the user.',
+    ], crumb: ['Guides', '/guides/'], name: 'How to write error messages: what happened + what to do now',
     title: 'How to Write Error Messages Users Understand | Sebs UX Studio',
     description: 'Funny error messages fail people at their worst moment. Use one formula: what happened, plus what to do now. Examples you can copy.',
     eyebrow: 'Guide · Writing',
     h1: 'How to write error messages: what happened + what to do now',
-    heroImg: ['/assets/guides/error-messages.webp', 900, 1125, 'A funny error message next to a clear one that says what happened and offers a next step.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>It's 11pm. Someone has spent 20 minutes on a form. They press Save and see:</p><blockquote><p>"Oops! Our hamsters fell off the wheel."</p></blockquote><p>Is their work gone? They don't know. That's the problem.</p>` },
       { type: 'prose', title: 'Why jokes fail in errors', html: `<p>When something breaks, people are already annoyed. A joke doesn't help them fix it. Google's technical writing guide advises against humorous error messages, and jokes go stale fast when people see the same error again and again.</p><p>Save the personality for your 404 page or an empty state.</p>` },
@@ -305,13 +336,17 @@ export const pages = [
     related: [['AI should feel accountable, not magical', '/guides/accountability-check/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
   },
   {
-    route: '/guides/accountability-check/', kind: 'guide', slug: 'accountability-check', crumb: ['Guides', '/guides/'], name: 'AI should feel accountable, not magical',
+    route: '/guides/accountability-check/', kind: 'guide', slug: 'accountability-check', topic: 'ai', topicLabel: 'AI products', coverAlt: 'Illustration: an AI chat bubble next to a result card with three ticked items and an undo arrow.',
+    takeaways: [
+      'Before an AI feature ships, ask: can the user tell when it\'s wrong?',
+      'Check every AI result for four things: why, how sure, a fix and an undo.',
+      'Explain what changes the decision, not every detail, and put the reason next to the result.',
+    ], crumb: ['Guides', '/guides/'], name: 'AI should feel accountable, not magical',
     title: 'How to Design AI Features Users Trust: The Accountability Check | Sebs UX Studio',
     description: 'AI features should feel accountable, not magical. Check every AI result for 4 things: why, how sure, a fix, and an undo.',
     eyebrow: 'Guide · AI',
     h1: 'AI should feel accountable, not magical',
-    heroImg: ['/assets/guides/accountability-check.webp', 900, 1125, 'A magical AI message with no reason next to an accountable one that explains itself and offers a review.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>Your AI feature says "Done! Everything's sorted." Your user has no idea what it did, or whether it's right.</p><p>That's where trust breaks. Not when the AI gets something wrong, but when it's wrong and gives people no way to tell.</p>` },
       { type: 'prose', title: 'One test before an AI feature ships', html: `<p><strong>Can the user tell when it's wrong?</strong></p><p>Most can't. The feature presents its answer with confidence, and people have to take it on faith. The risk is the same: when AI presents outputs confidently, people may trust them more than they should.</p>` },
@@ -327,13 +362,17 @@ export const pages = [
     related: [['How to write error messages: what happened + what to do now', '/guides/error-messages/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/']],
   },
   {
-    route: '/guides/signup-flows-worth-copying/', kind: 'guide', slug: 'signup-flows-worth-copying', crumb: ['Guides', '/guides/'], name: '10 sign-up flows worth copying',
+    route: '/guides/signup-flows-worth-copying/', kind: 'guide', slug: 'signup-flows-worth-copying', topic: 'signup', topicLabel: 'Sign-up & forms', coverAlt: 'Illustration: three sign-up screens fanned out, the middle one ticked and one starred.',
+    takeaways: [
+      'Ten products each get one thing right, from value before the account (Duolingo) to value in minutes (Loom).',
+      'Each comes with one fix you can apply, for example cutting sign-up to one field and asking the rest later.',
+      'First check: list every field and step before the first useful screen, and move anything you only need “later” to after the first win.',
+    ], crumb: ['Guides', '/guides/'], name: '10 sign-up flows worth copying',
     title: '10 Sign-up Flows Worth Copying (and the Fix for Yours) | Sebs UX Studio',
     description: 'Duolingo, Calendly, Stripe, Wise, Monzo, Slack, Notion, Airtable, Figma and Loom: what each sign-up gets right, and the fix you can apply to your product.',
     eyebrow: 'Guide · Examples',
     h1: '10 sign-up flows worth copying',
-    heroImg: ['/assets/guides/10-signup-flows.webp', 900, 1126, 'Cover: 10 sign-up flows worth copying, plus the fix for yours.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>A new user opens your sign-up. Before they see one useful screen, you ask for their company size, phone number and role.</p><p>Most of them never reach your product. Not because it's bad, but because you asked too early.</p><p>The first check in every sign-up audit I run:</p><ol><li>List every field and step before the first useful screen.</li><li>Next to each one, write when you actually need it.</li><li>Move everything marked "later" to after the first win.</li></ol><p>The products below already work this way. Each gets one thing right, and each gives you one fix.</p>` },
       { type: 'prose', title: '1. Duolingo: value before the account', html: `<p>You finish a first lesson before it asks you to make an account.<br><strong>Fix:</strong> show value first. Ask for the account after the first win.</p>` },
@@ -358,13 +397,17 @@ export const pages = [
     related: [['Cut fields, not steps', '/guides/cut-fields-not-steps/'], ['Calendly gets onboarding right. Except one wall.', '/guides/calendly-onboarding-teardown/'], ['Wise gets sign-up right. Then the progress bar vanishes.', '/guides/wise-signup-teardown/']],
   },
   {
-    route: '/guides/calendly-onboarding-teardown/', kind: 'guide', slug: 'calendly-onboarding-teardown', crumb: ['Guides', '/guides/'], name: 'Calendly gets onboarding right. Except one wall.',
+    route: '/guides/calendly-onboarding-teardown/', kind: 'guide', slug: 'calendly-onboarding-teardown', topic: 'teardowns', topicLabel: 'Teardowns', coverAlt: 'Illustration: an email envelope next to a brick wall.',
+    takeaways: [
+      'Calendly\'s sign-up takes 9 steps to reach the dashboard, and most of it works: one field to start, smart defaults, and something ready on arrival.',
+      'The wall is steps 3 and 4: leaving the product to confirm your email, then logging in again.',
+      'The fix (a concept, not Calendly\'s design): send the confirmation link but let people keep going.',
+    ], crumb: ['Guides', '/guides/'], name: 'Calendly gets onboarding right. Except one wall.',
     title: 'Calendly Onboarding Teardown: What Works and the One Wall | Sebs UX Studio',
     description: 'A screen-by-screen review of Calendly\'s sign-up: one field to start, smart defaults, a ready meeting link, and the email step that sends new users out of the product.',
     eyebrow: 'Teardown',
     h1: 'Calendly gets onboarding right. Except one wall.',
-    heroImg: ['/assets/guides/calendly-teardown.webp', 900, 1126, 'Cover: Calendly gets onboarding right. Except one wall.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>I reviewed Calendly's sign-up screen by screen, from the first click to a link you can share. It takes 9 steps to reach the dashboard.</p><div class="cp-tbl cp-tbl-fit" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table><thead><tr><th>Step</th><th>Screen</th></tr></thead><tbody><tr><td>1</td><td>Email</td></tr><tr><td>2</td><td>Name + password</td></tr><tr><td>3</td><td>Check inbox</td></tr><tr><td>4</td><td>Log in again</td></tr><tr><td>5</td><td>Scheduling URL</td></tr><tr><td>6</td><td>Connect calendar</td></tr><tr><td>7</td><td>Available hours</td></tr><tr><td>8</td><td>Role</td></tr><tr><td>9</td><td>Dashboard (first value)</td></tr></tbody></table></div><p>Most of it is excellent. Two steps are not.</p>` },
       { type: 'prose', title: 'What works', html: `<p><strong>One field to start.</strong> Email is the only field. Type a Gmail address and Calendly offers Google sign-up, which also connects your calendar.</p><p><strong>Smart defaults you can skip.</strong> Available hours are pre-filled (9 to 5, Monday to Friday), and most setup screens offer "Set up later".</p><p><strong>Something ready on arrival.</strong> A 30-minute meeting type already exists on the dashboard, with Copy link and Share. You have something useful in seconds. (One small miss: the checklist still asks you to "Create an event type".)</p>` },
@@ -375,13 +418,17 @@ export const pages = [
     related: [['10 sign-up flows worth copying', '/guides/signup-flows-worth-copying/'], ['Wise gets sign-up right. Then the progress bar vanishes.', '/guides/wise-signup-teardown/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
   },
   {
-    route: '/guides/wise-signup-teardown/', kind: 'guide', slug: 'wise-signup-teardown', crumb: ['Guides', '/guides/'], name: 'Wise gets sign-up right. Then the progress bar vanishes.',
+    route: '/guides/wise-signup-teardown/', kind: 'guide', slug: 'wise-signup-teardown', topic: 'teardowns', topicLabel: 'Teardowns', coverAlt: 'Illustration: a sign-up form with a progress bar that fades out and a question mark.',
+    takeaways: [
+      'A long sign-up isn\'t what loses people. Not knowing how long it is does.',
+      'Wise gets a lot right: one field to start, reasons for sensitive questions, and a home screen with a next step.',
+      'The progress bar vanishes for the last 5 screens. The fix (a concept) is to keep it to the end and show the time left.',
+    ], crumb: ['Guides', '/guides/'], name: 'Wise gets sign-up right. Then the progress bar vanishes.',
     title: 'Wise Sign-up Teardown: Where the Progress Bar Goes | Sebs UX Studio',
     description: 'Wise\'s personal sign-up gets a lot right: one field, clear reasons for sensitive questions, a useful home. Then the progress bar disappears for 5 screens.',
     eyebrow: 'Teardown',
     h1: 'Wise gets sign-up right. Then the progress bar vanishes.',
-    heroImg: ['/assets/guides/wise-teardown.webp', 900, 1126, 'Cover: Wise gets sign-up right. Then the progress bar vanishes.'],
-    published: '2026-11-17', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>A long sign-up isn't what loses people. Not knowing how long it is does.</p><p>Fintech sign-ups have to be long: identity, address and occupation checks are required. So the question isn't how to remove steps. It's how to keep people moving through them. Here is how I'd judge Wise's personal sign-up on the web.</p>` },
       { type: 'prose', title: '1. Count what a new user sees', html: `<ul><li>First screen: "First, enter your email address", with Google, Facebook and Apple sign-up.</li><li>"Check your email", then "Email confirmed".</li><li>Account type, with a progress bar: Account type · Country · 2FA · Password.</li><li>Then the bar disappears, and 5 more screens follow: your details (country, legal name, date of birth), your address (search, manual entry, confirm) and your occupation.</li></ul>` },
@@ -393,13 +440,17 @@ export const pages = [
     related: [['Calendly gets onboarding right. Except one wall.', '/guides/calendly-onboarding-teardown/'], ['10 sign-up flows worth copying', '/guides/signup-flows-worth-copying/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
   },
   {
-    route: '/guides/ux-audit-checklist-b2b-saas/', kind: 'guide', slug: 'ux-audit-checklist-b2b-saas', crumb: ['Guides', '/guides/'], name: 'B2B SaaS website UX audit checklist',
+    route: '/guides/ux-audit-checklist-b2b-saas/', kind: 'guide', slug: 'ux-audit-checklist-b2b-saas', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a clipboard checklist with three ticked items and a pencil.',
+    takeaways: [
+      'Before you start, gather 4 things: a test account, your numbers, one goal and your limits.',
+      'Then work through 30 checks across your homepage, pricing, sign-up, onboarding and errors.',
+      'Rank what you find by how much it hurts and how long the fix is, and start with big problems that are fast to fix.',
+    ], crumb: ['Guides', '/guides/'], name: 'B2B SaaS website UX audit checklist',
     title: 'B2B SaaS Website UX Audit Checklist: 30 Checks | Sebs UX Studio',
     description: 'A B2B SaaS website UX audit checklist: 30 checks across your homepage, pricing, sign-up, onboarding and errors, plus the 4 things to gather before you start.',
     eyebrow: 'Guide · Checklist',
     h1: 'B2B SaaS website UX audit checklist',
-    heroImg: ['/assets/guides/ux-audit-checklist-what-we-see.webp', 900, 1126, 'Before a UX audit: a test account and your numbers, so we see the product the way new users see it.'],
-    published: '2026-11-27', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-27',
     blocks: [
       { type: 'prose', html: `<p>Most UX audit checklists start with screens. This one starts before the screens, because a checklist without a goal turns into a list of opinions.</p><p>Use it on your own B2B SaaS website and product. It takes about an hour. You'll end with a short list of problems, ranked by how much they cost you.</p>` },
       { type: 'prose', title: 'Before you start: gather 4 things', html: `<ol><li><strong>A test account.</strong> Sign up from the live site, as a new user would. Don't use your admin account.</li><li><strong>Your numbers.</strong> How many people start sign-up, and how many finish each step. No analytics? Watch 5 real people try it instead.</li><li><strong>One goal.</strong> One sentence: what does a good new user do in their first week? Every check below is judged against it.</li><li><strong>Your limits.</strong> What can't change: legal rules, verification checks, your tech stack. A fix your team can't build is no fix.</li></ol><figure class="cp-inline"><img src="/assets/guides/ux-audit-checklist-goal-limits.webp" width="900" height="1126" loading="lazy" decoding="async" alt="The goal and limits: so every fix points at one goal."></figure>` },
@@ -449,13 +500,17 @@ export const pages = [
     related: [['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
   {
-    route: '/guides/what-is-a-ux-audit/', kind: 'guide', slug: 'what-is-a-ux-audit', crumb: ['Guides', '/guides/'], name: 'What is a UX audit? What you get, an example and the cost',
+    route: '/guides/what-is-a-ux-audit/', kind: 'guide', slug: 'what-is-a-ux-audit', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a web page with three numbered issues and a magnifying glass.',
+    takeaways: [
+      'A UX audit is a structured review that finds where people struggle or quit, explains why, and ranks the fixes by impact.',
+      'Every issue is scored on how much it hurts and how long the fix is, then placed on a grid: fix now, plan it, batch it or skip it.',
+      'It takes about 5 days and is a fixed fee of $990–$2,500, quoted within 24 hours of a free 20-minute call.',
+    ], crumb: ['Guides', '/guides/'], name: 'What is a UX audit? What you get, an example and the cost',
     title: 'UX Audit: What It Includes, an Example and What It Costs | Sebs UX Studio',
     description: 'What a UX audit is, what you get (with an example of a UX audit report), how fixes are ranked, how long it takes and what it costs. Plain answers from a UX audit service.',
     eyebrow: 'Guide · UX audit',
     h1: 'What is a UX audit? What you get, an example and the cost',
-    heroImg: ['/assets/guides/ux-audit-fix-first-grid.webp', 900, 1126, 'Every issue from a UX audit placed on a grid: fix now, plan it, batch it, skip it.'],
-    published: '2026-11-27', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-27',
     blocks: [
       { type: 'prose', html: `<p>A UX audit is a structured review of your product that finds where people struggle or quit, explains why, and ranks the fixes by impact.</p><p>It is not a redesign. It tells you <strong>what</strong> to fix and <strong>in what order</strong>, so the redesign (if you need one) goes to the right place.</p>` },
       { type: 'prose', title: 'When a UX audit is worth it', html: `<ul><li>Sign-ups are coming in, but few people reach the first useful moment.</li><li>Your team disagrees about what to fix, and every meeting ends in opinions.</li><li>You're about to redesign and want to know which screens actually matter.</li><li>You built fast (or with AI tools) and the product works, but feels unclear.</li></ul><p>When it isn't worth it: if almost nobody reaches your product yet. Then the problem is traffic or positioning, not UX. A good audit tells you that up front.</p>` },
@@ -470,13 +525,17 @@ export const pages = [
     related: [['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
   {
-    route: '/guides/signup-drop-off-analysis/', kind: 'guide', slug: 'signup-drop-off-analysis', crumb: ['Guides', '/guides/'], name: 'Sign-up flow drop-off analysis: find where users quit',
+    route: '/guides/signup-drop-off-analysis/', kind: 'guide', slug: 'signup-drop-off-analysis', topic: 'signup', topicLabel: 'Sign-up & forms', coverAlt: 'Illustration: a search speech bubble next to a brick wall with a padlock.',
+    takeaways: [
+      'List every step, count who reaches each one, and start with the step that loses the most people.',
+      'Then look at that step: order, effort, clarity, errors and memory.',
+      'In the Perplexity example the sign-in wall comes after the question. The fix keeps the same steps and changes the order: answer first, then ask people to sign in.',
+    ], crumb: ['Guides', '/guides/'], name: 'Sign-up flow drop-off analysis: find where users quit',
     title: 'Sign-up Flow Drop-off Analysis: Find Where Users Quit | Sebs UX Studio',
     description: 'How to run a sign-up flow drop-off analysis in 3 steps, with a real worked example: Perplexity\'s first run, where a sign-in wall comes after the user\'s question.',
     eyebrow: 'Guide · Analysis',
     h1: 'Sign-up flow drop-off analysis: find where users quit',
-    heroImg: ['/assets/guides/signup-drop-off-perplexity-cover.webp', 900, 1126, 'Teardown of Perplexity\'s first run: I asked my question, it asked for my email.'],
-    published: '2026-11-27', baLoc: 'guide', relatedLabel: 'Related guides',
+    published: '2026-11-27',
     blocks: [
       { type: 'prose', html: `<p>A sign-up drop-off analysis answers one question: <strong>at which step do people give up, and why?</strong></p><p>Most teams skip the first half. They guess the step, then redesign it. Here is how to do it properly, with a real example at the end.</p>` },
       { type: 'prose', title: 'Step 1: List every step, in order', html: `<p>Write down every screen from the first click to the first useful moment. Include the ones that feel small: email verification, permission pop-ups, cookie banners, "choose a plan".</p><p>The first useful moment is the step where the product actually helps. For a search tool, it's seeing an answer. For a scheduling tool, it's sharing a booking link.</p>` },
@@ -523,7 +582,102 @@ function block(b, idx) {
   }
 }
 
+/* ---------------------------------------------------------------- guides: shared helpers */
+export const TOPICS = [
+  { key: 'audits', label: 'UX audits', slugs: ['what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'drop-off-method'] },
+  { key: 'signup', label: 'Sign-up & forms', slugs: ['signup-drop-off-analysis', 'cut-fields-not-steps', 'error-messages', 'ab-test-sign-up', 'signup-flows-worth-copying'] },
+  { key: 'kyc', label: 'KYC & identity', slugs: ['kyc-drop-off-ux', 'id-upload-ux-checklist'] },
+  { key: 'ai', label: 'AI products', slugs: ['accountability-check', 'explain-ai-rejections'] },
+  { key: 'teardowns', label: 'Teardowns', slugs: ['calendly-onboarding-teardown', 'wise-signup-teardown'] },
+];
+const FEATURED = ['what-is-a-ux-audit', 'drop-off-method', 'ux-audit-checklist-b2b-saas'];
+const GUIDE_UPDATED = '2026-11-27'; // sitemap lastmod for guides after the redesign
+const guideBySlug = sl => pages.find(p => p.kind === 'guide' && p.slug === sl);
+export const coverSrc = (g, w) => `/assets/guides/covers/${g.slug}-${w}.webp`;
+export const coverOg = g => `/assets/guides/covers/${g.slug}-og.jpg`;
+export const guideLastmod = () => GUIDE_UPDATED;
+const strip = h => String(h).replace(/\{\{icon:\w+\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ');
+const readCache = new Map();
+function readMin(g) {
+  if (!readCache.has(g.slug)) {
+    const words = strip(g.blocks.map(b => block(b)).join(' ')).split(/\s+/).filter(Boolean).length;
+    readCache.set(g.slug, Math.max(1, Math.ceil(words / 220)));
+  }
+  return readCache.get(g.slug);
+}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
+const slugify = t => t.toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// 3 related guides: guide entries from "related" first, topped up from the same topic, then from the rest. Never services or work pages.
+export function relatedGuides(g) {
+  const out = [];
+  const add = x => { if (x && x.slug !== g.slug && !out.includes(x) && out.length < 3) out.push(x); };
+  (g.related || []).filter(([, u]) => u.startsWith('/guides/')).forEach(([, u]) => add(guideBySlug(u.split('/')[2])));
+  const t = TOPICS.find(t => t.key === g.topic);
+  t.slugs.forEach(sl => add(guideBySlug(sl)));
+  TOPICS.flatMap(t2 => t2.slugs).forEach(sl => add(guideBySlug(sl)));
+  return out;
+}
+
+// One card = one link: the title is the link text, and a stretched ::after makes the whole card clickable.
+export function guideCard(g, large = false) {
+  return `<li class="gc${large ? ' gc-lg' : ''}" data-topic="${g.topic}"><img class="gc-img" src="${coverSrc(g, 800)}" srcset="${coverSrc(g, 800)} 800w, ${coverSrc(g, 1200)} 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">${g.topicLabel}</span><h3 class="gc-title"><a class="gc-a" href="${g.route}">${g.name}</a></h3><p class="gc-sum">${g.description}</p><span class="gc-meta">${readMin(g)} min read</span></div></li>`;
+}
+
+// "Latest guides" block for the home page, just above the FAQ
+export function latestGuidesSection() {
+  const g = ['what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'signup-drop-off-analysis'].map(guideBySlug);
+  return `<section class="section lg-sec" id="guides" aria-labelledby="lg-title"><div class="wrap">
+  <div class="lg-head"><h2 class="t-h1" id="lg-title">Latest guides</h2><a class="lg-all" href="/guides/">See all guides <span aria-hidden="true">→</span></a></div>
+  <ul class="gx-grid">${g.map(x => guideCard(x)).join('')}</ul>
+</div></section>`;
+}
+
+function guideBody(p) {
+  // article blocks: add ids to the H2s, collect the table of contents, and put the soft CTA after the 3rd H2
+  const toc = []; const used = new Set(); let n = 0; let cta = false; const parts = [];
+  const soft = `<aside class="gd-soft" aria-label="UX audit"><p>Want this done on your product? <a href="/services/onboarding-kyc-audit/">See the UX audit <span aria-hidden="true">→</span></a></p></aside>`;
+  for (const b of p.blocks) {
+    let h = block(b);
+    h = h.replace(/<h2 class="cp-h2">(.*?)<\/h2>/g, (_, inner) => {
+      const text = strip(inner.replace(/<span class="cn">.*?<\/span>/, '')).replace(/\s+/g, ' ').trim();
+      let id = slugify(text) || 'section'; let k = 2; while (used.has(id)) id = `${slugify(text)}-${k++}`; used.add(id);
+      toc.push([id, text]); n++;
+      return `<h2 class="cp-h2" id="${id}">${inner}</h2>`;
+    });
+    parts.push(h);
+    if (!cta && n >= 3) { parts.push(soft); cta = true; }
+  }
+  if (!cta) parts.push(soft);
+  const tocList = `<ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol>`;
+  const rel = relatedGuides(p);
+  return `{{> nav}}
+<main id="main">
+<section class="work-head cp-head"><div class="wrap cp-crumbbar"><nav class="crumb-path" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="${p.crumb[1]}">${p.crumb[0]}</a></li><li><span aria-current="page">${p.name}</span></li></ol></nav></div></section>
+<div class="wrap gd-grid" data-gd>
+  <div class="gd-col">
+    <header class="gd-head">
+      <p class="t-label eyebrow-g">${p.topicLabel}</p>
+      <h1 class="gd-h1">${p.h1}</h1>
+      <p class="gd-sum">${p.description}</p>
+      <p class="gd-by">By Muhammad Haseeb · <time datetime="${p.published}">${fmtDate(p.published)}</time> · ${readMin(p)} min read</p>
+    </header>
+    <figure class="gd-cover"><img src="${coverSrc(p, 1200)}" srcset="${coverSrc(p, 1200)} 1200w, ${coverSrc(p, 2400)} 2400w" sizes="(min-width:728px) 680px, calc(100vw - 40px)" width="1200" height="630" alt="${esc(p.coverAlt)}" fetchpriority="high" decoding="async"></figure>
+    <aside class="gd-key" aria-labelledby="gd-key-h"><h2 id="gd-key-h" class="gd-key-h">Key takeaways</h2><ul>${p.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>
+    <details class="gd-toc-m"><summary>On this page</summary>${tocList}</details>
+    <div class="gd-body">${parts.join('\n')}</div>
+  </div>
+  <aside class="gd-rail"><nav class="gd-toc" aria-label="On this page"><h2 class="gd-toc-h">On this page</h2>${tocList}</nav></aside>
+</div>
+<section class="cp-sec cp-last gd-related"><div class="wrap"><h2 class="gx-h2">Related guides</h2><ul class="gx-grid">${rel.map(g => guideCard(g)).join('')}</ul></div></section>
+{{> cta-flush}}
+</main>
+{{> footer}}`;
+}
+
 export function contentBody(p) {
+  if (p.kind === 'guide') return guideBody(p);
   const rel = p.related ? `<section class="cp-sec cp-last"><div class="wrap"><h2 class="cp-h2">${p.relatedLabel || 'Related'}</h2><ul class="cp-related">${p.related.map(([t, u]) => `<li><a href="${u}"><span>${t}</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></a></li>`).join('')}</ul></div></section>` : '';
   const sec = p.secondary ? `<a class="btn btn-secondary" href="${p.secondary[1]}">${p.secondary[0]}</a>` : '';
   return `{{> nav}}
@@ -546,30 +700,20 @@ ${rel}
 {{> footer}}`;
 }
 
-const FIRST = ['drop-off-method', 'what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'signup-drop-off-analysis']; // shown first, in this order
-function orderedGuides(all) { return [...FIRST.map(sl => all.find(g => g.slug === sl)).filter(Boolean), ...all.filter(g => !FIRST.includes(g.slug))]; }
-const guideCard = g => `<li><a href="${g.route}"><span class="t-label eyebrow-g">${g.eyebrow}</span><h3>${g.name}</h3><p>${g.description}</p><span class="cc-link"><span>Read the guide</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></span></a></li>`;
-
-// "Latest guides" block for the home page, just above the FAQ
-export function latestGuidesSection() {
-  const g = ['what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'signup-drop-off-analysis'].map(sl => pages.find(p => p.slug === sl));
-  return `<section class="section lg-sec" id="guides" aria-labelledby="lg-title"><div class="wrap">
-  <div class="lg-head"><h2 class="t-h1" id="lg-title">Latest guides</h2><a class="lg-all" href="/guides/">See all guides <span aria-hidden="true">→</span></a></div>
-  <ul class="cp-cards cp-guides" data-n="3">${g.map(guideCard).join('')}</ul>
-</div></section>`;
-}
-
 export function guidesIndexBody() {
-  const all = pages.filter(p => p.kind === 'guide');
-  const gs = orderedGuides(all);
+  const featured = FEATURED.map(guideBySlug);
   return `{{> nav}}
 <main id="main">
 <section class="work-head cp-head"><div class="wrap">
   <p class="t-label eyebrow-g">Guides</p>
-  <h1 class="work-title t-display">Practical guides on <span class="hl">sign-up and onboarding UX</span></h1>
+  <h1 class="work-title t-display">Practical guides on <span class="hl"><span class="nb">sign-up</span> and onboarding UX</span></h1>
   <p class="t-xl work-sub">Short, specific guides for teams who lose users at sign-up, onboarding and identity checks.</p>
+  <div class="gx-chips" role="group" aria-label="Filter guides by topic" hidden><button type="button" class="gx-chip" data-filter="all" aria-pressed="true">All</button>${TOPICS.map(t => `<button type="button" class="gx-chip" data-filter="${t.key}" aria-pressed="false">${t.label}</button>`).join('')}</div>
+  <p class="sr-only" role="status" id="gx-status"></p>
 </div></section>
-<section class="cp-sec cp-last"><div class="wrap"><h2 class="sr-only">All guides</h2><ul class="cp-cards cp-guides">${gs.map(guideCard).join('')}</ul></div></section>
+<section class="cp-sec gx-sec" id="gx-start" aria-labelledby="gx-start-h"><div class="wrap"><h2 class="gx-h2" id="gx-start-h">Start here</h2><ul class="gx-grid gx-feat">${featured.map(g => guideCard(g, true)).join('')}</ul></div></section>
+${TOPICS.map(t => `<section class="cp-sec gx-sec gx-group" data-topic="${t.key}" aria-labelledby="gx-${t.key}"><div class="wrap"><h2 class="gx-h2" id="gx-${t.key}">${t.label}</h2><ul class="gx-grid">${t.slugs.map(sl => guideCard(guideBySlug(sl))).join('')}</ul></div></section>`).join('\n')}
+<div class="cp-last"></div>
 {{> cta-flush}}
 </main>
 {{> footer}}`;
@@ -580,7 +724,7 @@ export function jsonld(p) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [p.crumb[0], p.crumb[1]], [p.name, p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   const main = p.kind === 'service'
     ? { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide' }
-    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + p.heroImg[0], datePublished: p.published, author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
+    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: p.published, author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
     : { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, datePublished: '2026-11-01', author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } };
   return [main, crumbs];
 }
