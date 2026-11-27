@@ -17,6 +17,14 @@ const FAQ = {
 const wk = f => `/assets/work/${f}`, gd = f => `/assets/guides/${f}`;
 
 export const pages = [
+  {
+    route: '/services/ux-audit/', kind: 'service', custom: 'ux-audit', crumb: ['Services', '/services/'], name: 'UX audit',
+    title: 'UX Audit Services for SaaS & Fintech | Sebs UX Studio',
+    description: 'A 5-day UX audit agency for SaaS, fintech and AI-built products. Find where users quit, why, and what to fix first. From $990. Book a free call.',
+    eyebrow: 'UX audit services', lastmod: '2026-11-27',
+    og: { src: '/assets/guides/covers/what-is-a-ux-audit-og.jpg', w: 1200, h: 630, alt: 'Illustration: a web page with three numbered issues and a magnifying glass.', type: 'website' },
+    blocks: [],
+  },
   /* ---------------------------------------------------------------- services */
   {
     route: '/services/onboarding-kyc-audit/', kind: 'service', crumb: ['Services', '/services/'], name: 'Onboarding & KYC audit',
@@ -676,7 +684,69 @@ function guideBody(p) {
 {{> footer}}`;
 }
 
+/* ---------------------------------------------------------------- /services/ux-audit/ (transactional page for "ux audit services" and "ux audit agency") */
+const CAL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ32INOt4NQ-jlcI16lQGxmhzbZtDGwv-fZxmy0i0vkRTPTd_fSq0ubC-Y2jnK8IqYn7hVKk2KGv';
+const UXA_FAQ = [
+  ['What is a UX audit?', 'A UX audit is a review of your product against real user behaviour and proven usability rules. It shows where users struggle, why, and which fixes will help most. Read our full guide: <a href="/guides/what-is-a-ux-audit/">What is a UX audit?</a>'],
+  ['How much do UX audit services cost?', 'Our UX audit costs $990–$2,500, depending on how many flows we review. You get a fixed quote within 24 hours of a free call.'],
+  ['How long does a UX audit take?', 'Five working days, plus a 30-minute walkthrough call.'],
+  ['Do you need access to our analytics?', 'It helps, but it isn\'t required. Without analytics we use session recordings, user tests and usability heuristics.'],
+  ['Do you audit websites or only apps?', 'Both. We run website UX audits on the pages that lead to sign-up, and app audits on sign-up and onboarding.'],
+  ['Do you sign an NDA?', 'Yes, before we see any product data.'],
+];
+function uxAuditBody(p) {
+  const btn = (loc, label = 'Book a UX audit') => `<a class="btn btn-primary" href="/start/" data-ba="${loc}">${label}<span class="arr" aria-hidden="true">{{icon:arrow}}</span></a>`;
+  const call = (txt) => `<a class="svc-link" href="${CAL}" target="_blank" rel="noopener">${txt}<span class="arr" aria-hidden="true">{{icon:arrow}}</span></a>`;
+  const sec = (h2, inner) => `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${h2}</h2>${inner}</div></div></section>`;
+  return `{{> nav}}
+<main id="main">
+<section class="work-head cp-head"><div class="wrap cp-crumbbar"><nav class="crumb-path" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><span aria-current="page">UX audit</span></li></ol></nav></div>
+<div class="wrap"><div class="cp-hero-copy">
+  <p class="t-label eyebrow-g">UX audit services</p>
+  <h1 class="work-title t-display">A UX audit agency that finds <span class="hl">where your users quit</span></h1>
+  <p class="t-xl work-sub">A 5-day UX audit for SaaS, fintech and AI-built products. We find the step where new users give up, prove why, and rank what to fix first.</p>
+  <div class="cp-actions">${btn('audit_page_hero')}${call('Or book a free 20-minute call first')}</div>
+  <p class="ua-trust">★ 5.0 client rating · 70+ projects · Fixed quote within 24 hours</p>
+</div></div></section>
+<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">What our UX audit services cover</h2><ul class="cp-cards" data-n="4">
+  <li><h3>Sign-up and onboarding</h3><p>Every step from first visit to first result.</p></li>
+  <li><h3>Identity checks and KYC</h3><p>ID upload, selfie, address and bank steps.</p></li>
+  <li><h3>Website UX audit</h3><p>The pages that send people to sign up.</p></li>
+  <li><h3>UI UX audit</h3><p>Copy, error messages, layout and accessibility on each screen.</p></li>
+</ul></div></section>
+<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">How the 5-day UX audit works</h2><ol class="cp-steps" data-n="4">
+  <li><span class="sn">01</span><h3>Find the quit point</h3><p><strong>Day 1.</strong> We map how many people reach each step. The biggest drop is your quit point. You get: a drop-off map.</p></li>
+  <li><span class="sn">02</span><h3>Prove why people leave</h3><p><strong>Days 2–4.</strong> Analytics, session recordings, and user tests where needed. You get: annotated screens.</p></li>
+  <li><span class="sn">03</span><h3>Rank every fix</h3><p><strong>Day 5.</strong> Each issue scored by impact and effort. Quick wins first. You get: a prioritized fix list.</p></li>
+  <li><span class="sn">04</span><h3>Walk through it together</h3><p>A 30-minute call with your team. You get: a clear plan your developers can start on.</p></li>
+</ol></div></section>
+${sec('What you get', `<ul class="cp-list"><li>{{icon:check}}<span>Drop-off map of your sign-up and onboarding</span></li><li>{{icon:check}}<span>Annotated screens showing each problem and why it happens</span></li><li>{{icon:check}}<span>Prioritized fix list: quick wins, planned rebuilds, and what to skip</span></li><li>{{icon:check}}<span>30-minute walkthrough call</span></li></ul><p class="ua-link"><a class="svc-link" href="/#audit">See a sample UX audit<span class="arr" aria-hidden="true">{{icon:arrow}}</span></a></p>`)}
+${sec('UX audit pricing', `<p class="ua-price"><strong>UX audit: $990–$2,500 · 5 days.</strong> Price depends on the number of flows.</p><p>Fixed quote within 24 hours of a free 20-minute call.</p><div class="cp-actions ua-act">${btn('audit_page_pricing')}</div>`)}
+<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">Why teams choose Sebs UX Studio</h2><ul class="cp-cards" data-n="4">
+  <li><h3>Onboarding is all we audit</h3><p>Sign-up, verification and first-run flows, not whole brand sites.</p></li>
+  <li><h3>Fintech and KYC experience</h3><p>We design identity verification flows every day, so compliance steps stay in.</p></li>
+  <li><h3>Evidence over opinion</h3><p>Every finding is backed by data, recordings or a user test.</p></li>
+  <li><h3>You talk to the designer</h3><p>Muhammad Haseeb runs every audit himself.</p></li>
+</ul></div></section>
+<section class="cp-sec"><div class="wrap"><figure class="ua-quote"><blockquote><p>Everything was fantastic and exceeded all expectations! I can highly recommend this service provider! I would gladly use them again!</p></blockquote><figcaption>Bernardo, client in Germany</figcaption></figure></div></section>
+<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">UX audit FAQs</h2><div class="cp-faq">${UXA_FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>
+<section class="cp-sec cp-last"><div class="wrap"><div class="ua-band"><h2 class="t-h1">Find your quit point this week</h2><p class="t-lg">Book a UX audit, or start with a free 20-minute call.</p><div class="cp-actions">${btn('audit_page_closing')}<a class="btn btn-secondary" href="${CAL}" target="_blank" rel="noopener">Book a free call</a></div></div></div></section>
+<section class="cp-sec cp-last ua-more"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">Learn more</h2><ul class="cp-links ua-links"><li><a href="/guides/what-is-a-ux-audit/">What is a UX audit? What you get, an example and the cost</a></li><li><a href="/guides/ux-audit-checklist-b2b-saas/">B2B SaaS website UX audit checklist</a></li><li><a href="/guides/signup-drop-off-analysis/">Sign-up flow drop-off analysis: find where users quit</a></li><li><a href="/services/onboarding-kyc-audit/">Onboarding and KYC audit</a></li></ul></div></div></section>
+</main>
+{{> footer}}`;
+}
+
+function uxAuditJsonld(p) {
+  const url = SITE + p.route; const plain = h => String(h).replace(/<[^>]*>/g, '');
+  return [
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'UX audit', description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide', offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', minPrice: 990, maxPrice: 2500 } } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: UXA_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/'], ['UX audit', p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+  ];
+}
+
 export function contentBody(p) {
+  if (p.custom === 'ux-audit') return uxAuditBody(p);
   if (p.kind === 'guide') return guideBody(p);
   const rel = p.related ? `<section class="cp-sec cp-last"><div class="wrap"><h2 class="cp-h2">${p.relatedLabel || 'Related'}</h2><ul class="cp-related">${p.related.map(([t, u]) => `<li><a href="${u}"><span>${t}</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></a></li>`).join('')}</ul></div></section>` : '';
   const sec = p.secondary ? `<a class="btn btn-secondary" href="${p.secondary[1]}">${p.secondary[0]}</a>` : '';
@@ -720,6 +790,7 @@ ${TOPICS.map(t => `<section class="cp-sec gx-sec gx-group" data-topic="${t.key}"
 }
 
 export function jsonld(p) {
+  if (p.custom === 'ux-audit') return uxAuditJsonld(p);
   const url = SITE + p.route;
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [p.crumb[0], p.crumb[1]], [p.name, p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   const main = p.kind === 'service'

@@ -61,7 +61,7 @@ for (const pg of pages) {
     gaconnect: GA_ON ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '',
     consent: GA_ON ? subst(partial('consent'), { gaid: GA_ID }) : '',
     title: pg.title, description: pg.description, canonical, ogimage: SITE + (pg.og ? pg.og.src : '/assets/og.png'),
-    ogtype: pg.og ? 'article' : 'website',
+    ogtype: pg.og ? (pg.og.type || 'article') : 'website',
     ogdims: pg.og ? `<meta property="og:image:width" content="${pg.og.w}"><meta property="og:image:height" content="${pg.og.h}"><meta property="og:image:alt" content="${String(pg.og.alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">` : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sebs UX Studio: find where users drop off, then fix it">',
     jsonld: pg.jsonld ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld)}</script>` : '',
     pageclass: pg.pageClass || '', body, ckconnect: CK_ORIGIN ? ' ' + CK_ORIGIN : '',

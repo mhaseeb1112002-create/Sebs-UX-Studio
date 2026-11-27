@@ -267,3 +267,16 @@
 @media (max-width:767px){.gd-related{padding-top:48px}}
 
 .nb{white-space:nowrap}
+
+/* /services/ux-audit/ */
+.ua-trust{margin:0;font:600 15px/24px var(--font-body);color:var(--primitive-slate-500)}
+.cp-prose a.btn{text-decoration:none;font-weight:600}
+.ua-price{font-size:19px!important;line-height:28px!important;color:var(--primitive-ink-900)!important}
+.ua-act{padding-top:12px}.ua-link{margin-top:16px!important}
+.ua-quote{margin:0;max-width:760px;padding:28px 32px;border-left:4px solid var(--primitive-green-400);background:var(--primitive-green-100);border-radius:0 var(--radius-lg) var(--radius-lg) 0}
+.ua-quote blockquote{margin:0}.ua-quote p{margin:0;font:600 20px/32px var(--font-head);color:var(--primitive-ink-900)}
+.ua-quote figcaption{margin-top:14px;font:500 15px/24px var(--font-body);color:var(--primitive-ink-700)}
+.ua-band{padding:48px;border-radius:var(--radius-xl,32px);background:var(--primitive-green-100);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.ua-band p{margin:0;color:var(--primitive-ink-700)}
+@media (max-width:767px){.ua-band{padding:28px 22px}.ua-quote{padding:22px}.ua-quote p{font-size:18px;line-height:28px}}
+.ua-links a{display:block;padding-block:6px}
