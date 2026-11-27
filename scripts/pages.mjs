@@ -2,20 +2,17 @@ import faq from './faq-data.mjs';
 const SITE = (process.env.SITE_URL || 'https://sebsuxstudio.com').replace(/\/$/, '');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const faqitems = faq.map(([q, a], i) => `<div class="faq-item${i === 0 ? ' is-open' : ''}"><h3><button class="faq-q" type="button" aria-expanded="${i === 0}" aria-controls="faq-a${i}" id="faq-q${i}"><span>${esc(q)}</span><span class="faq-ic" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><div><p>${esc(a)}</p></div></div></div>`).join('\n      ');
+const HOME_GRAPH = [{"@type": "ProfessionalService", "name": "Sebs UX Studio", "url": "__SITE__", "description": "UX audit agency for SaaS, fintech and AI-built products: UX audits, redesign sprints and AI-built product polish.", "founder": {"@type": "Person", "name": "Muhammad Haseeb"}, "areaServed": "Worldwide", "priceRange": "$990–$8,000", "sameAs": ["https://www.linkedin.com/in/muhammad-haseeb-ux/", "https://www.behance.net/muhammadhaseeb194", "https://dribbble.com/m-haseeb1112002", "https://www.instagram.com/sebs.studio_ux/"], "logo": "__SITE__/assets/favicon.svg", "email": "hello@sebsuxstudio.com", "telephone": "+92 337 2186894", "address": {"@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK"}}, {"@type": "WebSite", "name": "Sebs UX Studio", "url": "__SITE__"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a UX audit?", "acceptedAnswer": {"@type": "Answer", "text": "A structured review of your product that finds where people struggle or quit, explains why, and ranks the fixes by impact. It tells you what to fix first, before you spend on a redesign."}}, {"@type": "Question", "name": "How much does a UX audit cost?", "acceptedAnswer": {"@type": "Answer", "text": "$990–$2,500, depending on how many flows we review. You get a fixed quote within 24 hours of a free 20-minute call."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "5 days: a short call on day 1, the audit on days 2–5, then a 30-minute walkthrough with your team."}}, {"@type": "Question", "name": "Do you audit KYC and identity verification flows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We never ask you to remove a required check. We make the steps around it clear, so more people get through."}}, {"@type": "Question", "name": "Do you sign an NDA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Send yours before we start, or we can share a simple one."}}, {"@type": "Question", "name": "What if we don’t have analytics?", "acceptedAnswer": {"@type": "Answer", "text": "That’s fine. We tell you up front and find the quit point with user tests instead."}}]}];
 const home = {
   route: '/',
-  title: 'UX Audits & Redesigns for SaaS and Fintech | Sebs UX Studio',
-  description: 'Find where users drop off in signup, onboarding and KYC. UX audits, redesign sprints, new product builds and AI-built product polish. Book your audit.',
+  title: 'UX Audit Agency for SaaS & Fintech | Sebs UX Studio',
+  description: 'A UX audit agency for SaaS, fintech and AI-built products. Find the step where new users quit, why, and what to fix first. Free 20-minute call.',
+  ogDescription: 'Every sign-up has a quit point. Our UX audit finds yours: where new users give up, why, and what to fix first.',
   body: '<<home>>',
-  vars: { home: '/', workcurrent: '', faqitems, latestguides: latestGuidesSection() },
+  pageClass: 'cx',
+  vars: { home: '/', workcurrent: '' },
   lastmod: '2026-11-27',
-  jsonld: { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE, logo: SITE + '/assets/favicon.svg', email: 'hello@sebsuxstudio.com', telephone: '+92 337 2186894', address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' }, areaServed: 'Worldwide', founder: { '@type': 'Person', name: 'Muhammad Haseeb' },
-      sameAs: ['https://www.linkedin.com/in/muhammad-haseeb-ux/', 'https://www.behance.net/muhammadhaseeb194', 'https://dribbble.com/m-haseeb1112002', 'https://www.instagram.com/sebs.studio_ux/'],
-      makesOffer: ['Onboarding & KYC audit', 'Conversion redesign sprint', 'Team coaching & design system', 'Product build & polish'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) },
-    { '@type': 'WebSite', name: 'Sebs UX Studio', url: SITE },
-    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  ] },
+  jsonld: { '@context': 'https://schema.org', '@graph': JSON.parse(JSON.stringify(HOME_GRAPH).replace(/__SITE__/g, SITE)) },
 };
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';
@@ -35,7 +32,7 @@ const nf = { route: '/404', title: 'Page not found | Sebs UX Studio', descriptio
 const start = { route: '/start/', title: 'Start a Project | Sebs UX Studio', description: 'Book your audit, a redesign or a new product design. Tell me what you need and I reply by email with next steps and pricing.', body: startBody, vars: { home: '/', workcurrent: '' } };
 const privacy = { route: '/privacy/', title: 'Privacy policy | Sebs UX Studio', description: 'What Sebs UX Studio collects, why, and how to ask for your messages to be deleted.', body: privacyBody, vars: { home: '/', workcurrent: '' } };
 const newest = guideLastmod();
-const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.og && p.kind !== 'guide' ? { og: p.og } : {}), ...(p.kind === 'guide' ? { og: { src: coverOg(p), w: 1200, h: 630, alt: p.coverAlt }, lastmod: guideLastmod() } : {}) }));
+const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), ...(p.pageClass ? { pageClass: p.pageClass } : {}), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.og && p.kind !== 'guide' ? { og: p.og } : {}), ...(p.kind === 'guide' ? { og: { src: coverOg(p), w: 1200, h: 630, alt: p.coverAlt }, lastmod: guideLastmod() } : {}) }));
 const guidesTpl = { route: guidesIndex.route, title: guidesIndex.title, description: guidesIndex.description, body: guidesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
 const servicesTpl = { route: servicesIndex.route, title: servicesIndex.title, description: servicesIndex.description, body: servicesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
 export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, guidesTpl, start, privacy, nf];

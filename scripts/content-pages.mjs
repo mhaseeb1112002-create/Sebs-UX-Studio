@@ -21,42 +21,11 @@ export const pages = [
     route: '/services/ux-audit/', kind: 'service', custom: 'ux-audit', crumb: ['Services', '/services/'], name: 'UX audit',
     title: 'UX Audit Services for SaaS & Fintech | Sebs UX Studio',
     description: 'A 5-day UX audit agency for SaaS, fintech and AI-built products. Find where users quit, why, and what to fix first. From $990. Book a free call.',
-    eyebrow: 'UX audit services', lastmod: '2026-11-27',
+    eyebrow: 'UX audit services', lastmod: '2026-11-27', pageClass: 'cx',
     og: { src: '/assets/guides/covers/what-is-a-ux-audit-og.jpg', w: 1200, h: 630, alt: 'Illustration: a web page with three numbered issues and a magnifying glass.', type: 'website' },
     blocks: [],
   },
   /* ---------------------------------------------------------------- services */
-  {
-    route: '/services/onboarding-kyc-audit/', kind: 'service', crumb: ['Services', '/services/'], name: 'Onboarding & KYC audit',
-    title: 'UX Audit Services for SaaS & Fintech Onboarding | Sebs UX Studio',
-    description: 'UX audit services for SaaS and fintech teams. We find the step where users quit, rank every fix by impact, and hand over a clear plan in 5 days. $990–$2,500.',
-    lastmod: '2026-11-27',
-    eyebrow: 'Onboarding & KYC audit',
-    h1: 'A UX audit for fintech <span class="hl">onboarding and KYC</span>',
-    lede: 'I find the exact screen where users leave your signup or identity verification flow, and tell you what to fix first. You get a drop-off map, a prioritized fix list and a 30-minute walkthrough call. It takes about 5 days.',
-    secondary: ['See a sample audit', '/#audit'],
-    heroImg: [wk('kyc-id-upload-redesign-screen-1.webp'), 1176, 840, 'An ID upload screen with three numbered issues next to the ranked list of findings'],
-    blocks: [
-      { type: 'cards', title: 'What you get', items: [
-        ['Drop-off map', 'Every step of your flow, with where people leave and the likely reasons why.'],
-        ['Prioritized fix list', 'Each issue ranked by impact, with the screen marked and a fix you can ship.'],
-        ['30-minute walkthrough', 'A call to go through the findings with your team and agree what to fix first.'],
-      ] },
-      { type: 'prose', title: 'Why an audit before a redesign', html: '<p>Analytics shows where users leave. It does not show why. A drop at the ID upload step could mean a blurry camera view, a vague error, a long wait or a rejection that nobody explained.</p><p>The audit connects the two. I go through your flow screen by screen, line up what I find with your numbers, and rank the problems by how much they cost you. Then you know what to fix first, and what to leave alone.</p><p>I never ask you to remove a verification check. Compliance sets the floor. I make the steps around it clear, so people get through them.</p><p>New to audits? See <a href="/guides/what-is-a-ux-audit/">what a UX audit includes</a>.</p>' },
-      { type: 'prose', title: 'How I review and rate the flow', html: `<p>I review every screen against established usability principles, for example visibility of system status, error prevention, and helping users recognize, diagnose and recover from errors. Each finding names the principle it breaks.</p><p>I rate each finding High, Medium or Low by how often the problem happens, how much it hurts and how long it lasts. That is how the fix list gets its order.</p>` },
-      { type: 'list', title: 'What I review', items: ['Signup and account creation', 'Identity verification: document choice, ID upload, selfie or liveness check', 'Error messages and how users recover from them', 'Waiting and pending states', 'Rejections, and how they are explained'] },
-      { type: 'prose', title: 'When you need more than a review', html: '<p>If the audit raises questions only users can answer, I can add usability tests with real people, or discovery research such as interviews before design starts. I scope these separately after the audit.</p>' },
-      { type: 'partial', name: 'audit' },
-      { type: 'steps', title: 'How the 5 days run', items: [
-        ['Day 1 · Discover', 'A short call to understand your product, users and goals.'],
-        ['Days 2 to 5 · Diagnose', 'I map the flow, find the drop-off points and rank them by impact.'],
-        ['End of week · Walkthrough', 'You get the drop-off map and the prioritized fix list, and we go through them together on a 30-minute call.'],
-      ] },
-      { type: 'prose', title: 'Who it is for', html: '<p>Seed to Series A B2B SaaS and fintech teams, especially those without an in-house designer. It also suits identity and KYC products, digital banks and lenders, and AI products where users must trust an automated decision.</p>' },
-      { type: 'faq', items: [FAQ.audit, FAQ.checks, FAQ.sdk, FAQ.priceAudit, FAQ.access, FAQ.nda] },
-    ],
-    related: [['Conversion redesign sprint', '/services/redesign-sprint/'], ['Team coaching & design system', '/services/team-coaching/'], ['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['KYC ID upload: audit and redesign (concept)', '/work/kyc-id-upload-redesign/']],
-  },
   {
     route: '/services/redesign-sprint/', kind: 'service', crumb: ['Services', '/services/'], name: 'Conversion redesign sprint',
     title: 'Onboarding Redesign Sprint for Fintech | Sebs UX Studio',
@@ -81,7 +50,7 @@ export const pages = [
       { type: 'prose', title: 'Start with the audit', html: '<p>Most clients start with the audit, then move to a sprint. The audit shows which flow loses the most users, so the sprint goes where it counts.</p>' },
       { type: 'faq', items: [FAQ.priceSprint, FAQ.design, FAQ.checks, FAQ.access] },
     ],
-    related: [['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['Product build & polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
+    related: [['UX audit', '/services/ux-audit/'], ['Product build & polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
   },
   {
     route: '/services/build-and-polish/', kind: 'service', crumb: ['Services', '/services/'], name: 'Product build & polish',
@@ -110,7 +79,7 @@ export const pages = [
       { type: 'prose', title: 'How long it takes', html: '<p>A polish takes about 1 to 2 weeks. A new product depends on scope, so I price it after a short intro call.</p>' },
       { type: 'faq', items: [FAQ.design, FAQ.priceBuild, FAQ.ai, FAQ.nda] },
     ],
-    related: [['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['Conversion redesign sprint', '/services/redesign-sprint/'], ['Meemi Art: pattern store & design system', '/work/meemi-art-design-system/']],
+    related: [['UX audit', '/services/ux-audit/'], ['Conversion redesign sprint', '/services/redesign-sprint/'], ['Meemi Art: pattern store & design system', '/work/meemi-art-design-system/']],
   },
   {
     route: '/services/team-coaching/', kind: 'service', crumb: ['Services', '/services/'], name: 'Team coaching & design system',
@@ -133,10 +102,10 @@ export const pages = [
         ['Plan', 'We agree what you will receive, who takes part and what to prepare.'],
         ['Deliver', 'I run the sessions or the review. You get a short written summary of what we found and what to do next.'],
       ] },
-      { type: 'prose', title: 'Start with the audit if you can', html: '<p>If your problem is one flow, such as signup or ID verification, the <a href="/services/onboarding-kyc-audit/">onboarding and KYC audit</a> is the faster first step. Coaching suits the wider question of how your team works.</p>' },
+      { type: 'prose', title: 'Start with the audit if you can', html: '<p>If your problem is one flow, such as signup or ID verification, the <a href="/services/ux-audit/">onboarding and KYC audit</a> is the faster first step. Coaching suits the wider question of how your team works.</p>' },
       { type: 'faq', items: [FAQ.scope, FAQ.access, FAQ.nda] },
     ],
-    related: [['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['Product build & polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
+    related: [['UX audit', '/services/ux-audit/'], ['Product build & polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
   },
   /* ------------------------------------------------------------------ guides */
   {
@@ -184,7 +153,7 @@ export const pages = [
       ] },
       { type: 'prose', title: 'Fewer drop-offs, same controls', html: '<p>Reducing friction must not weaken your checks. Some steps have to stay. Ask your compliance team which ones before you change a flow, then make those steps as clear as they can be.</p>' },
     ],
-    related: [['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/'], ['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/']],
+    related: [['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/'], ['UX audit', '/services/ux-audit/'], ['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/']],
   },
   {
     route: '/guides/id-upload-ux-checklist/', kind: 'guide', slug: 'id-upload-ux-checklist', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: a phone scanning an ID card inside a frame, with a green tick.',
@@ -211,7 +180,7 @@ export const pages = [
       { type: 'check', title: 'Accessibility', nng: 'Face checks reject people with disabilities more often, and a passport fallback fails people whose hands shake. Do not leave anyone without a route.', items: ['Test with people who have disabilities, not only with your own team', 'Offer another route if a face check or a steady hand is required', 'Pair every status color with an icon and words', 'Keep text readable on small phones and in bright light'] },
       { type: 'note', html: 'Want all 36 checks? <a href="/#checklist">Get the free checklist (PDF)</a>' },
     ],
-    related: [['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['KYC ID upload: audit and redesign (concept)', '/work/kyc-id-upload-redesign/'], ['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['How to write error messages: what happened + what to do now', '/guides/error-messages/']],
+    related: [['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['KYC ID upload: audit and redesign (concept)', '/work/kyc-id-upload-redesign/'], ['UX audit', '/services/ux-audit/'], ['How to write error messages: what happened + what to do now', '/guides/error-messages/']],
   },
   {
     route: '/guides/explain-ai-rejections/', kind: 'guide', slug: 'explain-ai-rejections', topic: 'ai', topicLabel: 'AI products', coverAlt: 'Illustration: a rejection card with a red cross, and a speech bubble that asks “why?”.',
@@ -249,7 +218,7 @@ export const pages = [
       ], note: 'The same rules as any error message: plain language, a specific problem, no blame and a way to fix it.' },
       { type: 'prose', title: 'What you may not be able to say', html: '<p>Some reasons cannot be shown, for example when saying them would help a fraudster. In that case, use a general reason such as "We could not verify your details", and still give a next step and a way to reach a person.</p><p>Ask your compliance or legal team which rules about automated decisions apply where you operate. Some rules expect an explanation or a human review. This guide is design advice, not legal advice.</p>' },
     ],
-    related: [['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['Onboarding & KYC audit', '/services/onboarding-kyc-audit/'], ['AI should feel accountable, not magical', '/guides/accountability-check/']],
+    related: [['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['UX audit', '/services/ux-audit/'], ['AI should feel accountable, not magical', '/guides/accountability-check/']],
   },
   {
     route: '/guides/drop-off-method/', kind: 'guide', slug: 'drop-off-method', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a funnel of narrowing steps with one step marked red and drops falling out.',
@@ -503,7 +472,7 @@ export const pages = [
         `Are loading and waiting states clear about how long it takes?`,
       ] },
       { type: 'prose', title: 'How to rank what you find', html: `<p>You'll find more problems than one sprint can fix. Score each one on two questions:</p><ol><li><strong>How much does it hurt?</strong> How many people hit it, and how many of them quit there.</li><li><strong>How long is the fix?</strong> Ask your developer: hours, days or weeks.</li></ol><p>Then put each issue on a simple grid.</p><figure class="cp-inline"><img src="/assets/guides/ux-audit-fix-first-grid.webp" width="900" height="1126" loading="lazy" decoding="async" alt="The Fix-First Grid: fix now, plan it, batch it, skip it."></figure><p>Start with the problems that hurt a lot and are fast to fix. The full redesign can wait.</p>` },
-      { type: 'prose', title: 'What this checklist can\'t tell you', html: `<p>A checklist finds common problems. It doesn't tell you <strong>which step</strong> loses the most people, or <strong>why</strong>. For that, you need your funnel numbers and real people using the product. That's the difference between a checklist and an audit.</p><p>If you want that done for you, a <a href="/guides/what-is-a-ux-audit/">UX audit</a> maps your flow, finds the step where users quit, and ranks the fixes. Every <a href="/services/onboarding-kyc-audit/">Sebs UX Studio audit</a> starts with the same 4 things listed above.</p>` },
+      { type: 'prose', title: 'What this checklist can\'t tell you', html: `<p>A checklist finds common problems. It doesn't tell you <strong>which step</strong> loses the most people, or <strong>why</strong>. For that, you need your funnel numbers and real people using the product. That's the difference between a checklist and an audit.</p><p>If you want that done for you, a <a href="/guides/what-is-a-ux-audit/">UX audit</a> maps your flow, finds the step where users quit, and ranks the fixes. Every <a href="/services/ux-audit/">Sebs UX Studio audit</a> starts with the same 4 things listed above.</p>` },
     ],
     related: [['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
@@ -528,7 +497,7 @@ export const pages = [
       { type: 'prose', title: 'How the fixes are ranked', html: `<p>An audit always finds more problems than one sprint can fix. So every issue gets two scores:</p><ol><li><strong>How much does it hurt?</strong> How many people hit it, and how many quit there.</li><li><strong>How long is the fix?</strong> Hours, days or weeks, checked with your developer.</li></ol><p>Then each issue goes on a grid. "Fix now" means it hurts a lot and is fast to fix. "Plan it" means it hurts but needs a sprint. "Batch it" is small polish. "Skip it" looks important but isn't.</p><p>This is the part most audits miss. A list of 40 problems with no order is hard to act on. A ranked list tells your team what to build on Monday.</p>` },
       { type: 'prose', title: 'How long a UX audit takes', html: `<p>About 5 days:</p><ul><li><strong>Day 1:</strong> a short call to understand your product, users and goal.</li><li><strong>Days 2–5:</strong> we map the flow, find the drop-off points, and rank the fixes.</li></ul><p>If you want the fixes designed, that's a separate redesign sprint (2–3 weeks).</p>` },
       { type: 'prose', title: 'What a UX audit costs', html: `<p>Our audits are a fixed fee of <strong>$990–$2,500</strong>, depending on how many flows we review. One flow (for example, sign-up to first win) is at the lower end. Sign-up, verification and onboarding together are at the higher end.</p><p>You get a quote within 24 hours of a free 20-minute call, so you know the price before we start.</p>` },
-      { type: 'prose', title: 'How to choose a UX audit service', html: `<p>Ask any UX audit service these 4 questions:</p><ol><li><strong>What do you need from us before you start?</strong> If the answer is "nothing", they'll be guessing.</li><li><strong>How do you rank the problems?</strong> Look for impact and effort, not "high, medium, low" with no reason.</li><li><strong>Can I see an example report?</strong> You should see the shape of a finding before you pay.</li><li><strong>What happens after the report?</strong> A walkthrough with your team matters more than a PDF.</li></ol><p>Want one for your product? See the <a href="/services/onboarding-kyc-audit/">onboarding and KYC UX audit</a> or <a href="/start/" data-ba="guide_body">book your audit</a>.</p>` },
+      { type: 'prose', title: 'How to choose a UX audit service', html: `<p>Ask any UX audit service these 4 questions:</p><ol><li><strong>What do you need from us before you start?</strong> If the answer is "nothing", they'll be guessing.</li><li><strong>How do you rank the problems?</strong> Look for impact and effort, not "high, medium, low" with no reason.</li><li><strong>Can I see an example report?</strong> You should see the shape of a finding before you pay.</li><li><strong>What happens after the report?</strong> A walkthrough with your team matters more than a PDF.</li></ol><p>Want one for your product? See the <a href="/services/ux-audit/">onboarding and KYC UX audit</a> or <a href="/start/" data-ba="guide_body">book your audit</a>.</p>` },
     ],
     related: [['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
@@ -645,7 +614,7 @@ export function latestGuidesSection() {
 function guideBody(p) {
   // article blocks: add ids to the H2s, collect the table of contents, and put the soft CTA after the 3rd H2
   const toc = []; const used = new Set(); let n = 0; let cta = false; const parts = [];
-  const soft = `<aside class="gd-soft" aria-label="UX audit"><p>Want this done on your product? <a href="/services/onboarding-kyc-audit/">See the UX audit <span aria-hidden="true">→</span></a></p></aside>`;
+  const soft = `<aside class="gd-soft" aria-label="UX audit"><p>Want this done on your product? <a href="/services/ux-audit/">See the UX audit <span aria-hidden="true">→</span></a></p></aside>`;
   for (const b of p.blocks) {
     let h = block(b);
     h = h.replace(/<h2 class="cp-h2">(.*?)<\/h2>/g, (_, inner) => {
@@ -684,69 +653,20 @@ function guideBody(p) {
 {{> footer}}`;
 }
 
-/* ---------------------------------------------------------------- /services/ux-audit/ (transactional page for "ux audit services" and "ux audit agency") */
-const CAL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ32INOt4NQ-jlcI16lQGxmhzbZtDGwv-fZxmy0i0vkRTPTd_fSq0ubC-Y2jnK8IqYn7hVKk2KGv';
-const UXA_FAQ = [
-  ['What is a UX audit?', 'A UX audit is a review of your product against real user behaviour and proven usability rules. It shows where users struggle, why, and which fixes will help most. Read our full guide: <a href="/guides/what-is-a-ux-audit/">What is a UX audit?</a>'],
-  ['How much do UX audit services cost?', 'Our UX audit costs $990–$2,500, depending on how many flows we review. You get a fixed quote within 24 hours of a free call.'],
-  ['How long does a UX audit take?', 'Five working days, plus a 30-minute walkthrough call.'],
-  ['Do you need access to our analytics?', 'It helps, but it isn\'t required. Without analytics we use session recordings, user tests and usability heuristics.'],
-  ['Do you audit websites or only apps?', 'Both. We run website UX audits on the pages that lead to sign-up, and app audits on sign-up and onboarding.'],
-  ['Do you sign an NDA?', 'Yes, before we see any product data.'],
-];
-function uxAuditBody(p) {
-  const btn = (loc, label = 'Book a UX audit') => `<a class="btn btn-primary" href="/start/" data-ba="${loc}">${label}<span class="arr" aria-hidden="true">{{icon:arrow}}</span></a>`;
-  const call = (txt) => `<a class="svc-link" href="${CAL}" target="_blank" rel="noopener">${txt}<span class="arr" aria-hidden="true">{{icon:arrow}}</span></a>`;
-  const sec = (h2, inner) => `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${h2}</h2>${inner}</div></div></section>`;
-  return `{{> nav}}
-<main id="main">
-<section class="work-head cp-head"><div class="wrap cp-crumbbar"><nav class="crumb-path" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><span aria-current="page">UX audit</span></li></ol></nav></div>
-<div class="wrap"><div class="cp-hero-copy">
-  <p class="t-label eyebrow-g">UX audit services</p>
-  <h1 class="work-title t-display">A UX audit agency that finds <span class="hl">where your users quit</span></h1>
-  <p class="t-xl work-sub">A 5-day UX audit for SaaS, fintech and AI-built products. We find the step where new users give up, prove why, and rank what to fix first.</p>
-  <div class="cp-actions">${btn('audit_page_hero')}${call('Or book a free 20-minute call first')}</div>
-  <p class="ua-trust">★ 5.0 client rating · 70+ projects · Fixed quote within 24 hours</p>
-</div></div></section>
-<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">What our UX audit services cover</h2><ul class="cp-cards" data-n="4">
-  <li><h3>Sign-up and onboarding</h3><p>Every step from first visit to first result.</p></li>
-  <li><h3>Identity checks and KYC</h3><p>ID upload, selfie, address and bank steps.</p></li>
-  <li><h3>Website UX audit</h3><p>The pages that send people to sign up.</p></li>
-  <li><h3>UI UX audit</h3><p>Copy, error messages, layout and accessibility on each screen.</p></li>
-</ul></div></section>
-<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">How the 5-day UX audit works</h2><ol class="cp-steps" data-n="4">
-  <li><span class="sn">01</span><h3>Find the quit point</h3><p><strong>Day 1.</strong> We map how many people reach each step. The biggest drop is your quit point. You get: a drop-off map.</p></li>
-  <li><span class="sn">02</span><h3>Prove why people leave</h3><p><strong>Days 2–4.</strong> Analytics, session recordings, and user tests where needed. You get: annotated screens.</p></li>
-  <li><span class="sn">03</span><h3>Rank every fix</h3><p><strong>Day 5.</strong> Each issue scored by impact and effort. Quick wins first. You get: a prioritized fix list.</p></li>
-  <li><span class="sn">04</span><h3>Walk through it together</h3><p>A 30-minute call with your team. You get: a clear plan your developers can start on.</p></li>
-</ol></div></section>
-${sec('What you get', `<ul class="cp-list"><li>{{icon:check}}<span>Drop-off map of your sign-up and onboarding</span></li><li>{{icon:check}}<span>Annotated screens showing each problem and why it happens</span></li><li>{{icon:check}}<span>Prioritized fix list: quick wins, planned rebuilds, and what to skip</span></li><li>{{icon:check}}<span>30-minute walkthrough call</span></li></ul><p class="ua-link"><a class="svc-link" href="/#audit">See a sample UX audit<span class="arr" aria-hidden="true">{{icon:arrow}}</span></a></p>`)}
-${sec('UX audit pricing', `<p class="ua-price"><strong>UX audit: $990–$2,500 · 5 days.</strong> Price depends on the number of flows.</p><p>Fixed quote within 24 hours of a free 20-minute call.</p><div class="cp-actions ua-act">${btn('audit_page_pricing')}</div>`)}
-<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">Why teams choose Sebs UX Studio</h2><ul class="cp-cards" data-n="4">
-  <li><h3>Onboarding is all we audit</h3><p>Sign-up, verification and first-run flows, not whole brand sites.</p></li>
-  <li><h3>Fintech and KYC experience</h3><p>We design identity verification flows every day, so compliance steps stay in.</p></li>
-  <li><h3>Evidence over opinion</h3><p>Every finding is backed by data, recordings or a user test.</p></li>
-  <li><h3>You talk to the designer</h3><p>Muhammad Haseeb runs every audit himself.</p></li>
-</ul></div></section>
-<section class="cp-sec"><div class="wrap"><figure class="ua-quote"><blockquote><p>Everything was fantastic and exceeded all expectations! I can highly recommend this service provider! I would gladly use them again!</p></blockquote><figcaption>Bernardo, client in Germany</figcaption></figure></div></section>
-<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">UX audit FAQs</h2><div class="cp-faq">${UXA_FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>
-<section class="cp-sec cp-last"><div class="wrap"><div class="ua-band"><h2 class="t-h1">Find your quit point this week</h2><p class="t-lg">Book a UX audit, or start with a free 20-minute call.</p><div class="cp-actions">${btn('audit_page_closing')}<a class="btn btn-secondary" href="${CAL}" target="_blank" rel="noopener">Book a free call</a></div></div></div></section>
-<section class="cp-sec cp-last ua-more"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">Learn more</h2><ul class="cp-links ua-links"><li><a href="/guides/what-is-a-ux-audit/">What is a UX audit? What you get, an example and the cost</a></li><li><a href="/guides/ux-audit-checklist-b2b-saas/">B2B SaaS website UX audit checklist</a></li><li><a href="/guides/signup-drop-off-analysis/">Sign-up flow drop-off analysis: find where users quit</a></li><li><a href="/services/onboarding-kyc-audit/">Onboarding and KYC audit</a></li></ul></div></div></section>
-</main>
-{{> footer}}`;
-}
-
+const UXA_SERVICE = {"@type": "Service", "name": "UX audit", "serviceType": "UX audit", "provider": {"@type": "ProfessionalService", "name": "Sebs UX Studio", "url": "__SITE__/"}, "areaServed": "Worldwide", "offers": {"@type": "Offer", "priceCurrency": "USD", "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "USD", "minPrice": 990, "maxPrice": 2500}, "description": "$990–$2,500 depending on the number of flows"}, "url": "__URL__", "description": "A 5-day UX audit for SaaS, fintech and AI-built products: find where users quit, why, and what to fix first."};
+const UXA_FAQ = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do your UX audit services include?", "acceptedAnswer": {"@type": "Answer", "text": "A drop-off map, annotated screens, a prioritized fix list and a 30-minute walkthrough call. See the sample above."}}, {"@type": "Question", "name": "Is a UX audit the same as usability testing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Usability testing is one method. A UX audit combines your analytics, session recordings, usability rules and, where needed, user tests, then ranks what to fix."}}, {"@type": "Question", "name": "Can you audit a website, not just an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A website UX audit covers the pages that lead to sign-up: home, pricing and landing pages."}}, {"@type": "Question", "name": "Who does the audit?", "acceptedAnswer": {"@type": "Answer", "text": "Muhammad Haseeb, the founder. Your audit is never passed to a junior or a tool."}}, {"@type": "Question", "name": "What happens after the audit?", "acceptedAnswer": {"@type": "Answer", "text": "Your team builds the fixes, or we design them in a redesign sprint."}}, {"@type": "Question", "name": "How do we know the fixes worked?", "acceptedAnswer": {"@type": "Answer", "text": "Before we start, we agree on one number to watch, usually the share of users who pass the quit point."}}]};
 function uxAuditJsonld(p) {
-  const url = SITE + p.route; const plain = h => String(h).replace(/<[^>]*>/g, '');
+  const url = SITE + p.route;
+  const fix = o => JSON.parse(JSON.stringify(o).replace(/__URL__/g, url).replace(/__SITE__/g, SITE));
   return [
-    { '@context': 'https://schema.org', '@type': 'Service', name: 'UX audit', description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide', offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', minPrice: 990, maxPrice: 2500 } } },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: UXA_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
+    { '@context': 'https://schema.org', ...fix(UXA_SERVICE) },
+    { '@context': 'https://schema.org', ...fix(UXA_FAQ) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/'], ['UX audit', p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
   ];
 }
 
 export function contentBody(p) {
-  if (p.custom === 'ux-audit') return uxAuditBody(p);
+  if (p.custom === 'ux-audit') return '<<ux-audit>>';
   if (p.kind === 'guide') return guideBody(p);
   const rel = p.related ? `<section class="cp-sec cp-last"><div class="wrap"><h2 class="cp-h2">${p.relatedLabel || 'Related'}</h2><ul class="cp-related">${p.related.map(([t, u]) => `<li><a href="${u}"><span>${t}</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></a></li>`).join('')}</ul></div></section>` : '';
   const sec = p.secondary ? `<a class="btn btn-secondary" href="${p.secondary[1]}">${p.secondary[0]}</a>` : '';

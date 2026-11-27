@@ -88,6 +88,14 @@ On success the visitor gets the PDF straight away. If the endpoint is empty or f
 - Mark `generate_lead` and `book_audit_click` as Key events in GA4.
 - The build adds the Google hosts to the page's Content Security Policy only when `GA_ID` is set.
 
+## Redesign (Nov 2026): header, footer and the `cx` page system
+
+- `src/partials/cx-header.html` and `cx-footer.html` are the shared header and footer on every page (the old `nav` and `footer` partials just include them). The nav links come from `navFor()` in `scripts/build.mjs`: the home page has anchor links, every other page shares Services · Case studies · Guides · About.
+- Redesigned pages set `pageClass: 'cx'` and use `src/styles/redesign.css`. Everything for those pages is scoped under `body.cx`; the header and footer styles are global. Classes starting `cx-`, `hx-` (hero story) or `ui-` come from the design files.
+- Home: `src/pages/home.html`. UX audit: `src/pages/ux-audit.html` (built through the `custom: 'ux-audit'` entry in `scripts/content-pages.mjs`). Behaviour (menu, hero story, calculator, reveal) is in `src/js/main.js`.
+- GitHub Pages cannot send a 301, so `REDIRECTS` in `scripts/build.mjs` writes small pages that redirect at once with a canonical link: `/services/onboarding-kyc-audit/` to `/services/ux-audit/`, `/about/` to `/#about`, `/faq/` to `/#faq`.
+- Events: `book_audit_click` (`data-ba`) and `book_call_click` (`data-bc`) with a `button_location`.
+
 ## Owner login (optional)
 
 An email-code login for one account (the owner). It stays off until two repository variables are set, so nothing

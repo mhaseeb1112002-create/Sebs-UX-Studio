@@ -48,11 +48,25 @@ const subst = (html, vars) => html.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon
 const COOKIE_OFF = 'This website does not use cookies or analytics. It is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
 const COOKIE_ON = 'This website uses Google Analytics 4 to count which pages are visited, but only if you press Accept on the cookie banner. Until then no analytics script is loaded and no analytics cookies are set. If you accept, Google sets cookies named _ga and _ga_ followed by an ID, and receives page views, your approximate location and device details. I turn off advertising features and do not send names or email addresses. Your choice is saved in your browser. You can change it at any time with "Cookie settings" in the footer; declining removes the cookies. The site is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
 if (GA_ON) fs.writeFileSync(path.join(dist, 'cc-init.js'), "try{if(!localStorage.getItem('sebs-consent'))document.documentElement.classList.add('cc-need')}catch(e){document.documentElement.classList.add('cc-need')}\n"); // tiny sync script: reserves the banner's space on phones so nothing jumps
+
+// header navigation: the home page has its own anchor links; every other page shares four links. aria-current marks the section.
+const CHEV = '<svg class="hd-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true" focusable="false" fill="currentColor"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
+const NAV_HOME = [['How it works', '#how'], ['Case studies', '#work'], ['Pricing', '#pricing'], ['Guides', '#guides'], ['About', '#about']];
+const NAV_SITE = [['Services', '/services/', 'services'], ['Case studies', '/work/', 'work'], ['Guides', '/guides/', 'guides'], ['About', '/#about', 'about']];
+function navFor(route) {
+  const cur = route.startsWith('/services/') ? 'services' : route.startsWith('/work/') ? 'work' : route.startsWith('/guides/') ? 'guides' : '';
+  const links = route === '/' ? NAV_HOME.map(([t, h]) => [t, h, '']) : NAV_SITE.map(([t, h, k]) => [t, h, k]);
+  const aria = k => (k && k === cur) ? ' aria-current="page"' : '';
+  return {
+    hdnav: links.map(([t, h, k]) => `<a href="${h}"${aria(k)}>${t}</a>`).join(''),
+    hdmenu: links.map(([t, h, k]) => `<a class="hd-mlink" href="${h}"${aria(k)}><span>${t}</span>${CHEV}</a>`).join(''),
+  };
+}
 const pages = (await import('./pages.mjs')).default;
 const shell = read('partials/shell.html');
 for (const pg of pages) {
   const bodySrc = pg.body.startsWith('<<') ? read(`pages/${pg.body.slice(2, -2)}.html`) : pg.body;
-  const body = subst(subst(include(bodySrc), { ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: GA_ON ? COOKIE_ON : COOKIE_OFF, ...(pg.vars || {}) }), {});
+  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: GA_ON ? COOKIE_ON : COOKIE_OFF, ...(pg.vars || {}) }), {});
   const canonical = SITE + (pg.canonical || pg.route);
   let html = subst(shell, {
     gainit: GA_ON ? '<script src="/cc-init.js"></script>\n' : '',
@@ -60,7 +74,7 @@ for (const pg of pages) {
     gaimg: GA_ON ? ' https://*.google-analytics.com https://*.googletagmanager.com' : '',
     gaconnect: GA_ON ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '',
     consent: GA_ON ? subst(partial('consent'), { gaid: GA_ID }) : '',
-    title: pg.title, description: pg.description, canonical, ogimage: SITE + (pg.og ? pg.og.src : '/assets/og.png'),
+    title: pg.title, description: pg.description, ogdesc: pg.ogDescription || pg.description, canonical, ogimage: SITE + (pg.og ? pg.og.src : '/assets/og.png'),
     ogtype: pg.og ? (pg.og.type || 'article') : 'website',
     ogdims: pg.og ? `<meta property="og:image:width" content="${pg.og.w}"><meta property="og:image:height" content="${pg.og.h}"><meta property="og:image:alt" content="${String(pg.og.alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">` : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sebs UX Studio: find where users drop off, then fix it">',
     jsonld: pg.jsonld ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld)}</script>` : '',
@@ -78,7 +92,7 @@ for (const pg of pages) {
 // assets + css + js
 fs.cpSync(src('assets'), path.join(dist, 'assets'), { recursive: true });
 fs.copyFileSync(src('assets/favicon.ico'), path.join(dist, 'favicon.ico'));
-const css = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'content'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
+const css = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'content', 'redesign'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
 fs.writeFileSync(path.join(dist, 'styles.css'), BASE ? css.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : css);
 fs.writeFileSync(path.join(dist, 'main.js'), read('js/main.js').replace("const BASE = '';", `const BASE = ${JSON.stringify(BASE)};`));
 // owner login pages (only when SUPABASE_URL and SUPABASE_ANON_KEY are set)
@@ -108,6 +122,14 @@ import('node:crypto').then(({ createHash }) => {
 if (process.env.CNAME) fs.writeFileSync(path.join(dist, 'CNAME'), new URL(SITE).host + '\n');
 fs.mkdirSync(path.join(dist, '.well-known'), { recursive: true });
 fs.writeFileSync(path.join(dist, '.well-known', 'security.txt'), `Contact: mailto:hello@sebsuxstudio.com\nExpires: 2027-11-01T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${SITE}/.well-known/security.txt\n`);
+
+// Redirects. GitHub Pages cannot send a 301, so each old URL is a tiny page that redirects at once (meta refresh) and names the new URL as canonical.
+const REDIRECTS = [['/services/onboarding-kyc-audit/', '/services/ux-audit/'], ['/about/', '/#about'], ['/faq/', '/#faq']];
+for (const [from, to] of REDIRECTS) {
+  const dir = path.join(dist, from); fs.mkdirSync(dir, { recursive: true });
+  const target = BASE + to, canon = to.includes('#') ? '' : `<link rel="canonical" href="${SITE}${to}">`;
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>${canon}<meta http-equiv="refresh" content="0; url=${target}"></head><body><p>This page has moved to <a href="${target}">${to}</a>.</p></body></html>\n`);
+}
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /assets/Sebs-Onboarding-KYC-UX-Audit-Checklist.pdf\n${ADMIN_ON ? 'Disallow: /admin/\n' : ''}Sitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${p.lastmod || SITE_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', pages.length, 'pages');

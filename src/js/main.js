@@ -5,36 +5,61 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* sticky nav shadow after 8px scroll */
-  const nav = $('.nav');
-  const onScroll = () => nav && nav.classList.toggle('is-scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  /* scroll-spy: highlight the link of the section under the viewport's reading line */
-  const links = $$('.nav-link[href*="#"]');
-  const targets = links.map(a => [a, $(a.getAttribute('href').replace(/^.*#/, '#'))]).filter(([, t]) => t);
-  const spy = () => {
-    const line = innerHeight * .4; let active = null;
-    targets.forEach(([a, t]) => { const r = t.getBoundingClientRect(); if (r.top <= line && r.bottom > line) active = a; });
-    links.forEach(a => a.classList.toggle('is-active', a === active));
-  };
-  if (targets.length) { addEventListener('scroll', spy, { passive: true }); spy(); }
-
-  /* services dropdown */
-  const dd = $('.nav-dd'), ddBtn = $('.dd-toggle');
-  const setDd = open => { if (!dd) return; dd.classList.toggle('is-open', open); ddBtn.setAttribute('aria-expanded', String(open)); };
-  ddBtn?.addEventListener('click', e => { e.stopPropagation(); dd.classList.remove('is-suppressed'); setDd(!dd.classList.contains('is-open')); });
-  document.addEventListener('click', e => { if (dd && !dd.contains(e.target)) setDd(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && dd && (dd.classList.contains('is-open') || dd.matches(':hover') || dd.contains(document.activeElement))) { setDd(false); dd.classList.add('is-suppressed'); if (dd.contains(document.activeElement)) ddBtn.focus(); } });
-  dd?.addEventListener('mouseleave', () => dd.classList.remove('is-suppressed'));
-  dd?.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) setDd(false); });
-
   /* fintech walkthrough mockup: scale the 460px artwork to fit narrow screens */
   $$('.wt-art').forEach(a => {
     const fit = () => a.style.setProperty('--wt-s', String(Math.min(1, a.clientWidth / 460)));
     fit();
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(a); else addEventListener('resize', fit);
   });
+
+  /* header menu (below 860px): a full-width panel. Escape closes it and returns focus to the button. */
+  const mbtn = $('.hd-menu'), mm = $('#site-menu');
+  if (mbtn && mm) {
+    const setMenu = (open, back) => { mm.hidden = !open; mbtn.setAttribute('aria-expanded', String(open)); if (open) $('a', mm)?.focus(); else if (back) mbtn.focus(); };
+    mbtn.addEventListener('click', () => setMenu(mm.hidden));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) setMenu(false, true); });
+    addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setMenu(false); });
+    $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  }
+
+  /* redesigned pages: sections fade up once when they scroll into view (the hidden state is added here, so the page works without JS) */
+  if (document.body.classList.contains('cx') && 'IntersectionObserver' in window && !reduce) {
+    document.documentElement.classList.add('cx-js');
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('cx-in'); io2.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('main > section').forEach((sec, i) => { if (i === 0) return; sec.classList.add('cx-reveal'); io2.observe(sec); });
+  }
+
+  /* home: the hero story plays once, "Replay the story" restarts it. With reduced motion the final state shows and nothing animates. */
+  const hx = $('.hx');
+  if (hx) {
+    const play = () => { hx.classList.remove('hx-play'); void hx.offsetWidth; hx.classList.add('hx-play'); };
+    if (!reduce) play();
+    $('.hx-replay', hx)?.addEventListener('click', play);
+  }
+
+  /* home: "Price your quit point". Sliders and number inputs stay in sync; the spoken result updates 700ms after the last change. */
+  const calc = $('.cx-calc');
+  if (calc) {
+    const rows = $$('.cx-field', calc).map(f => ({ num: $('input[type=number]', f), rng: $('input[type=range]', f) }));
+    const [lost, pay, price] = rows;
+    const big = $('[data-cx-total]', calc), note = $('[data-cx-note]', calc), live = $('[data-cx-live]', calc);
+    const money = n => '$' + Math.round(n).toLocaleString('en-US');
+    let t;
+    const paint = r => r.rng.style.setProperty('--p', ((+r.rng.value - +r.rng.min) / (+r.rng.max - +r.rng.min) * 100) + '%');
+    const calcNow = announce => {
+      const u = +lost.num.value || 0, sh = +pay.num.value || 0, pr = +price.num.value || 0;
+      const lc = u * sh / 100, total = lc * pr * 12;
+      big.textContent = money(total);
+      note.textContent = `${lc.toLocaleString('en-US', { maximumFractionDigits: 1 })} lost customers × ${money(pr)} × 12 months. An estimate, not a promise.`;
+      if (announce) { clearTimeout(t); t = setTimeout(() => { live.textContent = `Estimated cost: ${money(total)} a year.`; }, 700); }
+    };
+    rows.forEach(r => {
+      r.rng.addEventListener('input', () => { r.num.value = r.rng.value; paint(r); calcNow(true); });
+      r.num.addEventListener('input', () => { const v = Math.max(0, Math.min(+r.num.max, +r.num.value || 0)); r.rng.value = Math.min(v, +r.rng.max); paint(r); calcNow(true); });
+      paint(r);
+    });
+    calcNow(false);
+  }
 
   /* free checklist: validation, honeypot, throttle, send , analytics hooks */
   /* analytics: GA4 behind Consent Mode v2. The tag is not loaded at all until the visitor accepts. */
@@ -83,6 +108,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
     if (a.dataset.ba) track('book_audit_click', { button_location: a.dataset.ba });
+    if (a.dataset.bc) track('book_call_click', { button_location: a.dataset.bc });
     if (a.dataset.sc) track('select_content', { content_type: 'checklist', location: a.dataset.sc });
     if (a.dataset.track === 'checklist_download') track('checklist_download');
     if ((a.getAttribute('href') || '').startsWith('mailto:hello@')) track('email_click');
@@ -155,19 +181,6 @@
     $$('.gd-toc-m a', gd).forEach(a => a.addEventListener('click', () => { const d = a.closest('details'); if (d) d.open = false; }));
   }
 
-  /* mobile menu */
-  const menu = $('#mobile-menu'), burger = $('.nav-burger');
-  const setMenu = open => {
-    if (!menu) return;
-    menu.hidden = !open; document.body.classList.toggle('menu-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    (open ? $('.mm-close', menu) : burger).focus();
-  };
-  burger?.addEventListener('click', () => setMenu(true));
-  $('.mm-close', menu || document)?.addEventListener('click', () => setMenu(false));
-  $$('.mm-item,.mm-cta,.mm-sub a', menu || document).forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && menu && !menu.hidden) setMenu(false); });
-  addEventListener('resize', () => { if (innerWidth > 899 && menu && !menu.hidden) setMenu(false); });
 
   /* FAQ accordion: one open at a time */
   $$('[data-accordion]').forEach(acc => {
