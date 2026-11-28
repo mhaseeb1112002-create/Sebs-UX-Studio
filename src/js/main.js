@@ -29,6 +29,32 @@
     $$('main > section').forEach((sec, i) => { if (i === 0 || sec.getBoundingClientRect().top < innerHeight) return; sec.classList.add('cx-reveal'); io2.observe(sec); }); /* sections already on screen stay visible */
   }
 
+  /* home: steps 1-3 are a scroll story. One sticky panel swaps colour and illustration for the step in the middle of the screen, and each step's animation plays once.
+     Without the script the steps simply stack, each with its own image. */
+  const story = $('.st-wrap');
+  if (story && 'IntersectionObserver' in window) {
+    story.classList.add('st-js');
+    const items = $$('.st-item', story), arts = $$('.st-art', story), dots = $$('.st-dot', story), fig = $('.st-fig', story);
+    const tint = ['#E3EEFF', '#EFEAFF', '#FFF4C2'], played = [];
+    const activate = i => {
+      items.forEach((it, k) => it.classList.toggle('is-on', k === i));
+      arts.forEach((a, k) => { a.classList.toggle('is-on', k === i); a.setAttribute('aria-hidden', String(k !== i)); });
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      if (fig) fig.style.backgroundColor = tint[i];
+      if (!played[i] && !reduce) { played[i] = true; arts[i]?.classList.add('play'); }
+    };
+    const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(items.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(it => io3.observe(it));
+  }
+
+  /* home: the final illustration plays once, when the green band reaches the middle of the screen */
+  const fin = $('.fin');
+  if (fin && 'IntersectionObserver' in window && !reduce) {
+    fin.classList.add('fin-js');
+    const io4 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fin.classList.add('play'); io4.disconnect(); } }), { rootMargin: '-45% 0px -45% 0px' });
+    io4.observe(fin);
+  }
+
   /* home: the hero story plays once, "Replay the story" restarts it. With reduced motion the final state shows and nothing animates. */
   const hx = $('.hx');
   if (hx) {

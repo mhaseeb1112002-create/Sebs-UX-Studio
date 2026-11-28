@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800">
+<rect width="1000" height="800" fill="#EFEAFF"/>
+<g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="470" cy="712" rx="280" ry="18" fill="#0F1A15"/>
+<g stroke="#0F1A15" stroke-width="7"><line x1="140" y1="300" x2="210" y2="300"/><line x1="164" y1="340" x2="210" y2="340"/><line x1="140" y1="380" x2="210" y2="380"/></g>
+<rect x="330" y="120" width="290" height="560" rx="44" fill="#fff" stroke="#0F1A15" stroke-width="8"/>
+<rect x="430" y="148" width="90" height="16" rx="8" fill="#0F1A15"/>
+<rect x="370" y="210" width="130" height="18" rx="9" fill="#DCE5E0"/>
+<rect x="370" y="250" width="210" height="52" rx="14" fill="#fff" stroke="#0F1A15" stroke-width="6"/>
+<rect x="370" y="320" width="210" height="52" rx="14" fill="#fff" stroke="#E5484D" stroke-width="6"/>
+<rect x="370" y="388" width="160" height="18" rx="9" fill="#E5484D"/>
+<rect x="370" y="590" width="210" height="56" rx="28" fill="#0F1A15"/>
+<path d="M250 560 C300 470 420 520 470 450 S560 330 545 345" fill="none" stroke="#0F1A15" stroke-width="6" stroke-dasharray="4 16"/>
+<circle cx="545" cy="346" r="26" fill="none" stroke="#0F1A15" stroke-width="5"/><circle cx="545" cy="346" r="44" fill="none" stroke="#0F1A15" stroke-width="4" stroke-opacity=".5"/>
+<path d="M540 340 L540 392 L553 379 L566 404 L578 398 L565 373 L583 371 Z" fill="#fff" stroke="#0F1A15" stroke-width="5"/>
+<circle cx="700" cy="230" r="58" fill="#FFD84D" stroke="#0F1A15" stroke-width="7"/><path d="M686 202 L728 230 L686 258 Z" fill="#0F1A15"/>
+<path d="M680 430 h170 a24 24 0 0 1 24 24 v70 a24 24 0 0 1 -24 24 h-110 l-34 34 v-34 h-26 a24 24 0 0 1 -24 -24 v-70 a24 24 0 0 1 24 -24z" fill="#fff" stroke="#0F1A15" stroke-width="7"/>
+<text x="765" y="512" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="64" fill="#0F1A15">?</text>
+<path transform="translate(180 170) scale(0.8)" d="M0 -48 C6 -14 14 -6 48 0 C14 6 6 14 0 48 C-6 14 -14 6 -48 0 C-14 -6 -6 -14 0 -48Z" fill="#fff" stroke="#0F1A15" stroke-width="7.5"/></g></svg>
