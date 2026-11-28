@@ -135,6 +135,7 @@
     const a = e.target.closest('a'); if (!a) return;
     if (a.dataset.ba) track('book_audit_click', { button_location: a.dataset.ba });
     if (a.dataset.bc) track('book_call_click', { button_location: a.dataset.bc });
+    if (a.dataset.sp) track('sample_pdf_download', { location: a.dataset.sp });
     if (a.dataset.sc) track('select_content', { content_type: 'checklist', location: a.dataset.sc });
     if (a.dataset.track === 'checklist_download') track('checklist_download');
     if ((a.getAttribute('href') || '').startsWith('mailto:hello@')) track('email_click');

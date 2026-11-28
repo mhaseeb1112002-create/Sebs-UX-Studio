@@ -681,3 +681,49 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 
 /* keeps the hero story and its replay button inside 1440x900 */
 .cx .hx>div:last-child{margin-top:0}
+
+/* /guides/ux-audit-report-example/ */
+.cx .r1{background:#E3EEFF}
+.cx .r2{padding-top:40px;padding-bottom:80px}
+.cx .r3{display:block}
+.cx .r4{display:flex;flex-wrap:wrap;align-items:center;gap:48px clamp(32px,6vw,88px);margin-top:40px}
+.cx .r5{flex:1 1 480px;min-width:0}
+.cx .r6{margin:14px 0 0;font-weight:800;font-size:clamp(38px, 5vw, 64px)}
+.cx .r7{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:32px}
+.cx .r8{font-size:22px;margin-right:8px}
+.cx .r9{margin-top:14px}
+.cx .r10{flex:1 1 420px;min-width:0;max-width:560px}
+.cx .r11{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #0F1A15;box-shadow:10px 10px 0 #0F1A15;transform:rotate(-2deg)}
+.cx .r12{margin:14px 0 0;font-weight:800}
+.cx .r13{margin-top:40px;gap:40px 24px}
+.cx .r14{margin:0}
+.cx .r15{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #DCE5E0;box-shadow:0 10px 24px rgba(15,26,21,.08)}
+.cx .r16{margin-top:10px;font-size:15px;line-height:21px}
+.cx .r17{background:#EEF3F0}
+.cx .r18{display:flex;flex-wrap:wrap;gap:40px clamp(32px,6vw,96px)}
+.cx .r19{flex:1 1 340px}
+.cx .r20{margin-top:28px}
+.cx .r21{flex:1 1 520px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cx .r22{background:#E3EEFF;border:0;display:flex;gap:16px;align-items:flex-start}
+.cx .r23{font-size:20px}
+.cx .r24{margin-top:4px}
+.cx .r25{background:#EFEAFF;border:0;display:flex;gap:16px;align-items:flex-start}
+.cx .r26{background:#FFF4C2;border:0;display:flex;gap:16px;align-items:flex-start}
+.cx .r27{background:#DDF5E9;border:0;display:flex;gap:16px;align-items:flex-start}
+.cx .r28{margin:14px 0 48px;font-weight:800}
+.cx .r29{margin-top:18px}
+.cx .r30{border-top:1px solid #DCE5E0}
+.cx .r31{flex:1 1 320px}
+.cx .r32{flex:1 1 560px}
+.cx .r33{font-size:28px}
+.cx .r34{padding-bottom:104px}
+.cx .r35{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.cx .r36{margin:0;font-weight:800}
+.cx .r37{margin-top:32px}
+.cx .r38{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.cx .r39{font-size:13px}
+.cx .r40{background:#2BD98C}
+.cx .r41{padding-top:104px;padding-bottom:104px;text-align:center;max-width:860px}
+.cx .r42{margin:18px auto 0;font-size:19px;line-height:29px;max-width:620px}
+.cx .r43{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:32px}
+.cx .ux-sample-link{margin:16px 0 0}
