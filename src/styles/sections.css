@@ -651,7 +651,11 @@ body.has-cc{padding-bottom:var(--cc-h,0px)}
 #intake .btn.is-busy .ck-spin{display:inline-block;vertical-align:-3px}
 
 /* the banner sits in the page flow above the header (a slim bar), so it never covers the hero line, the stats or a button; "Cookie settings" reopens it as a bottom popup */
-.cc:not(.cc-pop){position:static;transform:none;width:auto;border-width:0 0 1px;border-radius:0;box-shadow:none;justify-content:center;padding:10px 24px}
+.cc:not(.cc-pop){position:static;transform:none;width:auto;border-width:0 0 1px;border-radius:0;box-shadow:none;justify-content:center;gap:16px;padding:6px 24px;min-height:44px}
+.cc:not(.cc-pop),.cc:not(.cc-pop) .cc-btn{box-sizing:border-box}
+.cc:not(.cc-pop) .cc-t{margin:0;font-size:14px;line-height:20px}
+.cc:not(.cc-pop) .cc-b{gap:8px}
+.cc:not(.cc-pop) .cc-btn{min-width:84px;min-height:32px;padding:0 16px;font-size:14px;line-height:20px}
 .cc-need .cc[hidden]:not(.cc-pop){display:flex}
-@media (max-width:600px){.cc:not(.cc-pop){padding:12px 14px;justify-content:flex-start}}
+@media (max-width:600px){.cc:not(.cc-pop){padding:10px 14px;justify-content:flex-start;flex-wrap:wrap;gap:8px}.cc:not(.cc-pop) .cc-b{width:100%}.cc:not(.cc-pop) .cc-btn{min-width:0}}
 .ck-fine{color:var(--primitive-ink-700)}
