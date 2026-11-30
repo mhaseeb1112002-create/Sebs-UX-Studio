@@ -480,7 +480,7 @@ export const pages = [
       { type: 'prose', title: 'How to rank what you find', html: `<p>You'll find more problems than one sprint can fix. Score each one on two questions:</p><ol><li><strong>How much does it hurt?</strong> How many people hit it, and how many of them quit there.</li><li><strong>How long is the fix?</strong> Ask your developer: hours, days or weeks.</li></ol><p>Then put each issue on a simple grid.</p><figure class="cp-inline"><img src="/assets/guides/ux-audit-fix-first-grid.webp" width="900" height="1126" loading="lazy" decoding="async" alt="The Fix-First Grid: fix now, plan it, batch it, skip it."></figure><p>Start with the problems that hurt a lot and are fast to fix. The full redesign can wait.</p>` },
       { type: 'prose', title: 'What this checklist can\'t tell you', html: `<p>A checklist finds common problems. It doesn't tell you <strong>which step</strong> loses the most people, or <strong>why</strong>. For that, you need your funnel numbers and real people using the product. That's the difference between a checklist and an audit.</p><p>If you want that done for you, a <a href="/guides/what-is-a-ux-audit/">UX audit</a> maps your flow, finds the step where users quit, and ranks the fixes. Every <a href="/services/ux-audit/">Sebs UX Studio audit</a> starts with the same 4 things listed above.</p><p><a href="/guides/ux-audit-report-example/">See a full sample UX audit report</a></p>` },
     ],
-    related: [['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
+    related: [['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/'], ['SaaS onboarding checklist: 12 checks for the first week', '/guides/saas-onboarding-checklist/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
   {
     route: '/guides/what-is-a-ux-audit/', kind: 'guide', slug: 'what-is-a-ux-audit', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a web page with three numbered issues and a magnifying glass.',
@@ -607,6 +607,48 @@ export const pages = [
       { type: 'prose', title: 'Next step', html: `<p>Want an expert to run one on your product, and rank what to fix first? <a href="/services/ux-audit/">See UX audit services</a>.</p>` },
     ],
   },
+  {
+    route: '/guides/saas-onboarding-checklist/', kind: 'guide', slug: 'saas-onboarding-checklist', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'SaaS onboarding checklist cover: 12 checks in sign-up, setup and first win',
+    takeaways: [
+      'Measure the first win: the moment a new user gets value.',
+      'Remove setup steps that come before the first win.',
+      'Empty screens should tell users what to do next.',
+    ], crumb: ['Guides', '/guides/'], name: 'SaaS onboarding checklist: 12 checks for the first week',
+    title: 'SaaS Onboarding Checklist: 12 Checks for the First Week | Sebs UX Studio',
+    description: 'A SaaS onboarding checklist with 12 checks for the first week of a new user, with a template you can copy and the fix for each common gap.',
+    dek: 'A SaaS onboarding checklist is a list of checks that confirm a new user reaches their first useful result. This one has 12 checks across sign-up, setup and first win, plus a template you can copy. Run it on your own product before you change anything.',
+    eyebrow: 'Guide · UX audit',
+    h1: 'SaaS onboarding checklist: 12 checks for the first week',
+    published: '2026-12-01', dateModified: '2026-12-01', read: 5,
+    faq: [
+      ['How many checks should I run?', 'All 12 once, then re-run the ones that failed after each change.'],
+      ['Who should run it?', 'A product person and a designer, using a real new-user account.'],
+      ['Is this the same as a UX audit checklist?', 'No. This list covers onboarding only. The <a href="/guides/ux-audit-checklist-b2b-saas/">B2B SaaS checklist</a> covers the whole website.'],
+    ],
+    related: [['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/']],
+    blocks: [
+      { type: 'prose', title: 'What onboarding is for', html: `<p>Onboarding is the first week of a new user's life in your product. Its job is to get them to one first useful result, quickly and without help. If they reach it, they are much more likely to stay. If they don't, they usually leave without telling you why.</p><p>Run the checklist with a real new-user account, not your admin account. Go from the first sign-up screen to the first result, and answer each check yes or no.</p>` },
+      { type: 'prose', title: 'The checklist: 12 checks', html: `<h3>Sign-up (4 checks)</h3><ol><li><strong>Is every field needed right now?</strong> Count the fields before the first useful screen. Each one should be needed for the next step, not "nice to have" later.</li><li><strong>Can people sign up with the login they already use?</strong> If your buyers use Google or Microsoft at work, offer it.</li><li><strong>Is the password rule shown before people type?</strong> Showing it after a failed attempt makes people guess.</li><li><strong>Does verification wait until it's needed?</strong> If email verification blocks people before they see any value, ask whether it can come later.</li></ol><h3>Setup (4 checks)</h3><ol start="5"><li><strong>Is setup separate from value?</strong> If people must configure everything before they see anything, move the first result ahead of the setup.</li><li><strong>Is there sample data or a template?</strong> An empty first screen gives the user nothing to act on.</li><li><strong>Can the user skip the tour and come back to it?</strong> A forced tour makes people click through screens they don't need.</li><li><strong>Does the progress show how many steps are left?</strong> Name the steps and mark the current one.</li></ol><h3>First win (4 checks)</h3><ol start="9"><li><strong>Is the first win defined?</strong> Write one sentence: what does a good new user do in their first session? Every check depends on this.</li><li><strong>Can a new user reach the first win in one session?</strong> Time it on a real account.</li><li><strong>Do empty states say what to do next?</strong> Each empty screen needs one clear action, not just a blank page.</li><li><strong>Does someone who stops halfway get a reason to come back?</strong> An email or reminder should bring them back to the next step.</li></ol>` },
+      { type: 'table', title: 'Template: copy into a spreadsheet', head: ['#', 'Check', 'Pass / Fail', 'Owner', 'Fix'], rows: [
+        ['1', 'Every field is needed right now', '', '', ''],
+        ['2', 'Sign-up with the login buyers already use', '', '', ''],
+        ['3', 'Password rule shown before typing', '', '', ''],
+        ['4', 'Verification waits until it\'s needed', '', '', ''],
+        ['5', 'Setup is separate from value', '', '', ''],
+        ['6', 'Sample data or a template is present', '', '', ''],
+        ['7', 'Tour can be skipped and reopened', '', '', ''],
+        ['8', 'Progress shows the steps left', '', '', ''],
+        ['9', 'First win is written in one sentence', '', '', ''],
+        ['10', 'First win is reached in one session', '', '', ''],
+        ['11', 'Empty states say what to do next', '', '', ''],
+        ['12', 'Stopped users get a reason to return', '', '', ''],
+      ] },
+      { type: 'prose', title: 'Common gaps and fixes', html: `<p><strong>The first screen is empty.</strong> Users land on a blank dashboard with no next step. Fix: show one sample item and one button that creates a real one.</p><p><strong>Setup comes before value.</strong> Users must add a team, connect a tool and set rules before seeing a single result. Fix: let them see a result with sample data first, then ask for setup.</p><p><strong>Errors lose what the user typed.</strong> A failed check clears the form. Fix: keep the entered values and say what to change.</p>` },
+      { type: 'prose', title: 'How to use the checklist', html: `<p>Run all 12 checks once. Mark each one pass or fail, then rank the fails by how many users they affect and how long the fix takes. Start with the big problems that are fast to fix. For where users drop off inside the flow, use the <a href="/guides/drop-off-method/">Drop-off Method</a>.</p>` },
+      { type: 'faq', title: 'FAQ' },
+      { type: 'prose', title: 'Next step', html: `<p>Want an expert to run this on your product, find the step where users quit, and rank the fixes? <a href="/services/ux-audit/">See UX audit services</a>.</p>` },
+    ],
+  },
 ];
 
 
@@ -645,7 +687,7 @@ function block(b, idx) {
 
 /* ---------------------------------------------------------------- guides: shared helpers */
 export const TOPICS = [
-  { key: 'audits', label: 'UX audits', slugs: ['what-is-a-ux-audit', 'heuristic-evaluation', 'ux-audit-checklist-b2b-saas', 'drop-off-method'] },
+  { key: 'audits', label: 'UX audits', slugs: ['what-is-a-ux-audit', 'heuristic-evaluation', 'ux-audit-checklist-b2b-saas', 'saas-onboarding-checklist', 'drop-off-method'] },
   { key: 'signup', label: 'Sign-up & forms', slugs: ['signup-drop-off-analysis', 'cut-fields-not-steps', 'error-messages', 'ab-test-sign-up', 'signup-flows-worth-copying'] },
   { key: 'kyc', label: 'KYC & identity', slugs: ['kyc-drop-off-ux', 'kyc-onboarding-process', 'id-upload-ux-checklist'] },
   { key: 'ai', label: 'AI products', slugs: ['accountability-check', 'explain-ai-rejections'] },
