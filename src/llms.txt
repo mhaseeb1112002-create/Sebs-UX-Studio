@@ -10,9 +10,12 @@
 ## Guides
 - [What is a UX audit?](https://sebsuxstudio.com/guides/what-is-a-ux-audit/): what it includes, an example, how long it takes and what it costs.
 - [UX audit report example (free PDF)](https://sebsuxstudio.com/guides/ux-audit-report-example/): a 10-page sample report on a fictional product.
+- [What is a heuristic evaluation?](https://sebsuxstudio.com/guides/heuristic-evaluation/): a fast expert review against usability rules, how to run one and how it differs from a UX audit.
 - [B2B SaaS website UX audit checklist](https://sebsuxstudio.com/guides/ux-audit-checklist-b2b-saas/): 30 checks.
+- [SaaS onboarding checklist](https://sebsuxstudio.com/guides/saas-onboarding-checklist/): 12 checks for the first week, with a copyable template.
 - [The Drop-off Method](https://sebsuxstudio.com/guides/drop-off-method/): how to fix user drop-off in 3 steps.
 - [KYC UX: why users drop off at ID verification](https://sebsuxstudio.com/guides/kyc-drop-off-ux/): ten causes and their fixes.
+- [KYC onboarding process](https://sebsuxstudio.com/guides/kyc-onboarding-process/): the four steps (details, ID capture, liveness check, result), where users drop off and the UX fix for each.
 - [ID upload UX checklist](https://sebsuxstudio.com/guides/id-upload-ux-checklist/)
 - [10 best sign-up flows worth copying](https://sebsuxstudio.com/guides/signup-flows-worth-copying/)
 
