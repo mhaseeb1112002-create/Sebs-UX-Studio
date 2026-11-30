@@ -111,37 +111,38 @@ export const pages = [
   {
     route: '/guides/kyc-drop-off-ux/', kind: 'guide', slug: 'kyc-drop-off-ux', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: an ID card marked with a red cross and an arrow pointing away.',
     takeaways: [
-      'Published estimates say between 25% and 60% of people leave during identity verification, and most did not decide against verifying: one screen confused them.',
+      'Signicat found 68% of European consumers abandoned a financial application during onboarding in 2022, up from 40% in 2016. Most of them were confused by one screen, not against verifying.',
       'Ten UX causes explain most of the why, from vague errors to unexplained AI rejections, each with a fix.',
       'To find your worst step, map the steps, count who reaches each one, and watch about five people go through it.',
     ], crumb: ['Guides', '/guides/'], name: 'Why users drop off at ID verification',
     title: 'KYC UX: Why Users Drop Off at ID Verification | Sebs UX Studio',
     description: 'Ten UX causes of KYC drop-off, from vague errors to unexplained AI rejections, with a fix for each and a way to find your own worst step.',
+    dek: 'KYC drop-off is when people start identity verification but leave before they finish. Most don\'t decide against verifying: one screen confuses them. Abandonment during financial onboarding reached 68% in Europe in 2022 (Signicat). Below are ten UX causes, a fix for each, and a way to find your own worst step.',
     eyebrow: 'Guide · KYC',
     h1: 'Why users drop off at <span class="hl">ID verification</span>',
+    updated: '2026-12-01',
     published: '2026-11-01',
     blocks: [
-      { type: 'prose', html: '<p>Published estimates say between 25% and 60% of people leave during identity verification, depending on the market and the checks involved. Most of them did not decide against verifying. One screen confused them.</p>' },
+      { type: 'prose', html: '<p>In Signicat\'s 2022 research, 68% of European consumers abandoned a financial application during onboarding, up from 40% in 2016. Most of them did not decide against verifying. One screen confused them.</p>' },
       { type: 'prose', title: 'Where people leave', html: `<p>A few steps lose most people: taking the ID photo, the selfie or liveness check, and waiting for the result. Your own funnel shows which step is yours. The <a href="/guides/drop-off-method/">Drop-off Method</a> shows how to find it.</p><p>Analytics tells you where. It does not tell you why. The causes below explain most of the why, and each one maps to a usability principle.</p>` },
       { type: 'table', title: 'What the research says', head: ['Finding', 'Figure', 'Source'], rows: [
-        ['Digital bank accounts abandoned before completion', 'Up to 60%', 'UserTesting research (year not stated)'],
-        ['Abandonment at KYC, industry range', '25% to 60%+', 'Vendor FAQ'],
-        ['Conversion lost when an ID upload is required', '29% drop', 'Industry data (year not stated)'],
-        ['Applicants who quit because they had to share too much personal data', '21% of those who quit', 'Signicat, "Battle to Onboard"'],
-        ['Step completion with active vs passive liveness', 'About 63% vs 99.9%', 'Innovatrics, one production deployment'],
-        ['Drop-off after the flow moved into the bank\'s own interface', '48% down to 30%', 'One European banking project, not a controlled study'],
-      ], note: 'These figures come from my KYC research notes, compiled on 30 October 2026 from public vendor and research pages. Year and sample size are often missing, so treat them as directional. The sources are listed at the end.' },
+        ['Consumers who abandoned a financial application during onboarding (Europe)', '68% in 2022, up from 40% in 2016', '<a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, The Battle to Onboard 2022</a>'],
+        ['A top reason for quitting', '"Too much personal information is required"', '<a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, 2022</a>'],
+        ['Potential customers who abandon account opening over frustrating onboarding', 'Over 60%', '<a href="https://www.usertesting.com/blog/digital-bank-account-opening-ecommerce-ux" target="_blank" rel="noopener">UserTesting, 2025</a> (citing The Financial Brand)'],
+        ['Step completion, active vs passive liveness', '63% vs 99.9%', '<a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics, one customer\'s deployment, 2021</a>'],
+        ['Drop-off after the flow moved into the bank\'s own interface', '48% → 30%', '<a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">Flatstudio, one European banking project, 2026</a>'],
+      ], note: 'Each figure links to its source. Years and samples differ, so treat them as directional.' },
       { type: 'figure', src: gd('kyc-drop-off-pains.webp'), w: 2400, h: 1100, alt: 'Five identity verification screens: a vague error, a camera that cannot read the ID, too many liveness tasks, no sign of progress and a rejection with no reason', caption: 'Five screens that cost you users.' },
       { type: 'cause', n: 1, title: 'Vague errors', text: 'The screen says "Invalid." or "Upload failed." The user cannot tell what to change, so they try the same thing again, or give up.', fix: 'Say what went wrong and how to fix it: "The photo is blurry. Hold your phone steady and try again."', nng: 'Help users recognize, diagnose and recover from errors: use plain language, name the specific problem, do not blame the user and keep what they typed.' },
       { type: 'cause', n: 2, title: 'The camera cannot read the ID', text: 'There is no frame to line the card up with, the light is bad, or the document is an unusual type. The user retakes the photo again and again.', fix: 'Show a framing guide, give live hints about light and glare, capture automatically when the card is in focus, and let people upload a file as a backup.', nng: 'Error prevention and visibility of system status: a guide and live hints stop the bad photo before it happens, instead of reporting it afterwards.' },
-      { type: 'cause', n: 3, title: 'Too many liveness tasks', text: '"Blink. Turn your head. Read this phrase." Every action is another place to fail, and some people cannot do them easily. In one vendor\'s production deployment, step completion was about 63% with active liveness tasks and 99.9% with passive liveness (Innovatrics, one deployment, so directional).', fix: 'Ask for the fewest actions your risk model allows. Explain each one in a line before the camera starts, and offer another way for people who cannot do it.', nng: 'User control and flexibility : ask for as little as you need, and always leave people another route.' },
+      { type: 'cause', n: 3, title: 'Too many liveness tasks', text: '"Blink. Turn your head. Read this phrase." Every action is another place to fail, and some people cannot do them easily. In one vendor\'s production deployment, step completion was about 63% with active liveness tasks and 99.9% with passive liveness (<a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics, one deployment</a>, so directional).', fix: 'Ask for the fewest actions your risk model allows. Explain each one in a line before the camera starts, and offer another way for people who cannot do it.', nng: 'User control and flexibility : ask for as little as you need, and always leave people another route.' },
       { type: 'cause', n: 4, title: 'No sign of progress', text: 'The user cannot tell how many steps are left, or whether the check is still running. A spinner with no end looks like a crash.', fix: 'Show a step count and an estimated wait. If the result takes a while, say how they will hear back, and let them leave and return.', nng: 'Visibility of system status. About 0.1 seconds feels instant, 1 second keeps the user\'s flow, and around 10 seconds is the limit of attention. A looping animation is enough for short waits, percent-done is better from about 10 seconds, and a status tracker suits waits of minutes or hours.' },
       { type: 'cause', n: 5, title: 'A rejection with no reason', text: '"Not approved." and a Try again button. The user does not know what to change, so they leave or write to support.', fix: 'Give a plain reason where you can, say what to change, keep their progress on retry and offer a way to reach a person. The guide on explaining AI rejections goes deeper.', nng: 'Help users recover from errors, and give them control: a reason, a way to fix it and a way out.' },
       { type: 'cards', title: 'Five more causes from the research', items: [
         ['Camera or location prompts with no reason', `Explain why you need access, at the moment you need it. People are more likely to grant a permission when they are told why, even when the reason is simple.`],
-        ['A redirect to a third-party page', 'When the look changes, people think something broke and close the page. In one European bank, drop-off fell from 48% to 30% after the flow moved into the bank\'s own interface (one project, not a controlled study). Keep the look and wording consistent.'],
+        ['A redirect to a third-party page', 'When the look changes, people think something broke and close the page. In <a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">one European bank</a>, drop-off fell from 48% to 30% after the flow moved into the bank\'s own interface (one project, not a controlled study). Keep the look and wording consistent.'],
         ['Approvals that are later reversed', 'A success message that is reversed later looks like a malfunction and forces people to start again. Show success only when the result is final, and say "pending" until then.'],
-        ['Asking for too much', 'Of the applicants who quit, 21% said they had to share too much personal data (Signicat). Ask only for what you need, and say why.'],
+        ['Asking for too much', 'In <a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat\'s 2022 research</a>, "too much personal information is required" was one of the top reasons people gave for quitting. Ask only for what you need, and say why.'],
         ['Gaps in accessibility', 'Face checks reject people with disabilities more often, and a passport fallback fails people whose hands shake. Test with these users and offer another route.'],
       ] },
       { type: 'steps', title: 'How to find your worst step', items: [
@@ -229,8 +230,10 @@ export const pages = [
     ], crumb: ['Guides', '/guides/'], name: 'The Drop-off Method: find it, prove it, fix it',
     title: 'The Drop-off Method: How to Fix the Step Where Users Quit | Sebs UX Studio',
     description: 'A 3-step method for fixing sign-up and onboarding drop-off: find the step, prove why people leave, fix that step first. How every Sebs UX audit works.',
+    dek: 'To fix user drop-off, first find the one step where most people quit by counting how many users reach each step. Then prove why they leave with analytics, session recordings or five user tests. Fix that step first, and agree how you\'ll measure success before anyone builds it.',
     eyebrow: 'Guide · Method',
     h1: 'The Drop-off Method: find it, prove it, fix it',
+    updated: '2026-12-01',
     published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>Most teams guess where their sign-up loses people. Then they redesign the screens they dislike most. Here's how to fix user drop-off in sign-up and onboarding.</p><p>Sign-ups don't move, because people were quitting somewhere else.</p><p>The Drop-off Method is how I avoid that. It has three steps, always in this order.</p>` },
@@ -349,6 +352,7 @@ export const pages = [
     description: 'Duolingo, Calendly, Stripe, Wise, Monzo, Slack, Notion, Airtable, Figma and Loom: what each sign-up gets right, and the fix you can apply to your product.',
     eyebrow: 'Guide · Examples',
     h1: '10 best sign-up flows worth copying',
+    updated: '2026-12-01',
     published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>A new user opens your sign-up. Before they see one useful screen, you ask for their company size, phone number and role.</p><p>Most of them never reach your product. Not because it's bad, but because you asked too early.</p><p>The first check in every sign-up audit I run:</p><ol><li>List every field and step before the first useful screen.</li><li>Next to each one, write when you actually need it.</li><li>Move everything marked "later" to after the first win.</li></ol><p>The products below already work this way. Each gets one thing right, and each gives you one fix.</p>` },
@@ -425,8 +429,10 @@ export const pages = [
     ], crumb: ['Guides', '/guides/'], name: 'B2B SaaS website UX audit checklist',
     title: 'B2B SaaS Website UX Audit Checklist: 30 Checks | Sebs UX Studio',
     description: 'A B2B SaaS website UX audit checklist: 30 checks across your homepage, pricing, sign-up, onboarding and errors, plus the 4 things to gather before you start.',
+    dek: 'A B2B SaaS website UX audit checklist is a list of checks you run across your homepage, pricing, sign-up, onboarding and errors to find where visitors get stuck. This one has 30 checks and takes about an hour. Start by gathering 4 things: a test account, your numbers, one goal and your limits.',
     eyebrow: 'Guide · Checklist',
     h1: 'B2B SaaS website UX audit checklist',
+    updated: '2026-12-01',
     published: '2026-11-27',
     blocks: [
       { type: 'prose', html: `<p>Most UX audit checklists start with screens. This one starts before the screens, because a checklist without a goal turns into a list of opinions.</p><p>Use it on your own B2B SaaS website and product. It takes about an hour. You'll end with a short list of problems, ranked by how much they cost you.</p>` },
@@ -485,8 +491,10 @@ export const pages = [
     ], crumb: ['Guides', '/guides/'], name: 'What is a UX audit? What you get, an example and the cost',
     title: 'UX Audit: What It Includes, an Example and What It Costs | Sebs UX Studio',
     description: 'What a UX audit is, what you get (with an example of a UX audit report), how fixes are ranked, how long it takes and what it costs. Plain answers from a UX audit service.',
+    dek: 'A UX audit is a structured review of your product that finds where users struggle or quit, explains why with evidence, and ranks the fixes by impact and effort. A typical UX audit takes about 5 days and costs $990–$2,500. You get annotated screens, a drop-off map and a prioritized fix list.',
     eyebrow: 'Guide · UX audit',
     h1: 'What is a UX audit? What you get, an example and the cost',
+    updated: '2026-12-01',
     published: '2026-11-27',
     blocks: [
       { type: 'prose', html: `<p>A UX audit is a structured review of your product that finds where people struggle or quit, explains why, and ranks the fixes by impact.</p><p>It is not a redesign. It tells you <strong>what</strong> to fix and <strong>in what order</strong>, so the redesign (if you need one) goes to the right place.</p>` },
@@ -497,7 +505,7 @@ export const pages = [
       { type: 'prose', title: 'How the fixes are ranked', html: `<p>An audit always finds more problems than one sprint can fix. So every issue gets two scores:</p><ol><li><strong>How much does it hurt?</strong> How many people hit it, and how many quit there.</li><li><strong>How long is the fix?</strong> Hours, days or weeks, checked with your developer.</li></ol><p>Then each issue goes on a grid. "Fix now" means it hurts a lot and is fast to fix. "Plan it" means it hurts but needs a sprint. "Batch it" is small polish. "Skip it" looks important but isn't.</p><p>This is the part most audits miss. A list of 40 problems with no order is hard to act on. A ranked list tells your team what to build on Monday.</p>` },
       { type: 'prose', title: 'How long a UX audit takes', html: `<p>About 5 days:</p><ul><li><strong>Day 1:</strong> a short call to understand your product, users and goal.</li><li><strong>Days 2–5:</strong> we map the flow, find the drop-off points, and rank the fixes.</li></ul><p>If you want the fixes designed, that's a separate redesign sprint (2–3 weeks).</p>` },
       { type: 'prose', title: 'UX audit price: what a UX audit costs', html: `<p>Our audits are a fixed fee of <strong>$990–$2,500</strong>, depending on how many flows we review. One flow (for example, sign-up to first win) is at the lower end. Sign-up, verification and onboarding together are at the higher end.</p><p>You get a quote within 24 hours of a free 20-minute call, so you know the price before we start.</p>` },
-      { type: 'prose', title: 'How to choose a UX audit service', html: `<p>Ask any UX audit service these 4 questions:</p><ol><li><strong>What do you need from us before you start?</strong> If the answer is "nothing", they'll be guessing.</li><li><strong>How do you rank the problems?</strong> Look for impact and effort, not "high, medium, low" with no reason.</li><li><strong>Can I see an example report?</strong> You should see the shape of a finding before you pay.</li><li><strong>What happens after the report?</strong> A walkthrough with your team matters more than a PDF.</li></ol><p>Want one for your product? See the <a href="/services/ux-audit/">onboarding and KYC UX audit</a> or <a href="/start/" data-ba="guide_body">book your audit</a>.</p>` },
+      { type: 'prose', title: 'How to choose a UX audit service', html: `<p>Ask any UX audit service these 4 questions:</p><ol><li><strong>What do you need from us before you start?</strong> If the answer is "nothing", they'll be guessing.</li><li><strong>How do you rank the problems?</strong> Look for impact and effort, not "high, medium, low" with no reason.</li><li><strong>Can I see an example report?</strong> You should see the shape of a finding before you pay.</li><li><strong>What happens after the report?</strong> A walkthrough with your team matters more than a PDF.</li></ol><p>Want one for your product? <a href="/services/ux-audit/">See UX audit services</a> or <a href="/start/" data-ba="guide_body">book your audit</a>.</p>` },
     ],
     related: [['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
@@ -573,6 +581,7 @@ const guideBySlug = sl => pages.find(p => p.kind === 'guide' && p.slug === sl);
 export const coverSrc = (g, w) => `/assets/guides/covers/${g.slug}-${w}.webp`;
 export const coverOg = g => `/assets/guides/covers/${g.slug}-og.jpg`;
 export const guideLastmod = () => GUIDE_UPDATED;
+export const hubLastmod = () => pages.filter(p => p.updated).map(p => p.updated).sort().pop() || GUIDE_UPDATED;
 const strip = h => String(h).replace(/\{\{icon:\w+\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ');
 const readCache = new Map();
 function readMin(g) {
@@ -643,8 +652,8 @@ function guideBody(p) {
     <header class="gd-head">
       <p class="t-label eyebrow-g">${p.topicLabel}</p>
       <h1 class="gd-h1">${p.h1}</h1>
-      <p class="gd-sum">${p.description}</p>
-      <p class="gd-by">By Muhammad Haseeb · <time datetime="${p.published}">${fmtDate(p.published)}</time> · ${readMin(p)} min read</p>
+      <p class="gd-sum">${p.dek || p.description}</p>
+      <p class="gd-by">By Muhammad Haseeb · Published <time datetime="${p.published}">${fmtDate(p.published)}</time>${p.updated ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} · ${readMin(p)} min read</p>
     </header>
     <figure class="gd-cover"><img src="${coverSrc(p, 1200)}" srcset="${coverSrc(p, 1200)} 1200w, ${coverSrc(p, 2400)} 2400w" sizes="(min-width:728px) 680px, calc(100vw - 40px)" width="1200" height="630" alt="${esc(p.coverAlt)}" fetchpriority="high" decoding="async"></figure>
     <aside class="gd-key" aria-labelledby="gd-key-h"><h2 id="gd-key-h" class="gd-key-h">Key takeaways</h2><ul>${p.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>
@@ -721,7 +730,7 @@ export function jsonld(p) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [p.crumb[0], p.crumb[1]], [p.name, p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   const main = p.kind === 'service'
     ? { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide' }
-    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: p.published, author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
+    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: p.published, ...(p.updated ? { dateModified: p.updated } : {}), author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
     : { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, datePublished: '2026-11-01', author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } };
   return [main, crumbs];
 }

@@ -1,0 +1,21 @@
+# Sebs UX Studio
+
+> UX audit agency for SaaS, fintech and AI-built products. We run 5-day UX audits that find the step where new users quit, prove why with evidence, and rank what to fix first. Audits cost $990–$2,500. Led by Muhammad Haseeb, based in Lahore, working worldwide.
+
+## Services
+- [UX audit services](https://sebsuxstudio.com/services/ux-audit/): 5-day audit of sign-up and onboarding. Drop-off map, annotated screens, prioritized fix list. $990–$2,500.
+- [All services](https://sebsuxstudio.com/services/): UX audits, redesign sprints, AI-built product polish, team coaching.
+- [Redesign sprint](https://sebsuxstudio.com/services/redesign-sprint/): redesign of the step that loses the most users. $3,000–$8,000, 2–3 weeks.
+
+## Guides
+- [What is a UX audit?](https://sebsuxstudio.com/guides/what-is-a-ux-audit/): what it includes, an example, how long it takes and what it costs.
+- [UX audit report example (free PDF)](https://sebsuxstudio.com/guides/ux-audit-report-example/): a 10-page sample report on a fictional product.
+- [B2B SaaS website UX audit checklist](https://sebsuxstudio.com/guides/ux-audit-checklist-b2b-saas/): 30 checks.
+- [The Drop-off Method](https://sebsuxstudio.com/guides/drop-off-method/): how to fix user drop-off in 3 steps.
+- [KYC UX: why users drop off at ID verification](https://sebsuxstudio.com/guides/kyc-drop-off-ux/): ten causes and their fixes.
+- [ID upload UX checklist](https://sebsuxstudio.com/guides/id-upload-ux-checklist/)
+- [10 best sign-up flows worth copying](https://sebsuxstudio.com/guides/signup-flows-worth-copying/)
+
+## Contact
+- [Book a free 20-minute call](https://sebsuxstudio.com/start/)
+- Email: hello@sebsuxstudio.com
