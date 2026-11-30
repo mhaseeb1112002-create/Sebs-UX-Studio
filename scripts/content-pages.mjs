@@ -154,7 +154,7 @@ export const pages = [
       ] },
       { type: 'prose', title: 'Fewer drop-offs, same controls', html: '<p>Reducing friction must not weaken your checks. Some steps have to stay. Ask your compliance team which ones before you change a flow, then make those steps as clear as they can be.</p>' },
     ],
-    related: [['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/'], ['UX audit', '/services/ux-audit/'], ['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/']],
+    related: [['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['KYC onboarding process: the steps and where users drop off', '/guides/kyc-onboarding-process/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/'], ['UX audit', '/services/ux-audit/'], ['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/']],
   },
   {
     route: '/guides/id-upload-ux-checklist/', kind: 'guide', slug: 'id-upload-ux-checklist', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: a phone scanning an ID card inside a frame, with a green tick.',
@@ -507,7 +507,7 @@ export const pages = [
       { type: 'prose', title: 'UX audit price: what a UX audit costs', html: `<p>Our audits are a fixed fee of <strong>$990–$2,500</strong>, depending on how many flows we review. One flow (for example, sign-up to first win) is at the lower end. Sign-up, verification and onboarding together are at the higher end.</p><p>You get a quote within 24 hours of a free 20-minute call, so you know the price before we start.</p>` },
       { type: 'prose', title: 'How to choose a UX audit service', html: `<p>Ask any UX audit service these 4 questions:</p><ol><li><strong>What do you need from us before you start?</strong> If the answer is "nothing", they'll be guessing.</li><li><strong>How do you rank the problems?</strong> Look for impact and effort, not "high, medium, low" with no reason.</li><li><strong>Can I see an example report?</strong> You should see the shape of a finding before you pay.</li><li><strong>What happens after the report?</strong> A walkthrough with your team matters more than a PDF.</li></ol><p>Want one for your product? <a href="/services/ux-audit/">See UX audit services</a> or <a href="/start/" data-ba="guide_body">book your audit</a>.</p>` },
     ],
-    related: [['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
+    related: [['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['What is a heuristic evaluation?', '/guides/heuristic-evaluation/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['Sign-up flow drop-off analysis: find where users quit', '/guides/signup-drop-off-analysis/']],
   },
   {
     route: '/guides/signup-drop-off-analysis/', kind: 'guide', slug: 'signup-drop-off-analysis', topic: 'signup', topicLabel: 'Sign-up & forms', coverAlt: 'Illustration: a search speech bubble next to a brick wall with a padlock.',
@@ -530,6 +530,82 @@ export const pages = [
       { type: 'prose', title: 'The rule behind it', html: `<p>Ask for the account after the first win, not before. Once people have what they came for, they have a reason to sign in.</p><p>This is step 1 of the <a href="/guides/drop-off-method/">Drop-off Method</a>: find the step before you fix anything. If you want it done on your product, a <a href="/guides/what-is-a-ux-audit/">UX audit</a> maps your whole flow and ranks every fix.</p>` },
     ],
     related: [['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/']],
+  },
+  {
+    route: '/guides/kyc-onboarding-process/', kind: 'guide', slug: 'kyc-onboarding-process', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: an ID card marked with a red cross and an arrow pointing away.',
+    takeaways: [
+      'The process has four steps: details, ID capture, liveness check, result.',
+      'Most drop-off is at ID capture and liveness, not at the start.',
+      'Tell the user what each step needs before the camera or upload starts.',
+    ], crumb: ['Guides', '/guides/'], name: 'KYC onboarding process: the steps and where users drop off',
+    title: 'KYC Onboarding Process: The UX Steps That Lose Users | Sebs UX Studio',
+    description: 'How the KYC onboarding process works step by step, where users drop off, and the UX fix for each step.',
+    dek: 'KYC onboarding is the sequence a customer goes through to prove who they are: details, ID document, selfie or liveness check, and a result. Each step is a place users can quit. This guide walks through the process in order and gives one UX fix for each step.',
+    eyebrow: 'Guide · KYC',
+    h1: 'KYC onboarding process: the steps and where users drop off',
+    published: '2026-12-01', dateModified: '2026-12-01', read: 5,
+    faq: [
+      ['How long does KYC onboarding take?', 'It depends on the checks your business needs. The fastest way to know your own time is to measure it: start a timer at the first screen and stop it at the result.'],
+      ['Does a better UX weaken compliance?', 'No, as long as the required checks stay. Ask your compliance team which steps are fixed before you change a flow, then make those steps as clear as they can be.'],
+      ['Where should I start?', '<a href="/guides/drop-off-method/">Find the step with the biggest drop</a> and fix that one first. Then measure again.'],
+    ],
+    related: [['KYC UX: why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
+    blocks: [
+      { type: 'prose', title: 'What KYC onboarding is', html: `<p>KYC stands for "know your customer". In onboarding, it is the set of checks a business runs to confirm who a new customer is before they can use the account. Most flows ask for personal details, a photo of an ID document, a selfie or liveness check, and then show a result.</p><p>Each of those steps asks something different of the user. Each one is also a point where people can stop. The checks are often fixed by regulation, so the aim of UX work is not to remove them. It is to make each one clear, so the user knows what to do and why.</p>` },
+      { type: 'table', title: 'The steps, in order', head: ['Step', 'What the user does', 'Common UX problem', 'Fix'], rows: [
+        ['1. Details', 'Enters name, address, date of birth', 'Asks for more than the check needs', 'Ask only for what the check uses, and say why'],
+        ['2. ID capture', 'Photographs or uploads an ID document', 'No framing guide; blurry photos with no hint', 'Show a frame, give live hints about light and glare'],
+        ['3. Liveness check', 'Selfie, or a set of actions such as blinking', 'Too many actions with no explanation', 'Explain each action before the camera starts; offer another route'],
+        ['4. Result', 'Waits for approval or a decision', 'A spinner with no end, or a rejection with no reason', 'Show progress and a time estimate; give a plain reason and a next step'],
+      ] },
+      { type: 'prose', title: 'Where users drop off', html: `<p>Drop-off is usually highest at ID capture and at the liveness check, not at the first screen. In one European survey, 68% of consumers abandoned a financial application during onboarding in 2022, up from 40% in 2016, and most did not decide against verifying. One screen confused them. (Source: <a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, The Battle to Onboard 2022</a>.)</p><p>For the full list of ten causes and their fixes, read <a href="/guides/kyc-drop-off-ux/">KYC UX: why users drop off at ID verification</a>.</p>` },
+      { type: 'check', title: 'A checklist for your own flow', items: [
+        'Every field on the details step is needed by a check.',
+        'The ID capture step has a frame, live hints and a file-upload backup.',
+        'Each liveness action is explained in one line before it starts.',
+        'Every error says what went wrong and what to do next.',
+        'The wait after capture shows progress and says how the user will hear back.',
+        'Going back keeps what the user has already entered.',
+      ] },
+      { type: 'prose', title: 'How to measure a change', html: `<p>Track three numbers for each step: completion rate, retries per capture, and time to verify. Measure them before a change and after it. Change one step at a time, so you know what worked.</p>` },
+      { type: 'prose', title: 'Where to start', html: `<p>Find the step with the biggest drop, then fix that one first. The <a href="/guides/drop-off-method/">Drop-off Method</a> shows how to find it.</p>` },
+      { type: 'faq', title: 'FAQ' },
+      { type: 'prose', title: 'Next step', html: `<p>Find out where your onboarding loses people. <a href="/services/ux-audit/">See UX audit services</a> for a 5-day audit with a drop-off map and a ranked fix list.</p>` },
+    ],
+  },
+  {
+    route: '/guides/heuristic-evaluation/', kind: 'guide', slug: 'heuristic-evaluation', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a web page with three numbered issues and a magnifying glass.',
+    takeaways: [
+      'It is an expert review against known rules, usually 1 to 3 reviewers.',
+      'It finds usability problems fast but cannot show how real users behave.',
+      'Pair it with user tests or analytics to know which problems matter most.',
+    ], crumb: ['Guides', '/guides/'], name: 'What is a heuristic evaluation?',
+    title: 'What Is a Heuristic Evaluation? A Plain Guide | Sebs UX Studio',
+    description: 'A heuristic evaluation is a fast expert review of a product against usability rules. Here is how it works, when to use it, and how it differs from a UX audit.',
+    dek: "A heuristic evaluation is a review where one or more experts check a product against a set of usability rules, such as Nielsen's 10 heuristics. It finds problems quickly and cheaply, without users. It works best as a first pass, before testing with real people.",
+    eyebrow: 'Guide · UX audit',
+    h1: 'What is a heuristic evaluation?',
+    published: '2026-12-01', dateModified: '2026-12-01', read: 4,
+    faq: [
+      ['How many reviewers do I need?', 'One reviewer finds some problems. Several reviewers find more, and they find different ones. Nielsen Norman Group advises that "ideally, three to five people should independently evaluate the same interface." (Source: <a href="https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/" target="_blank" rel="noopener">Nielsen Norman Group, "How to Conduct a Heuristic Evaluation"</a>.)'],
+      ['Is a heuristic evaluation the same as a UX audit?', 'No. A heuristic evaluation lists problems against rules. A UX audit adds a drop-off map, evidence for each problem, and a ranked fix list. <a href="/guides/what-is-a-ux-audit/">Read what a UX audit includes</a>.'],
+      ['How long does it take?', 'It depends on the size of the flow. A single sign-up flow is a few hours for one reviewer.'],
+    ],
+    related: [['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/'], ['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
+    blocks: [
+      { type: 'prose', title: 'The definition', html: `<p>A heuristic evaluation is a usability review where one or more experts check a product against a set of rules of good design, called heuristics. The expert walks through a task, notes each problem, and names the rule it breaks.</p><p>It is fast and cheap, and it needs no test users. It cannot tell you how real people behave, so it works best as a first pass before you test with users.</p>` },
+      { type: 'prose', title: "Nielsen's 10 usability heuristics", html: `<p>These are the rules most reviewers use. (Source: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Nielsen Norman Group, "10 Usability Heuristics for User Interface Design"</a>.)</p><ol><li><strong>Visibility of system status:</strong> tell users what is happening, with timely feedback.</li><li><strong>Match between system and the real world:</strong> use words and concepts the user knows.</li><li><strong>User control and freedom:</strong> give an easy way out, such as undo or back.</li><li><strong>Consistency and standards:</strong> the same action looks and works the same everywhere.</li><li><strong>Error prevention:</strong> stop problems before they happen, where you can.</li><li><strong>Recognition rather than recall:</strong> show options instead of making users remember them.</li><li><strong>Flexibility and efficiency of use:</strong> let experienced users go faster with shortcuts.</li><li><strong>Aesthetic and minimalist design:</strong> show only what is needed for the task.</li><li><strong>Help users recognize, diagnose and recover from errors:</strong> say what went wrong in plain language and how to fix it.</li><li><strong>Help and documentation:</strong> make help easy to find, and short.</li></ol>` },
+      { type: 'prose', title: 'How to run one', html: `<ol><li><strong>Pick the flow.</strong> Choose one task, such as signing up or completing a first purchase.</li><li><strong>Set the rules.</strong> Use the list above, or a shorter list for your product.</li><li><strong>Walk through the task.</strong> Go from the first screen to the result, as a new user would.</li><li><strong>Note each issue.</strong> Write down the screen, what happened, and which rule it breaks.</li><li><strong>Rate severity.</strong> Mark each issue High, Medium or Low, by how often it happens and how much it hurts.</li></ol>` },
+      { type: 'table', title: 'Heuristic evaluation vs usability testing vs UX audit', head: ['<span class="sr-only">Criterion</span>', 'Heuristic evaluation', 'Usability testing', 'UX audit'], rows: [
+        ['Who does it', '1 to 5 experts', 'Real users', 'Experts, with user data where it exists'],
+        ['What it finds', 'Problems against known rules', 'How real people struggle', 'Where users drop off, why, and what to fix first'],
+        ['Time', 'Hours to days', 'Days to weeks', 'About 5 days'],
+        ['Best for', 'A fast first pass', 'Seeing real behaviour', 'Deciding what to fix first'],
+      ] },
+      { type: 'prose', title: 'When it is enough and when it is not', html: `<p>A heuristic evaluation is enough to catch obvious problems in a small flow, such as a broken error message or a missing back button. It is not enough to know which problem costs you the most users. For that, add your funnel numbers, session recordings or a few user tests. The <a href="/guides/what-is-a-ux-audit/">UX audit guide</a> shows how the two fit together.</p>` },
+      { type: 'faq', title: 'FAQ' },
+      { type: 'prose', title: 'Next step', html: `<p>Want an expert to run one on your product, and rank what to fix first? <a href="/services/ux-audit/">See UX audit services</a>.</p>` },
+    ],
   },
 ];
 
@@ -559,7 +635,7 @@ function block(b, idx) {
     case 'figure': return `<section class="cp-sec cp-fig"><div class="wrap"><figure><img src="${b.src}" alt="${esc(b.alt)}" width="${b.w}" height="${b.h}" loading="lazy"><figcaption>${b.caption}</figcaption></figure></div></section>`;
     case 'cause': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose cp-cause"><h2 class="cp-h2"><span class="cn">${b.n}</span>${b.title}</h2><p>${b.text}</p><p class="cp-fix"><b>Fix:</b> ${b.fix}</p>${b.nng ? `<p class="cp-nng"><b>Principle:</b> ${b.nng}</p>` : ''}</div></div></section>`;
     case 'table': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title}</h2><div class="cp-tbl" tabindex="0" role="region" aria-label="${b.title.replace(/<[^>]*>/g, '')} (scrolls sideways on small screens)"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p>${b.note}</p>` : ''}</div></div></section>`;
-    case 'faq': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">Questions</h2><div class="cp-faq">${b.items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>`;
+    case 'faq': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title || 'Questions'}</h2><div class="cp-faq">${b.items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>`;
     case 'links': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title}</h2><ul class="cp-links">${b.items.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}{{icon:ext}}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></div></div></section>`;
     case 'note': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><p class="cp-note">${b.html}</p></div></div></section>`;
     case 'partial': return `{{> ${b.name}}}`;
@@ -569,9 +645,9 @@ function block(b, idx) {
 
 /* ---------------------------------------------------------------- guides: shared helpers */
 export const TOPICS = [
-  { key: 'audits', label: 'UX audits', slugs: ['what-is-a-ux-audit', 'ux-audit-checklist-b2b-saas', 'drop-off-method'] },
+  { key: 'audits', label: 'UX audits', slugs: ['what-is-a-ux-audit', 'heuristic-evaluation', 'ux-audit-checklist-b2b-saas', 'drop-off-method'] },
   { key: 'signup', label: 'Sign-up & forms', slugs: ['signup-drop-off-analysis', 'cut-fields-not-steps', 'error-messages', 'ab-test-sign-up', 'signup-flows-worth-copying'] },
-  { key: 'kyc', label: 'KYC & identity', slugs: ['kyc-drop-off-ux', 'id-upload-ux-checklist'] },
+  { key: 'kyc', label: 'KYC & identity', slugs: ['kyc-drop-off-ux', 'kyc-onboarding-process', 'id-upload-ux-checklist'] },
   { key: 'ai', label: 'AI products', slugs: ['accountability-check', 'explain-ai-rejections'] },
   { key: 'teardowns', label: 'Teardowns', slugs: ['calendly-onboarding-teardown', 'wise-signup-teardown'] },
 ];
@@ -581,10 +657,11 @@ const guideBySlug = sl => pages.find(p => p.kind === 'guide' && p.slug === sl);
 export const coverSrc = (g, w) => `/assets/guides/covers/${g.slug}-${w}.webp`;
 export const coverOg = g => `/assets/guides/covers/${g.slug}-og.jpg`;
 export const guideLastmod = () => GUIDE_UPDATED;
-export const hubLastmod = () => pages.filter(p => p.updated).map(p => p.updated).sort().pop() || GUIDE_UPDATED;
+export const hubLastmod = () => pages.filter(p => p.updated || p.dateModified).map(p => p.updated || p.dateModified).sort().pop() || GUIDE_UPDATED;
 const strip = h => String(h).replace(/\{\{icon:\w+\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ');
 const readCache = new Map();
 function readMin(g) {
+  if (g.read) return g.read;
   if (!readCache.has(g.slug)) {
     const words = strip(g.blocks.map(b => block(b)).join(' ')).split(/\s+/).filter(Boolean).length;
     readCache.set(g.slug, Math.max(1, Math.ceil(words / 220)));
@@ -630,7 +707,8 @@ function guideBody(p) {
   // article blocks: add ids to the H2s, collect the table of contents, and put the soft CTA after the 3rd H2
   const toc = []; const used = new Set(); let n = 0; let cta = false; const parts = [];
   const soft = `<aside class="gd-soft" aria-label="UX audit"><p>Want this done on your product? <a href="/services/ux-audit/">See the UX audit <span aria-hidden="true">→</span></a></p></aside>`;
-  for (const b of p.blocks) {
+  for (const b0 of p.blocks) {
+    const b = b0.type === 'faq' && !b0.items ? { ...b0, items: p.faq } : b0;
     let h = block(b);
     h = h.replace(/<h2 class="cp-h2">(.*?)<\/h2>/g, (_, inner) => {
       const text = strip(inner.replace(/<span class="cn">.*?<\/span>/, '')).replace(/\s+/g, ' ').trim();
@@ -730,9 +808,10 @@ export function jsonld(p) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [p.crumb[0], p.crumb[1]], [p.name, p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   const main = p.kind === 'service'
     ? { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide' }
-    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: p.published, ...(p.updated ? { dateModified: p.updated } : {}), author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
+    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: p.published, ...((p.updated || p.dateModified) ? { dateModified: p.updated || p.dateModified } : {}), author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
     : { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, datePublished: '2026-11-01', author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } };
-  return [main, crumbs];
+  const faqLd = p.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]*>/g, '') } })) }] : [];
+  return [main, ...faqLd, crumbs];
 }
 
 export function servicesIndexBody() {
