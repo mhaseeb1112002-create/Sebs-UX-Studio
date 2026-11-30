@@ -729,3 +729,8 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .ux-sample-link{margin:16px 0 0}
 .cx .ux-price{margin-top:8px}
 .cx #price-h{margin-top:6px}
+.cx .ux-fin{max-width:720px;margin-top:24px}
+.cx .ux-fin p{margin:16px 0 0;font-size:18px;line-height:29px;color:#3E4A44}
+.cx .ux-fin p:first-child{margin-top:0}
+.cx .ux-fin a:not(.cx-pill){color:#0F1A15;text-underline-offset:3px}
+.cx .ux-fin .ux-fin-cta{margin-top:28px}
