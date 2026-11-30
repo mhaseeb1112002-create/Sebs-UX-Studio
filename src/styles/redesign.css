@@ -727,3 +727,5 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .r42{margin:18px auto 0;font-size:19px;line-height:29px;max-width:620px}
 .cx .r43{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:32px}
 .cx .ux-sample-link{margin:16px 0 0}
+.cx .ux-price{margin-top:8px}
+.cx #price-h{margin-top:6px}
