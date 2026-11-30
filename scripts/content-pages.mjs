@@ -532,7 +532,7 @@ export const pages = [
     related: [['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/'], ['B2B SaaS website UX audit checklist', '/guides/ux-audit-checklist-b2b-saas/'], ['What is a UX audit? What you get, an example and the cost', '/guides/what-is-a-ux-audit/']],
   },
   {
-    route: '/guides/kyc-onboarding-process/', kind: 'guide', slug: 'kyc-onboarding-process', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: an ID card marked with a red cross and an arrow pointing away.',
+    route: '/guides/kyc-onboarding-process/', kind: 'guide', slug: 'kyc-onboarding-process', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Cover: KYC onboarding, the steps where users quit. Four steps are shown: Details, ID capture, Liveness and Result.',
     takeaways: [
       'The process has four steps: details, ID capture, liveness check, result.',
       'Most drop-off is at ID capture and liveness, not at the start.',
@@ -574,7 +574,7 @@ export const pages = [
     ],
   },
   {
-    route: '/guides/heuristic-evaluation/', kind: 'guide', slug: 'heuristic-evaluation', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Illustration: a web page with three numbered issues and a magnifying glass.',
+    route: '/guides/heuristic-evaluation/', kind: 'guide', slug: 'heuristic-evaluation', topic: 'audits', topicLabel: 'UX audits', coverAlt: 'Cover: What is a heuristic evaluation? A card lists four usability rules: visibility of status, error prevention, recognition over recall and help users recover.',
     takeaways: [
       'It is an expert review against known rules, usually 1 to 3 reviewers.',
       'It finds usability problems fast but cannot show how real users behave.',
