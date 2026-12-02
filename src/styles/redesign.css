@@ -734,3 +734,24 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .ux-fin p:first-child{margin-top:0}
 .cx .ux-fin a:not(.cx-pill){color:#0F1A15;text-underline-offset:3px}
 .cx .ux-fin .ux-fin-cta{margin-top:28px}
+
+/* home: client feedback testimonials (two cards) */
+.cx .tm{background:#EEF3F0;padding:96px 16px;font-family:var(--font-body);font-size:16px;line-height:1.6}
+.cx .tm-wrap{max-width:1120px;margin:0 auto}
+.cx .tm-head{margin-bottom:48px}
+.cx .tm-eyebrow{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0B7A48}
+.cx .tm-h2{margin:0;font-family:var(--font-head);font-size:40px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#0F1A15}
+.cx .tm-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.cx .tm-card{display:flex;flex-direction:column;gap:32px;padding:40px;background:#FFFFFF;border:1px solid #DCE5E0;border-radius:16px;box-sizing:border-box;min-width:0}
+.cx .tm-stars{display:flex;gap:4px}
+.cx .tm-stars svg{width:18px;height:18px;fill:#0B7A48}
+.cx .tm-quote{margin:0;font-family:var(--font-head);font-size:24px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:#0F1A15}
+.cx .tm-quote p{margin:0}
+.cx .tm-quote mark{background:linear-gradient(transparent 52%,#FFD84D 52%);color:inherit;padding:0}
+.cx .tm-by{display:flex;flex-direction:row;align-items:center;gap:16px;margin-top:auto;padding-top:24px;border-top:1px solid #DCE5E0}
+.cx .tm-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cx .tm-name{font-family:var(--font-head);font-size:18px;font-weight:700;color:#0F1A15}
+.cx .tm-role{font-family:var(--font-body);font-size:15px;color:#55625C}
+.cx .tm-photo{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#EEF3F0}
+@media (min-width:900px){.cx .tm-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cx .tm{padding:64px 16px}.cx .tm-h2{font-size:30px}.cx .tm-head{margin-bottom:32px}.cx .tm-card{padding:28px}.cx .tm-quote{font-size:20px}}
