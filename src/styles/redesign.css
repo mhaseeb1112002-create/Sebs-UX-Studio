@@ -251,6 +251,12 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .ui-ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:#DDF5E9;color:#0B7A48}
 .cx .ui-ic .ms{font-size:28px}
 .cx .ui-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#0F1A15;color:#2BD98C;font-weight:800;font-size:16px;flex:none}
+.cx .ui-steps{margin-top:24px;padding-top:20px;border-top:1px solid #DCE5E0}
+.cx .ui-steps-h{margin:0 0 14px}
+.cx .ui-steps-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.cx .ui-steps-list li{counter-increment:st;position:relative;padding-left:36px;font-size:16px;line-height:24px;color:#55625C}
+.cx .ui-steps-list li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#DDF5E9;color:#0B7A48;font-size:12px;font-weight:800;line-height:24px;text-align:center}
+.cx .ui-steps-list strong{color:#0F1A15;font-weight:700}
 .cx .ui-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .cx .ui-ticks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:25px}
 .cx .ui-ticks .ms{color:#0B7A48;margin-top:1px}
