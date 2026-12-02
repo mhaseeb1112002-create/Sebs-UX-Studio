@@ -280,3 +280,4 @@
 .ua-band p{margin:0;color:var(--primitive-ink-700)}
 @media (max-width:767px){.ua-band{padding:28px 22px}.ua-quote{padding:22px}.ua-quote p{font-size:18px;line-height:28px}}
 .ua-links a{display:block;padding-block:6px}
+.gd-short p{margin:0;font:500 17px/26px var(--font-body);color:var(--primitive-ink-900)}

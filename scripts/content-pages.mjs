@@ -120,11 +120,19 @@ export const pages = [
     dek: 'KYC drop-off is when people start identity verification but leave before they finish. Most don\'t decide against verifying: one screen confuses them. Abandonment during financial onboarding reached 68% in Europe in 2022 (Signicat). Below are ten UX causes, a fix for each, and a way to find your own worst step.',
     eyebrow: 'Guide · KYC',
     h1: 'Why users drop off at <span class="hl">ID verification</span>',
-    updated: '2026-12-01',
+    updated: '2026-12-02',
     published: '2026-11-01',
+    faqSeparate: true,
+    faq: [
+      ['How do we reduce KYC drop-off?', 'Start by finding the step where users leave, then fix that one first. Most drop-off comes from unclear requirements, failed ID photos with no retry guidance, and dead ends with no second route. Tell users what each step needs before the camera opens, explain why each document is requested, and always offer a second option when a check fails.'],
+      ['What is a normal KYC abandonment rate?', 'Published rates vary widely by study and by product. Signicat measured 68% abandonment in 2022, up from 40% in 2016, but that figure covers financial onboarding as a whole, not one check. Measure your own completion rate for each step and compare it over time, rather than against a single benchmark.'],
+      ['Does removing the ID check reduce drop-off?', 'Not if the check is required. Keep the check, and change how users reach it: explain what they need before they start, show their progress, and offer a second route if the check fails.'],
+    ],
     blocks: [
       { type: 'prose', html: '<p>In Signicat\'s 2022 research, 68% of European consumers abandoned a financial application during onboarding, up from 40% in 2016. Most of them did not decide against verifying. One screen confused them.</p>' },
+      { type: 'short', title: 'Short answer', text: 'To reduce KYC drop-off, find the step where users leave, then fix that step first. Most drop-off comes from unclear requirements, failed ID photos with no retry guidance, and dead ends with no second route. Tell users what each step needs before the camera opens, and always offer a second option when a check fails.' },
       { type: 'prose', title: 'Where people leave', html: `<p>A few steps lose most people: taking the ID photo, the selfie or liveness check, and waiting for the result. Your own funnel shows which step is yours. The <a href="/guides/drop-off-method/">Drop-off Method</a> shows how to find it.</p><p>Analytics tells you where. It does not tell you why. The causes below explain most of the why, and each one maps to a usability principle.</p>` },
+      { type: 'prose', title: 'Identity verification abandonment rates: what the published figures show', html: `<p>Published figures vary a lot between studies, because they measure different things. Three examples:</p><ul><li><a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat (2022)</a>: 68% of users abandoned identity verification, up from 40% in 2016. Asking for too much personal information was one of the top reasons.</li><li><a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics (2021)</a>: 63% of users completed active liveness checks, compared with 99.9% for passive liveness. This comes from one customer, so treat it as a single case.</li><li><a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">Flatstudio (2026)</a>: drop-off fell from 48% to 30% after UX changes on one European banking project.</li></ul><p>Use these as direction, not as benchmarks for your product. The most useful number is your own completion rate for each step. Track it, and fix the step where most users leave first.</p>` },
       { type: 'table', title: 'What the research says', head: ['Finding', 'Figure', 'Source'], rows: [
         ['Consumers who abandoned a financial application during onboarding (Europe)', '68% in 2022, up from 40% in 2016', '<a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, The Battle to Onboard 2022</a>'],
         ['A top reason for quitting', '"Too much personal information is required"', '<a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, 2022</a>'],
@@ -153,6 +161,7 @@ export const pages = [
         ['Fix one thing, then measure', 'Track completion rate, retries per capture and time to verify, before and after each change.'],
       ] },
       { type: 'prose', title: 'Fewer drop-offs, same controls', html: '<p>Reducing friction must not weaken your checks. Some steps have to stay. Ask your compliance team which ones before you change a flow, then make those steps as clear as they can be.</p>' },
+      { type: 'faq', title: 'Frequently asked questions' },
     ],
     related: [['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['KYC onboarding process: the steps and where users drop off', '/guides/kyc-onboarding-process/'], ['How to explain an AI rejection to users', '/guides/explain-ai-rejections/'], ['UX audit', '/services/ux-audit/'], ['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/']],
   },
@@ -680,6 +689,7 @@ function block(b, idx) {
     case 'faq': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title || 'Questions'}</h2><div class="cp-faq">${b.items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>`;
     case 'links': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title}</h2><ul class="cp-links">${b.items.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}{{icon:ext}}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></div></div></section>`;
     case 'note': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><p class="cp-note">${b.html}</p></div></div></section>`;
+    case 'short': return `<aside class="gd-key gd-short" aria-labelledby="gd-short-h"><h2 id="gd-short-h" class="gd-key-h">${b.title}</h2><p>${b.text}</p></aside>`;
     case 'partial': return `{{> ${b.name}}}`;
     default: return '';
   }
@@ -705,7 +715,7 @@ const readCache = new Map();
 function readMin(g) {
   if (g.read) return g.read;
   if (!readCache.has(g.slug)) {
-    const words = strip(g.blocks.map(b => block(b)).join(' ')).split(/\s+/).filter(Boolean).length;
+    const words = strip(g.blocks.map(b => block(b.type === 'faq' && !b.items ? { ...b, items: g.faq } : b)).join(' ')).split(/\s+/).filter(Boolean).length;
     readCache.set(g.slug, Math.max(1, Math.ceil(words / 220)));
   }
   return readCache.get(g.slug);
@@ -844,6 +854,11 @@ ${TOPICS.map(t => `<section class="cp-sec gx-sec gx-group" data-topic="${t.key}"
 {{> footer}}`;
 }
 
+export function faqJsonld(p) {
+  if (!p.faq || !p.faqSeparate) return null;
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a) } })) };
+}
+
 export function jsonld(p) {
   if (p.custom === 'ux-audit') return uxAuditJsonld(p);
   const url = SITE + p.route;
@@ -852,7 +867,7 @@ export function jsonld(p) {
     ? { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide' }
     : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: p.published, ...((p.updated || p.dateModified) ? { dateModified: p.updated || p.dateModified } : {}), author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
     : { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, datePublished: '2026-11-01', author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } };
-  const faqLd = p.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]*>/g, '') } })) }] : [];
+  const faqLd = (p.faq && !p.faqSeparate) ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]*>/g, '') } })) }] : [];
   return [main, ...faqLd, crumbs];
 }
 

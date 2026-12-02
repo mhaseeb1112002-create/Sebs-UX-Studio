@@ -17,7 +17,7 @@ const home = {
 };
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';
-import { pages as cpages, guidesIndex, latestGuidesSection, coverOg, guideLastmod, hubLastmod, contentBody, guidesIndexBody, jsonld as cpJsonld } from './content-pages.mjs';
+import { pages as cpages, guidesIndex, latestGuidesSection, coverOg, guideLastmod, hubLastmod, contentBody, guidesIndexBody, jsonld as cpJsonld, faqJsonld } from './content-pages.mjs';
 const sub = { home: '/', workcurrent: 'aria-current="page"' };
 const work = [];
 for (const [k, label] of filters) {
@@ -33,7 +33,7 @@ const nf = { route: '/404', title: 'Page not found | Sebs UX Studio', descriptio
 const start = { route: '/start/', title: 'Start a Project | Sebs UX Studio', description: 'Book your audit, a redesign or a new product design. Tell me what you need and I reply by email with next steps and pricing.', body: startBody, vars: { home: '/', workcurrent: '' } };
 const privacy = { route: '/privacy/', title: 'Privacy policy | Sebs UX Studio', description: 'What Sebs UX Studio collects, why, and how to ask for your messages to be deleted.', body: privacyBody, vars: { home: '/', workcurrent: '' } };
 const newest = hubLastmod();
-const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), ...(p.pageClass ? { pageClass: p.pageClass } : {}), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.og && p.kind !== 'guide' ? { og: p.og } : {}), ...(p.kind === 'guide' ? { og: { src: coverOg(p), w: 1200, h: 630, alt: p.coverAlt }, lastmod: p.updated || p.dateModified || guideLastmod() } : {}) }));
+const contentTpl = cpages.map(p => ({ route: p.route, title: p.title, description: p.description, body: contentBody(p), ...(p.pageClass ? { pageClass: p.pageClass } : {}), vars: { home: '/', workcurrent: '' }, jsonld: cpJsonld(p), ...(faqJsonld(p) ? { jsonld2: faqJsonld(p) } : {}), ...(p.lastmod ? { lastmod: p.lastmod } : {}), ...(p.og && p.kind !== 'guide' ? { og: p.og } : {}), ...(p.kind === 'guide' ? { og: { src: coverOg(p), w: 1200, h: 630, alt: p.coverAlt }, lastmod: p.updated || p.dateModified || guideLastmod() } : {}) }));
 const guidesTpl = { route: guidesIndex.route, title: guidesIndex.title, description: guidesIndex.description, body: guidesIndexBody(), vars: { home: '/', workcurrent: '' }, lastmod: newest };
 const servicesTpl = {
   route: '/services/', title: 'UX Design & Consulting Services for Startups | Sebs UX Studio',

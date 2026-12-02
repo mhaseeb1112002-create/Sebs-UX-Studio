@@ -77,7 +77,7 @@ for (const pg of pages) {
     title: pg.title, description: pg.description, ogdesc: pg.ogDescription || pg.description, canonical, ogimage: SITE + (pg.og ? pg.og.src : '/assets/og.png'),
     ogtype: pg.og ? (pg.og.type || 'article') : 'website',
     ogdims: pg.og ? `<meta property="og:image:width" content="${pg.og.w}"><meta property="og:image:height" content="${pg.og.h}"><meta property="og:image:alt" content="${String(pg.og.alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">` : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sebs UX Studio: find where users drop off, then fix it">',
-    jsonld: pg.jsonld ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld)}</script>` : '',
+    jsonld: (pg.jsonld ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld)}</script>` : '') + (pg.jsonld2 ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld2)}</script>` : ''),
     pageclass: pg.pageClass || '', body, ckconnect: CK_ORIGIN ? ' ' + CK_ORIGIN : '',
   });
   if (pg.route === '/404') html = html.replace(/<link rel="canonical" href="[^"]*">\n?/, '');
