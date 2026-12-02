@@ -552,34 +552,29 @@ export const pages = [
     dek: 'KYC onboarding is the sequence a customer goes through to prove who they are: details, ID document, selfie or liveness check, and a result. Each step is a place users can quit. This guide walks through the process in order and gives one UX fix for each step.',
     eyebrow: 'Guide · KYC',
     h1: 'KYC onboarding process: the steps and where users drop off',
-    published: '2026-12-01', dateModified: '2026-12-01', read: 5,
+    published: '2026-12-01', updated: '2026-12-02',
+    faqSeparate: true,
     faq: [
-      ['How long does KYC onboarding take?', 'It depends on the checks your business needs. The fastest way to know your own time is to measure it: start a timer at the first screen and stop it at the result.'],
-      ['Does a better UX weaken compliance?', 'No, as long as the required checks stay. Ask your compliance team which steps are fixed before you change a flow, then make those steps as clear as they can be.'],
-      ['Where should I start?', '<a href="/guides/drop-off-method/">Find the step with the biggest drop</a> and fix that one first. Then measure again.'],
+      ['How long does KYC onboarding take?', 'It depends on the checks your flow runs and the verification provider. State only what your own flow measures, and track time to verify as a metric.'],
+      ['Does a better UX weaken compliance?', 'No, as long as the required checks stay in place. Ask your compliance team which steps are fixed, then improve how users reach each one.'],
+      ['Where should I start?', 'Find the step with the biggest drop-off, then fix that step first. The <a href="/guides/drop-off-method/">drop-off method</a> explains how to find it.'],
     ],
     related: [['KYC UX: why users drop off at ID verification', '/guides/kyc-drop-off-ux/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/'], ['The Drop-off Method: find it, prove it, fix it', '/guides/drop-off-method/']],
     blocks: [
-      { type: 'prose', title: 'What KYC onboarding is', html: `<p>KYC stands for "know your customer". In onboarding, it is the set of checks a business runs to confirm who a new customer is before they can use the account. Most flows ask for personal details, a photo of an ID document, a selfie or liveness check, and then show a result.</p><p>Each of those steps asks something different of the user. Each one is also a point where people can stop. The checks are often fixed by regulation, so the aim of UX work is not to remove them. It is to make each one clear, so the user knows what to do and why.</p>` },
-      { type: 'table', title: 'The steps, in order', head: ['Step', 'What the user does', 'Common UX problem', 'Fix'], rows: [
-        ['1. Details', 'Enters name, address, date of birth', 'Asks for more than the check needs', 'Ask only for what the check uses, and say why'],
-        ['2. ID capture', 'Photographs or uploads an ID document', 'No framing guide; blurry photos with no hint', 'Show a frame, give live hints about light and glare'],
-        ['3. Liveness check', 'Selfie, or a set of actions such as blinking', 'Too many actions with no explanation', 'Explain each action before the camera starts; offer another route'],
-        ['4. Result', 'Waits for approval or a decision', 'A spinner with no end, or a rejection with no reason', 'Show progress and a time estimate; give a plain reason and a next step'],
+      { type: 'short', title: 'Short answer', text: 'KYC onboarding is the sequence a customer goes through to prove who they are: personal details, an ID document, a selfie or liveness check, and a result. Each step is a place users can quit. Most drop-off happens at document capture and the liveness check, so fix those two steps first and tell users what each one needs before the camera or upload starts.' },
+      { type: 'prose', html: `<p>Your KYC onboarding is the first real test of your product. Before a customer can open an account, use a payment feature, or get a loan, they have to prove who they are. The process looks simple on a product roadmap. For the user, it is a series of steps with unclear requirements, camera permissions, and waiting.</p><p>This guide walks through the process in order. For each step, it names the common UX problem and gives one fix you can test. It does not cover which checks your compliance team must run. Those are set by your regulator and your risk policy. The UX question is how the user gets through them.</p>` },
+      { type: 'prose', title: 'What KYC onboarding is', html: `<p>KYC stands for "know your customer". It is the set of checks a business runs to confirm a customer's identity before it provides a service. Most digital KYC flows collect the same core inputs: name, date of birth, address, a government ID, and a live selfie or video check that matches the face to the ID.</p><p>The steps are set by compliance. The screens, wording, and order around them are set by design. That gap is where most of the UX work sits.</p>` },
+      { type: 'table', title: 'The four steps in order', head: ['Step', 'What the user does', 'Common UX problem', 'Fix'], rows: [
+        ['1. Details', 'Enters name, date of birth, address', 'Too many fields shown at once, no reason given for each', 'Show only the fields needed now. Say why each one is asked.'],
+        ['2. ID capture', 'Uploads or photographs an ID document', 'Blurry or cut-off photos fail with no clear reason; no guidance on lighting or framing', 'Show a frame guide before capture. Explain the specific failure ("glare on the photo", "corner cut off"). Let the user retry without starting over.'],
+        ['3. Liveness or selfie', 'Looks at the camera, follows prompts', 'Permission prompts appear without context; a failed check gives no retry route', 'Ask for camera access just before the step, with one line on why. Offer a second attempt and a clear fallback if the check keeps failing.'],
+        ['4. Result', 'Waits for approval or sees a decision', 'Waiting with no progress; a rejection with no next step', 'Show progress while the check runs. For a rejection, say what happens next and how to appeal or try again.'],
       ] },
-      { type: 'prose', title: 'Where users drop off', html: `<p>Drop-off is usually highest at ID capture and at the liveness check, not at the first screen. In one European survey, 68% of consumers abandoned a financial application during onboarding in 2022, up from 40% in 2016, and most did not decide against verifying. One screen confused them. (Source: <a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, The Battle to Onboard 2022</a>.)</p><p>For the full list of ten causes and their fixes, read <a href="/guides/kyc-drop-off-ux/">KYC UX: why users drop off at ID verification</a>.</p>` },
-      { type: 'check', title: 'A checklist for your own flow', items: [
-        'Every field on the details step is needed by a check.',
-        'The ID capture step has a frame, live hints and a file-upload backup.',
-        'Each liveness action is explained in one line before it starts.',
-        'Every error says what went wrong and what to do next.',
-        'The wait after capture shows progress and says how the user will hear back.',
-        'Going back keeps what the user has already entered.',
-      ] },
-      { type: 'prose', title: 'How to measure a change', html: `<p>Track three numbers for each step: completion rate, retries per capture, and time to verify. Measure them before a change and after it. Change one step at a time, so you know what worked.</p>` },
-      { type: 'prose', title: 'Where to start', html: `<p>Find the step with the biggest drop, then fix that one first. The <a href="/guides/drop-off-method/">Drop-off Method</a> shows how to find it.</p>` },
-      { type: 'faq', title: 'FAQ' },
-      { type: 'prose', title: 'Next step', html: `<p>Find out where your onboarding loses people. <a href="/services/ux-audit/">See UX audit services</a> for a 5-day audit with a drop-off map and a ranked fix list.</p>` },
+      { type: 'prose', title: 'Where users drop off', html: `<p>Most published figures on identity verification drop-off measure the whole onboarding, not one screen. The three figures below are the ones we can trace to a source. Use them as direction.</p><ul><li><a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat (2022)</a>: 68% of European consumers abandoned a financial application during onboarding, up from 40% in 2016. Figures cover the financial onboarding journey as a whole, not one check.</li><li><a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics</a>: 63% of users completed active liveness checks, compared with 99.9% for passive liveness. This comes from one customer, so treat it as a single case.</li><li><a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">Flatstudio</a>: drop-off fell from 48% to 30% after UX changes on one European banking project.</li></ul><p>The pattern across the three is the same: the steps that ask the user to do something with a camera or a document lose the most people. For the full list of causes and fixes, read the <a href="/guides/kyc-drop-off-ux/">KYC drop-off guide</a>.</p>` },
+      { type: 'prose', title: 'Checklist for your own flow', html: `<p>Use this on your own onboarding. You do not need to buy anything to run it.</p><ol><li>Map every step a user passes through, from the first screen to the result.</li><li>Record the completion rate for each step, not just the overall rate.</li><li>Count retries per capture. Many retries on one step means a usability problem, not a user problem.</li><li>Check every error message. Does it say what went wrong and what to do next?</li><li>Test the flow on a phone with a real ID and a poor-light room.</li><li>Confirm with compliance which steps are fixed, so you know which parts you can change.</li></ol>` },
+      { type: 'prose', title: 'How to measure a change', html: `<p>Measure before you change anything. Track completion rate per step, retries per capture, and time to verify. Change one step at a time, then compare the same metrics over the same period. A small lift on one step is a real result. A lift across the whole flow with several changes at once is hard to attribute.</p>` },
+      { type: 'faq', title: 'Frequently asked questions' },
+      { type: 'prose', html: `<p>Need a second pair of eyes on your onboarding? <a href="/services/ux-audit/">See UX audit services</a>.</p>` },
     ],
   },
   {
@@ -856,7 +851,7 @@ ${TOPICS.map(t => `<section class="cp-sec gx-sec gx-group" data-topic="${t.key}"
 
 export function faqJsonld(p) {
   if (!p.faq || !p.faqSeparate) return null;
-  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a) } })) };
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]*>/g, '') } })) };
 }
 
 export function jsonld(p) {
