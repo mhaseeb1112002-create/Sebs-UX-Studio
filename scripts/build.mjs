@@ -135,3 +135,9 @@ for (const [from, to] of REDIRECTS) {
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /assets/Sebs-Onboarding-KYC-UX-Audit-Checklist.pdf\n${ADMIN_ON ? 'Disallow: /admin/\n' : ''}Sitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${p.lastmod || SITE_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
+
+// IndexNow verifies ownership through a public text file at the site root.
+if (SITE === 'https://sebsuxstudio.com' && !BASE) {
+  const indexNowKey = 'd7500ab4554448cd89df419803031582';
+  fs.writeFileSync(path.join(dist, `${indexNowKey}.txt`), indexNowKey);
+}
