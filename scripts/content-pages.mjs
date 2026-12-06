@@ -503,7 +503,7 @@ export const pages = [
     dek: 'A UX audit is a structured review of your product that finds where users struggle or quit, explains why with evidence, and ranks the fixes by impact and effort. A typical UX audit takes about 5 days and costs $990–$2,500. You get annotated screens, a drop-off map and a prioritized fix list.',
     eyebrow: 'Guide · UX audit',
     h1: 'What is a UX audit? What you get, an example and the cost',
-    updated: '2026-12-01',
+    updated: '2026-12-06',
     published: '2026-11-27',
     blocks: [
       { type: 'prose', html: `<p>A UX audit is a structured review of your product that finds where people struggle or quit, explains why, and ranks the fixes by impact.</p><p>It is not a redesign. It tells you <strong>what</strong> to fix and <strong>in what order</strong>, so the redesign (if you need one) goes to the right place.</p>` },
@@ -553,7 +553,7 @@ export const pages = [
     dek: 'KYC onboarding is the sequence a customer goes through to prove who they are: details, ID document, selfie or liveness check, and a result. Each step is a place users can quit. This guide walks through the process in order and gives one UX fix for each step.',
     eyebrow: 'Guide · KYC',
     h1: 'KYC onboarding process: the steps and where users drop off',
-    published: '2026-12-01', updated: '2026-12-02',
+    published: '2026-12-01', updated: '2026-12-06',
     faqSeparate: true,
     faq: [
       ['How long does KYC onboarding take?', 'It depends on the checks your flow runs and the verification provider. State only what your own flow measures, and track time to verify as a metric.'],
@@ -631,7 +631,7 @@ export const pages = [
     dek: 'A SaaS onboarding checklist is a list of checks that confirm a new user reaches their first useful result. This one has 12 checks across sign-up, setup and first win, plus a template you can copy. Run it on your own product before you change anything.',
     eyebrow: 'Guide · UX audit',
     h1: 'SaaS onboarding checklist: 12 checks for the first week',
-    published: '2026-12-01', dateModified: '2026-12-01', read: 5,
+    published: '2026-12-01', dateModified: '2026-12-06', read: 5,
     faq: [
       ['How many checks should I run?', 'All 12 once, then re-run the ones that failed after each change.'],
       ['Who should run it?', 'A product person and a designer, using a real new-user account.'],
