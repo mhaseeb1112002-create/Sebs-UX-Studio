@@ -242,7 +242,7 @@ export const pages = [
     dek: 'To fix user drop-off, first find the one step where most people quit by counting how many users reach each step. Then prove why they leave with analytics, session recordings or five user tests. Fix that step first, and agree how you\'ll measure success before anyone builds it.',
     eyebrow: 'Guide · Method',
     h1: 'The Drop-off Method: find it, prove it, fix it',
-    updated: '2026-12-01',
+    updated: '2026-12-06',
     published: '2026-11-17',
     blocks: [
       { type: 'prose', html: `<p>Most teams guess where their sign-up loses people. Then they redesign the screens they dislike most. Here's how to fix user drop-off in sign-up and onboarding.</p><p>Sign-ups don't move, because people were quitting somewhere else.</p><p>The Drop-off Method is how I avoid that. It has three steps, always in this order.</p>` },
@@ -250,7 +250,7 @@ export const pages = [
       { type: 'prose', title: '02 Prove the why', html: `<p>A funnel tells you <strong>where</strong> people leave. It doesn't tell you <strong>why</strong>.</p><p>To find the why, I use whatever the product has:</p><ul><li><strong>Analytics</strong> for patterns: device, traffic source, time spent on the step.</li><li><strong>Session recordings</strong> to watch real attempts.</li><li><strong>5 real people</strong> trying the flow while thinking out loud.</li></ul><p>Five people is enough to see the biggest problems. It isn't a statistic. It's a way to stop guessing.</p>` },
       { type: 'prose', title: '03 Fix that step first', html: `<p>Design the fix for that one step, and agree how to measure it <strong>before</strong> anyone builds it. For example: "More than 60% of people who reach Company details finish it."</p><p>Then ship, measure, and move to the next biggest drop.</p>` },
       { type: 'prose', title: 'Why the order matters', html: `<p>Most redesigns start at step 3. They fix screens without knowing whether those screens were the problem.</p><p>The steps are simple. The order is the point.</p>` },
-      { type: 'prose', title: 'Use it on your own sign-up', html: `<ol><li>Open your sign-up funnel in analytics.</li><li>Write down how many people reach each step.</li><li>Circle the biggest drop.</li><li>Watch 5 people try that step.</li><li>Fix what you saw, and decide how you'll measure it.</li></ol><p>Every audit I run follows these three steps. If you'd like me to run it on your product, <a href="/start/" data-ba="guide_body">book an audit</a> or ask for a free 5-minute teardown.</p>` },
+      { type: 'prose', title: 'Use it on your own sign-up', html: `<ol><li>Open your sign-up funnel in analytics.</li><li>Write down how many people reach each step.</li><li>Circle the biggest drop.</li><li>Watch 5 people try that step.</li><li>Fix what you saw, and decide how you'll measure it.</li></ol><p>See how these findings are presented in a <a href="/guides/ux-audit-report-example/">sample UX audit report</a>, or see what the <a href="/services/ux-audit/">five-day UX audit</a> covers.</p><p>Every audit I run follows these three steps. If you'd like me to run it on your product, <a href="/start/" data-ba="guide_body">book an audit</a> or ask for a free 5-minute teardown.</p>` },
     ],
     related: [['Don\'t A/B test your sign-up yet', '/guides/ab-test-sign-up/'], ['10 sign-up flows worth copying', '/guides/signup-flows-worth-copying/'], ['Cut fields, not steps', '/guides/cut-fields-not-steps/']],
   },
