@@ -54,5 +54,49 @@ jobs:
       name: github-pages
       url: ${{ steps.d.outputs.page_url }}
     steps:
+      - name: Capture the current sitemap for IndexNow
+        if: vars.SITE_URL == '' || vars.SITE_URL == 'https://sebsuxstudio.com'
+        continue-on-error: true
+        run: curl --fail --silent --show-error --max-time 20 https://sebsuxstudio.com/sitemap.xml --output "$RUNNER_TEMP/indexnow-before.xml"
       - id: d
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow after deployment
+        if: steps.d.outcome == 'success' && (vars.SITE_URL == '' || vars.SITE_URL == 'https://sebsuxstudio.com')
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          site = 'https://sebsuxstudio.com'
+          key = 'd7500ab4554448cd89df419803031582'
+          namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+
+          def pages(document):
+              return {
+                  url.findtext('s:loc', namespaces=namespace): url.findtext('s:lastmod', namespaces=namespace)
+                  for url in document.findall('s:url', namespace)
+                  if (url.findtext('s:loc', namespaces=namespace) or '').startswith(site + '/')
+              }
+
+          before = pages(ET.parse(Path(os.environ['RUNNER_TEMP']) / 'indexnow-before.xml').getroot())
+          request = urllib.request.Request(site + '/sitemap.xml', headers={'Cache-Control': 'no-cache'})
+          with urllib.request.urlopen(request, timeout=20) as response:
+              after = pages(ET.fromstring(response.read()))
+          if not before or not after:
+              raise ValueError('Expected populated production sitemaps')
+          changed = sorted(url for url in before.keys() | after.keys()
+                           if url not in before or url not in after or before[url] != after[url])
+          if not changed:
+              print('No sitemap URL or lastmod changes to submit.')
+              raise SystemExit(0)
+          payload = json.dumps({'host': 'sebsuxstudio.com', 'key': key,
+                                'keyLocation': f'{site}/{key}.txt', 'urlList': changed}).encode()
+          submission = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
+                                               headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(submission, timeout=20) as response:
+              print(f'IndexNow returned HTTP {response.status} for {len(changed)} URLs.')
+          PY
