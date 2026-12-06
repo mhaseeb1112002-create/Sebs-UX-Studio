@@ -393,7 +393,7 @@ export const pages = [
       'The wall is steps 3 and 4: leaving the product to confirm your email, then logging in again.',
       'The fix (a concept, not Calendly\'s design): send the confirmation link but let people keep going.',
     ], crumb: ['Guides', '/guides/'], name: 'Calendly gets onboarding right. Except one wall.',
-    title: 'Calendly Onboarding Teardown: What Works and the One Wall | Sebs UX Studio',
+    title: 'Calendly Onboarding Teardown: One Key Friction | Sebs UX Studio',
     description: 'A screen-by-screen review of Calendly\'s sign-up: one field to start, smart defaults, a ready meeting link, and the email step that sends new users out of the product.',
     eyebrow: 'Teardown',
     h1: 'Calendly gets onboarding right. Except one wall.',
@@ -732,13 +732,13 @@ export function relatedGuides(g) {
 
 // One card = one link: the title is the link text, and a stretched ::after makes the whole card clickable.
 export function guideCard(g, large = false) {
-  return `<li class="gc${large ? ' gc-lg' : ''}" data-topic="${g.topic}"><img class="gc-img" src="${coverSrc(g, 800)}" srcset="${coverSrc(g, 800)} 800w, ${coverSrc(g, 1200)} 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">${g.topicLabel}</span><h3 class="gc-title"><a class="gc-a" href="${g.route}">${g.name}</a></h3><p class="gc-sum">${g.description}</p><span class="gc-meta">${readMin(g)} min read</span></div></li>`;
+  return `<li class="gc${large ? ' gc-lg' : ''}" data-topic="${g.topic}"><img class="gc-img" src="${coverSrc(g, 800)}" srcset="${coverSrc(g, 800)} 800w, ${coverSrc(g, 1200)} 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="${esc(g.coverAlt)}" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">${g.topicLabel}</span><h3 class="gc-title"><a class="gc-a" href="${g.route}">${g.name}</a></h3><p class="gc-sum">${g.description}</p><span class="gc-meta">${readMin(g)} min read</span></div></li>`;
 }
 
 // the sample UX audit report page is a standalone page (not a guide entry), so its hub card is written here
 function sampleCard() {
   const u = '/assets/guides/covers/ux-audit-report-example';
-  return `<li class="gc" data-topic="audits"><img class="gc-img" src="${u}-800.webp" srcset="${u}-800.webp 800w, ${u}-1200.webp 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">UX audits</span><h3 class="gc-title"><a class="gc-a" href="/guides/ux-audit-report-example/">UX audit report example: a free sample PDF</a></h3><p class="gc-sum">A 10-page sample UX audit report: drop-off map, annotated screens and a prioritized fix list. Use it as a template.</p><span class="gc-meta">Free PDF</span></div></li>`;
+  return `<li class="gc" data-topic="audits"><img class="gc-img" src="${u}-800.webp" srcset="${u}-800.webp 800w, ${u}-1200.webp 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="Cover of the sample UX audit report for the fictional payments product Ovalto" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">UX audits</span><h3 class="gc-title"><a class="gc-a" href="/guides/ux-audit-report-example/">UX audit report example: a free sample PDF</a></h3><p class="gc-sum">A 10-page sample UX audit report: drop-off map, annotated screens and a prioritized fix list. Use it as a template.</p><span class="gc-meta">Free PDF</span></div></li>`;
 }
 
 // "Latest guides" block for the home page, just above the FAQ
