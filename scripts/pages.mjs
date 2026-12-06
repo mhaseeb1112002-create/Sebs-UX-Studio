@@ -44,7 +44,7 @@ const servicesTpl = {
 const sampleTpl = {
   route: '/guides/ux-audit-report-example/', title: 'UX Audit Report Example: Free Sample PDF | Sebs UX Studio',
   description: 'UX audit report example: a free 10-page sample PDF with a drop-off map, annotated screens and a prioritized fix list. Use it as a UX audit template.',
-  body: '<<ux-audit-report-example>>', pageClass: 'cx', vars: { home: '/', workcurrent: '' }, lastmod: '2026-11-28',
+  body: '<<ux-audit-report-example>>', pageClass: 'cx', vars: { home: '/', workcurrent: '' }, lastmod: '2026-12-06',
   og: { src: '/assets/guides/covers/ux-audit-report-example-og.jpg', w: 1200, h: 630, alt: 'Cover of the sample UX audit report for Ovalto, a fictional B2B payments product', type: 'article' },
   jsonld: JSON.parse(fs.readFileSync(new URL('./ux-sample.jsonld', import.meta.url), 'utf8')),
 };
