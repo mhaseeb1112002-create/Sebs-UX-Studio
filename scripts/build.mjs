@@ -1,5 +1,6 @@
 // Static site builder: partials + page configs -> dist/
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
@@ -47,7 +48,7 @@ const subst = (html, vars) => html.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon
 
 const COOKIE_OFF = 'This website does not use cookies or analytics. It is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
 const COOKIE_ON = 'This website uses Google Analytics 4 to count which pages are visited, but only if you press Accept on the cookie banner. Until then no analytics script is loaded and no analytics cookies are set. If you accept, Google sets cookies named _ga and _ga_ followed by an ID, and receives page views, your approximate location and device details. I turn off advertising features and do not send names or email addresses. Your choice is saved in your browser. You can change it at any time with "Cookie settings" in the footer; declining removes the cookies. The site is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
-if (GA_ON) fs.writeFileSync(path.join(dist, 'cc-init.js'), "try{if(!localStorage.getItem('sebs-consent'))document.documentElement.classList.add('cc-need')}catch(e){document.documentElement.classList.add('cc-need')}\n"); // tiny sync script: reserves the banner's space on phones so nothing jumps
+const consentInit = "try{if(!localStorage.getItem('sebs-consent'))document.documentElement.classList.add('cc-need')}catch(e){document.documentElement.classList.add('cc-need')}";
 
 // header navigation: the home page has its own anchor links; every other page shares four links. aria-current marks the section.
 const CHEV = '<svg class="hd-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true" focusable="false" fill="currentColor"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
@@ -69,8 +70,8 @@ for (const pg of pages) {
   const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: GA_ON ? COOKIE_ON : COOKIE_OFF, ...(pg.vars || {}) }), {});
   const canonical = SITE + (pg.canonical || pg.route);
   let html = subst(shell, {
-    gainit: GA_ON ? '<script src="/cc-init.js"></script>\n' : '',
-    gascript: GA_ON ? ' https://www.googletagmanager.com' : '',
+    gainit: GA_ON ? `<script>${consentInit}</script>\n` : '',
+    gascript: GA_ON ? ` 'sha256-${createHash('sha256').update(consentInit).digest('base64')}' https://www.googletagmanager.com` : '',
     gaimg: GA_ON ? ' https://*.google-analytics.com https://*.googletagmanager.com' : '',
     gaconnect: GA_ON ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '',
     consent: GA_ON ? subst(partial('consent'), { gaid: GA_ID }) : '',
@@ -80,6 +81,7 @@ for (const pg of pages) {
     jsonld: (pg.jsonld ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld)}</script>` : '') + (pg.jsonld2 ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld2)}</script>` : ''),
     pageclass: pg.pageClass || '', body, ckconnect: CK_ORIGIN ? ' ' + CK_ORIGIN : '',
   });
+  if (pg.route === '/') html = html.replace('href="/styles.css"', 'href="/home.css"');
   if (pg.route === '/404') html = html.replace(/<link rel="canonical" href="[^"]*">\n?/, '');
   const out = path.join(dist, pg.route === '/' ? '' : pg.route, pg.route.endsWith('.html') ? '' : 'index.html');
   const file = pg.route === '/404' ? path.join(dist, '404.html') : out;
@@ -96,6 +98,8 @@ if (fs.existsSync(src('downloads'))) fs.cpSync(src('downloads'), path.join(dist,
 fs.copyFileSync(src('assets/favicon.ico'), path.join(dist, 'favicon.ico'));
 const css = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'content', 'redesign'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
 fs.writeFileSync(path.join(dist, 'styles.css'), BASE ? css.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : css);
+const homeCss = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'redesign'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
+fs.writeFileSync(path.join(dist, 'home.css'), BASE ? homeCss.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : homeCss);
 fs.writeFileSync(path.join(dist, 'main.js'), read('js/main.js').replace("const BASE = '';", `const BASE = ${JSON.stringify(BASE)};`));
 // owner login pages (only when SUPABASE_URL and SUPABASE_ANON_KEY are set)
 if (ADMIN_ON) {
@@ -112,12 +116,12 @@ if (ADMIN_ON) {
 // cache-busting: version the css/js URLs so browsers never pair a new page with an old stylesheet
 import('node:crypto').then(({ createHash }) => {
   const h = f => createHash('sha1').update(fs.readFileSync(path.join(dist, f))).digest('hex').slice(0, 8);
-  const v = { 'styles.css': h('styles.css'), 'main.js': h('main.js') };
+  const v = { 'home.css': h('home.css'), 'styles.css': h('styles.css'), 'main.js': h('main.js') };
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
     const f = path.join(d, e.name);
     if (e.isDirectory()) return e.name !== 'assets' && walk(f);
     if (!f.endsWith('.html')) return;
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(styles\.css|main\.js)"/g, (m, n) => `${n}?v=${v[n]}"`));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(home\.css|styles\.css|main\.js)"/g, (m, n) => `${n}?v=${v[n]}"`));
   });
   walk(dist);
 });
