@@ -98,7 +98,9 @@ if (fs.existsSync(src('downloads'))) fs.cpSync(src('downloads'), path.join(dist,
 fs.copyFileSync(src('assets/favicon.ico'), path.join(dist, 'favicon.ico'));
 const css = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'content', 'redesign'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
 fs.writeFileSync(path.join(dist, 'styles.css'), BASE ? css.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : css);
-const homeCss = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'redesign'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
+const homeSections = read('styles/sections.css').split('/* ===== free audit checklist')[1];
+if (!homeSections) throw new Error('Missing shared checklist and consent styles');
+const homeCss = [read('styles/tokens.css'), read('styles/base.css'), read('styles/components.css'), '/* ===== free audit checklist' + homeSections, read('styles/redesign.css')].join('\n');
 fs.writeFileSync(path.join(dist, 'home.css'), BASE ? homeCss.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : homeCss);
 fs.writeFileSync(path.join(dist, 'main.js'), read('js/main.js').replace("const BASE = '';", `const BASE = ${JSON.stringify(BASE)};`));
 if (process.env.GITHUB_ACTIONS === 'true') {
