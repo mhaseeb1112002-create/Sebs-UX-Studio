@@ -101,6 +101,9 @@ fs.writeFileSync(path.join(dist, 'styles.css'), BASE ? css.replace(/url\((['"]?)
 const homeCss = ['tokens', 'base', 'components', 'sections', 'work', 'proof', 'intake', 'redesign'].map(n => fs.existsSync(src(`styles/${n}.css`)) ? read(`styles/${n}.css`) : '').join('\n');
 fs.writeFileSync(path.join(dist, 'home.css'), BASE ? homeCss.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : homeCss);
 fs.writeFileSync(path.join(dist, 'main.js'), read('js/main.js').replace("const BASE = '';", `const BASE = ${JSON.stringify(BASE)};`));
+if (process.env.GITHUB_ACTIONS === 'true') {
+  execSync('npm exec --yes --package=terser@5.44.1 -- terser dist/main.js --format comments=false --output dist/main.js', { cwd: root, stdio: 'inherit' });
+}
 // owner login pages (only when SUPABASE_URL and SUPABASE_ANON_KEY are set)
 if (ADMIN_ON) {
   const fix = html => BASE ? html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html;
