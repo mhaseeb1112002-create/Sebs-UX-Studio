@@ -35,6 +35,8 @@ jobs:
           CHECKLIST_ENDPOINT: ${{ vars.CHECKLIST_ENDPOINT || 'https://formspree.io/f/mqppgndj' }}
           START_ENDPOINT: ${{ vars.START_ENDPOINT || 'https://formspree.io/f/myeeboav' }}
           GA_ID: ${{ vars.GA_ID || 'G-FVF8TRDVEZ' }}
+          # Cloudflare Web Analytics (cookie-free). Set the repository variable CF_BEACON_TOKEN to "off" to switch it off.
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN || 'be9fcb26cdac49938855c8894ad7549f' }}
         run: |
           if [ -n "$CUSTOM_URL" ]; then
             export SITE_URL="$CUSTOM_URL" CNAME=1 BASE_PATH=""

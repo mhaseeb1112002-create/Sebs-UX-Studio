@@ -20,6 +20,9 @@ const CK_ORIGIN = origins.join(' ');
 const GA_RAW = (process.env.GA_ID || '').trim(); // optional: GA4 measurement ID, loaded only after the visitor accepts analytics cookies
 const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(GA_RAW) ? GA_RAW : '';
 const GA_ON = !!GA_ID;
+const CF_RAW = (process.env.CF_BEACON_TOKEN || '').trim(); // optional: Cloudflare Web Analytics token (cookie-free, counts every visit). Anything but a 32-character token (for example "off") turns it off.
+const CF_TOKEN = /^[a-f0-9]{32}$/.test(CF_RAW) ? CF_RAW : '';
+const CF_ON = !!CF_TOKEN;
 const SITE_DATE = '2026-11-17'; // lastmod for pages without their own date: the last site-wide content change. Pages set their own (guides: published).
 const OWNER_LINK = ADMIN_ON ? ' · <a href="/admin/login/" rel="nofollow">Owner log in</a>' : '';
 const read = p => fs.readFileSync(src(p), 'utf8');
@@ -47,6 +50,8 @@ const subst = (html, vars) => html.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon
 
 const COOKIE_OFF = 'This website does not use cookies or analytics. It is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
 const COOKIE_ON = 'This website uses Google Analytics 4 to count which pages are visited, but only if you press Accept on the cookie banner. Until then no analytics script is loaded and no analytics cookies are set. If you accept, Google sets cookies named _ga and _ga_ followed by an ID, and receives page views, your approximate location and device details. I turn off advertising features and do not send names or email addresses. Your choice is saved in your browser. You can change it at any time with "Cookie settings" in the footer; declining removes the cookies. The site is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
+const CF_LINE = 'This website uses Cloudflare Web Analytics to count visits. It does not use cookies or collect personal data.';
+const COOKIE_NOTE = CF_ON ? (GA_ON ? COOKIE_ON + ' ' + CF_LINE : CF_LINE + ' The site is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.') : (GA_ON ? COOKIE_ON : COOKIE_OFF);
 if (GA_ON) fs.writeFileSync(path.join(dist, 'cc-init.js'), "try{if(!localStorage.getItem('sebs-consent'))document.documentElement.classList.add('cc-need')}catch(e){document.documentElement.classList.add('cc-need')}\n"); // tiny sync script: reserves the banner's space on phones so nothing jumps
 
 // header navigation: the home page has its own anchor links; every other page shares four links. aria-current marks the section.
@@ -66,13 +71,16 @@ const pages = (await import('./pages.mjs')).default;
 const shell = read('partials/shell.html');
 for (const pg of pages) {
   const bodySrc = pg.body.startsWith('<<') ? read(`pages/${pg.body.slice(2, -2)}.html`) : pg.body;
-  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: GA_ON ? COOKIE_ON : COOKIE_OFF, ...(pg.vars || {}) }), {});
+  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: COOKIE_NOTE, ...(pg.vars || {}) }), {});
   const canonical = SITE + (pg.canonical || pg.route);
   let html = subst(shell, {
     gainit: GA_ON ? '<script src="/cc-init.js"></script>\n' : '',
     gascript: GA_ON ? ' https://www.googletagmanager.com' : '',
     gaimg: GA_ON ? ' https://*.google-analytics.com https://*.googletagmanager.com' : '',
     gaconnect: GA_ON ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '',
+    cfscript: CF_ON ? ' https://static.cloudflareinsights.com' : '',
+    cfconnect: CF_ON ? ' https://cloudflareinsights.com' : '',
+    cfbeacon: CF_ON ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>\n` : '',
     consent: GA_ON ? subst(partial('consent'), { gaid: GA_ID }) : '',
     title: pg.title, description: pg.description, ogdesc: pg.ogDescription || pg.description, canonical, ogimage: SITE + (pg.og ? pg.og.src : '/assets/og.png'),
     ogtype: pg.og ? (pg.og.type || 'article') : 'website',
