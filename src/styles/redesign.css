@@ -764,3 +764,4 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 @media (max-width:600px){.cx .tm{padding:64px 16px}.cx .tm-h2{font-size:30px}.cx .tm-head{margin-bottom:32px}.cx .tm-card{padding:28px}.cx .tm-quote{font-size:20px}}
 .ft .ft-g .ft-h a{color:#fff;text-decoration:none;display:inline-block;padding:4px 0}
 .ft .ft-g .ft-h a:hover{text-decoration:underline;text-underline-offset:3px}
+.cx .checklist,.cx .checklist *,.cx .checklist *::before,.cx .checklist *::after{box-sizing:border-box}
