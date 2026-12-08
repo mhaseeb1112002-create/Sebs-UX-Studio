@@ -165,7 +165,7 @@
         const r = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams({ email, subscribe: String(sub.checked), source: 'checklist', tag: 'checklist-pdf' }) });
         if (!r.ok) throw new Error(String(r.status));
         try { localStorage.setItem('ckLast', String(Date.now())); localStorage.setItem('ckEmail', email.toLowerCase()); } catch (_) {}
-        track('generate_lead', { form_name: 'checklist', subscribe: sub.checked });
+        track('checklist_signup', { subscribe: sub.checked });
         finish(sent());
       } catch (_) {
         btn.disabled = false; btn.classList.remove('is-busy'); btxt.textContent = 'Get the checklist'; fail.hidden = false;
