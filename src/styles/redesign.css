@@ -765,3 +765,5 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .ft .ft-g .ft-h a{color:#fff;text-decoration:none;display:inline-block;padding:4px 0}
 .ft .ft-g .ft-h a:hover{text-decoration:underline;text-underline-offset:3px}
 .cx .checklist,.cx .checklist *,.cx .checklist *::before,.cx .checklist *::after{box-sizing:border-box}
+.cx .ux-new{margin:16px 0 0;max-width:640px;font-size:16px;line-height:24px;color:#0F1A15}
+.cx .ux-new a{color:#0F1A15;font-weight:600;text-decoration:underline;text-underline-offset:3px}
