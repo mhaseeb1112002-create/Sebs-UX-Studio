@@ -14,6 +14,10 @@ const home = {
   vars: { home: '/', workcurrent: '' },
   lastmod: '2026-11-27',
   jsonld: { '@context': 'https://schema.org', '@graph': JSON.parse(JSON.stringify(HOME_GRAPH).replace(/__SITE__/g, SITE)) },
+  jsonld2: { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Sebs UX Studio', url: `${SITE}/`, logo: `${SITE}/assets/logo-wordmark-ink.svg`, founder: { '@id': `${SITE}/#person` } },
+    { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Muhammad Haseeb', jobTitle: 'UX designer', worksFor: { '@id': `${SITE}/#organization` }, url: `${SITE}/about/`, sameAs: ['https://www.linkedin.com/in/muhammad-haseeb-ux/'], knowsAbout: ['UX audit', 'fintech UX', 'KYC onboarding', 'SaaS onboarding'] },
+  ] },
 };
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';

@@ -860,7 +860,7 @@ function guideBody(p) {
       <p class="t-label eyebrow-g">${p.topicLabel}</p>
       <h1 class="gd-h1">${p.h1}</h1>
       <p class="gd-sum">${p.dek || p.description}</p>
-      <p class="gd-by">By Muhammad Haseeb · Published <time datetime="${p.published}">${fmtDate(p.published)}</time>${p.updated ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} · ${readMin(p)} min read</p>
+      <p class="gd-by">By <a href="/about/">Muhammad Haseeb</a> · Published <time datetime="${p.published}">${fmtDate(p.published)}</time>${p.updated ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} · ${readMin(p)} min read</p>
     </header>
     <figure class="gd-cover"><img src="${coverSrc(p, 1200)}" srcset="${coverSrc(p, 1200)} 1200w${p.coverBase ? '' : `, ${coverSrc(p, 2400)} 2400w`}" sizes="(min-width:728px) 680px, calc(100vw - 40px)" width="1200" height="630" alt="${esc(p.coverAlt)}" fetchpriority="high" decoding="async"></figure>
     <aside class="gd-key" aria-labelledby="gd-key-h"><h2 id="gd-key-h" class="gd-key-h">Key takeaways</h2><ul>${p.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>
@@ -942,7 +942,7 @@ export function jsonld(p) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [p.crumb[0], p.crumb[1]], [p.name, p.route]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   const main = p.kind === 'service'
     ? { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.description, url, provider: { '@type': 'ProfessionalService', name: 'Sebs UX Studio', url: SITE }, areaServed: 'Worldwide' }
-    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: `${p.published}T09:00:00+05:00`, ...((p.updated || p.dateModified) ? { dateModified: `${p.updated || p.dateModified}T09:00:00+05:00` } : {}), author: { '@type': 'Person', name: 'Muhammad Haseeb', url: `${SITE}/#about` }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
+    : p.published ? { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, mainEntityOfPage: url, image: SITE + coverOg(p), datePublished: `${p.published}T09:00:00+05:00`, ...((p.updated || p.dateModified) ? { dateModified: `${p.updated || p.dateModified}T09:00:00+05:00` } : {}), author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Muhammad Haseeb', url: `${SITE}/about/` }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } }
     : { '@context': 'https://schema.org', '@type': 'Article', headline: p.name, description: p.description, url, datePublished: '2026-11-01', author: { '@type': 'Person', name: 'Muhammad Haseeb' }, publisher: { '@type': 'Organization', name: 'Sebs UX Studio', url: SITE } };
   const faqLd = (p.faq && !p.faqSeparate) ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]*>/g, '') } })) }] : [];
   return [main, ...faqLd, crumbs];

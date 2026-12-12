@@ -772,3 +772,5 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .gd-rel ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px}
 .cx .gd-rel a{color:#0F1A15;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cx .m80 a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cx .ui-by{margin:12px 0 0;font-size:15px;line-height:24px;color:#4A5A52}
+.cx .ui-by a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
