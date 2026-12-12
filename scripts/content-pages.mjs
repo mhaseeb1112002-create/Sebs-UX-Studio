@@ -50,14 +50,15 @@ export const pages = [
       { type: 'prose', title: 'Start with the audit', html: '<p>Most clients start with the audit, then move to a sprint. The audit shows which flow loses the most users, so the sprint goes where it counts.</p>' },
       { type: 'faq', items: [FAQ.priceSprint, FAQ.design, FAQ.checks, FAQ.access] },
     ],
-    related: [['UX audit', '/services/ux-audit/'], ['Product build & polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
+    related: [['UX audit', '/services/ux-audit/'], ['AI-built product polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
   },
   {
-    route: '/services/build-and-polish/', kind: 'service', crumb: ['Services', '/services/'], name: 'Product build & polish',
-    title: 'Product Build & AI-Built App Polish | Sebs UX Studio',
+    route: '/services/build-and-polish/', kind: 'service', crumb: ['Services', '/services/'], name: 'AI-built product polish',
+    title: 'AI-Built Product Polish | Sebs UX Studio',
     description: 'A new product, or one built with Lovable, Cursor or v0? I design and code it, or polish it into a clean, consistent product users trust.',
-    eyebrow: 'Product build & polish',
-    h1: 'Build a new product, or <span class="hl">polish one built with AI</span>',
+    eyebrow: 'AI-built product polish',
+    priceline: '$1,500–$4,000 · 1–2 weeks',
+    h1: 'AI-built product <span class="hl">polish</span>',
     lede: 'A new product, or one built with Lovable, Cursor or v0? I design and code it, or turn it into a clean, consistent product users trust.',
     secondary: ['Talk about your product', '/start/'],
     heroImg: [gd('new-product-screens.webp'), 1176, 840, 'A fintech dashboard screen and an ID scan screen designed as one consistent product'],
@@ -105,7 +106,7 @@ export const pages = [
       { type: 'prose', title: 'Start with the audit if you can', html: '<p>If your problem is one flow, such as signup or ID verification, the <a href="/services/ux-audit/">onboarding and KYC audit</a> is the faster first step. Coaching suits the wider question of how your team works.</p>' },
       { type: 'faq', items: [FAQ.scope, FAQ.access, FAQ.nda] },
     ],
-    related: [['UX audit', '/services/ux-audit/'], ['Product build & polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
+    related: [['UX audit', '/services/ux-audit/'], ['AI-built product polish', '/services/build-and-polish/'], ['ID upload UX checklist', '/guides/id-upload-ux-checklist/']],
   },
   /* ------------------------------------------------------------------ guides */
   {
@@ -860,7 +861,7 @@ function guideBody(p) {
       <p class="t-label eyebrow-g">${p.topicLabel}</p>
       <h1 class="gd-h1">${p.h1}</h1>
       <p class="gd-sum">${p.dek || p.description}</p>
-      <p class="gd-by">By <a href="/about/">Muhammad Haseeb</a> · Published <time datetime="${p.published}">${fmtDate(p.published)}</time>${p.updated ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} · ${readMin(p)} min read</p>
+      <p class="gd-by">By <a href="/#about">Muhammad Haseeb</a> · Published <time datetime="${p.published}">${fmtDate(p.published)}</time>${p.updated ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''} · ${readMin(p)} min read</p>
     </header>
     <figure class="gd-cover"><img src="${coverSrc(p, 1200)}" srcset="${coverSrc(p, 1200)} 1200w${p.coverBase ? '' : `, ${coverSrc(p, 2400)} 2400w`}" sizes="(min-width:728px) 680px, calc(100vw - 40px)" width="1200" height="630" alt="${esc(p.coverAlt)}" fetchpriority="high" decoding="async"></figure>
     <aside class="gd-key" aria-labelledby="gd-key-h"><h2 id="gd-key-h" class="gd-key-h">Key takeaways</h2><ul>${p.takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>
@@ -901,7 +902,7 @@ export function contentBody(p) {
   <h1 class="work-title t-display">${p.h1}</h1>
   ${p.lede ? `<p class="t-xl work-sub">${p.lede}</p>` : ''}
   ${p.priceline ? `<p class="cp-price">${p.priceline}</p>` : ''}
-  <div class="cp-actions"><a class="btn btn-primary" href="/start/" data-ba="${p.baLoc || 'services'}">Book your audit</a>${sec}</div>
+  <div class="cp-actions"><a class="btn btn-primary" href="/start/" data-ba="${p.baLoc || 'services'}">Book a free 20-minute call</a>${sec}</div>
   </div>
   ${p.heroImg ? `<img class="cp-hero-img" src="${p.heroImg[0]}" alt="${esc(p.heroImg[3])}" width="${p.heroImg[1]}" height="${p.heroImg[2]}" fetchpriority="high">` : ''}
 </div></section>

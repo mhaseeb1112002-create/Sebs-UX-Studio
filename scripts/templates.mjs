@@ -72,7 +72,7 @@ export const notFoundBody = `{{> nav}}
   <p class="t-label eyebrow-g">404</p>
   <h1 class="work-title t-display">This page took a wrong <span class="hl">turn</span></h1>
   <p class="t-lg work-sub">The page you're looking for isn't here. Go back to the start, browse my work, or request a UX audit.</p>
-  <div class="nf-actions"><a class="btn btn-secondary" href="/">Home</a><a class="btn btn-secondary" href="/work/">Work</a><a class="btn btn-primary" href="/start/" data-ba="404">Book your audit</a></div>
+  <div class="nf-actions"><a class="btn btn-secondary" href="/">Home</a><a class="btn btn-secondary" href="/work/">Work</a><a class="btn btn-primary" href="/start/" data-ba="404">Book a free 20-minute call</a></div>
 </div></section>
 </main>
 {{> footer}}`;
@@ -86,7 +86,7 @@ export const startBody = `{{> nav}}
     <p class="start-time">2 minutes. I’ll reply within 24 hours with a time for your free call.</p>
     <p class="t-lg">A UX audit, a redesign, a new product or something else. Answer a few quick questions. I read every request myself and reply by email with next steps.</p>
     <ul class="start-list">
-      <li>{{icon:check}}Pricing scoped to your project</li>
+      <li>{{icon:check}}Fixed price, agreed before we start. UX audits from $990. You get a written quote within 24 hours of a free 20-minute call.</li>
       <li>{{icon:check}}Free 20-minute intro call</li>
       <li>{{icon:check}}Reply within 24 hours, from me, not a bot</li>
     </ul>

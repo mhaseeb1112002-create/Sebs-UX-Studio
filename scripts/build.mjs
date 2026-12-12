@@ -24,6 +24,7 @@ const GA_ON = !!GA_ID;
 const CF_RAW = (process.env.CF_BEACON_TOKEN || '').trim(); // optional: Cloudflare Web Analytics token (cookie-free, counts every visit). Anything but a 32-character token (for example "off") turns it off.
 const CF_TOKEN = /^[a-f0-9]{32}$/.test(CF_RAW) ? CF_RAW : '';
 const CF_ON = !!CF_TOKEN;
+import { BUMP_DATE, BUMP_ROUTES } from './lastmod-bump.mjs';
 const SITE_DATE = '2026-11-17'; // lastmod for pages without their own date: the last site-wide content change. Pages set their own (guides: published).
 const OWNER_LINK = ADMIN_ON ? ' · <a href="/admin/login/" rel="nofollow">Owner log in</a>' : '';
 const read = p => fs.readFileSync(src(p), 'utf8');
@@ -146,11 +147,11 @@ fs.writeFileSync(path.join(dist, '.well-known', 'security.txt'), `Contact: mailt
 const REDIRECTS = [['/services/onboarding-kyc-audit/', '/services/ux-audit/'], ['/about/', '/#about'], ['/faq/', '/#faq']];
 for (const [from, to] of REDIRECTS) {
   const dir = path.join(dist, from); fs.mkdirSync(dir, { recursive: true });
-  const target = BASE + to, canon = to.includes('#') ? '' : `<link rel="canonical" href="${SITE}${to}">`;
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>${canon}<meta http-equiv="refresh" content="0; url=${target}"></head><body><p>This page has moved to <a href="${target}">${to}</a>.</p></body></html>\n`);
+  const target = BASE + to, hashed = to.includes('#'), canon = hashed ? `<link rel="canonical" href="${SITE}/"><meta name="robots" content="noindex, follow">` : `<link rel="canonical" href="${SITE}${to}">`, js = `<script>location.replace(${JSON.stringify(target)})</script>`;
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>${canon}<meta http-equiv="refresh" content="0; url=${target}">${js}</head><body><p>This page has moved to <a href="${target}">${to}</a>.</p></body></html>\n`);
 }
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /assets/Sebs-Onboarding-KYC-UX-Audit-Checklist.pdf\n${ADMIN_ON ? 'Disallow: /admin/\n' : ''}Sitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${p.lastmod || SITE_DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${BUMP_ROUTES.has(p.route) && (p.lastmod || SITE_DATE) < BUMP_DATE ? BUMP_DATE : (p.lastmod || SITE_DATE)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
 
 // IndexNow verifies ownership through a public text file at the site root.
