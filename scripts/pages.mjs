@@ -42,9 +42,9 @@ const servicesTpl = {
   jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
 };
 const sampleTpl = {
-  route: '/guides/ux-audit-report-example/', title: 'UX Audit Report Example: Free Sample PDF | Sebs UX Studio',
+  route: '/guides/ux-audit-report-example/', title: 'UX Audit Report Example: Free 10-Page Sample PDF | Sebs UX Studio',
   description: 'UX audit report example: a free 10-page sample PDF with a drop-off map, annotated screens and a prioritized fix list. Use it as a UX audit template.',
-  body: '<<ux-audit-report-example>>', pageClass: 'cx', vars: { home: '/', workcurrent: '' }, lastmod: '2026-12-06',
+  body: '<<ux-audit-report-example>>', pageClass: 'cx', vars: { home: '/', workcurrent: '' }, lastmod: '2026-12-16',
   og: { src: '/assets/guides/covers/ux-audit-report-example-og.jpg', w: 1200, h: 630, alt: 'Cover of the sample UX audit report for Ovalto, a fictional B2B payments product', type: 'article' },
   jsonld: JSON.parse(fs.readFileSync(new URL('./ux-sample.jsonld', import.meta.url), 'utf8')),
 };

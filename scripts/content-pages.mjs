@@ -689,12 +689,12 @@ export const pages = [
       'Remove setup steps that come before the first win.',
       'Empty screens should tell users what to do next.',
     ], crumb: ['Guides', '/guides/'], name: 'SaaS onboarding checklist: 12 checks for the first week',
-    title: 'SaaS Onboarding Checklist: 12 First-Week Checks | Sebs UX Studio',
-    description: 'A SaaS onboarding checklist with 12 checks for a new user\'s first week, plus copyable templates for welcome screens, empty states, progress, checklists and come-back emails.',
+    title: 'SaaS Onboarding Checklist: 30-Day Plan + 12 Checks | Sebs UX Studio',
+    description: 'A SaaS onboarding checklist for a new user\'s first 30 days: 12 first-week checks, what to review on day 7, 14 and 30, and templates you can copy.',
     dek: 'A SaaS onboarding checklist is a list of checks that confirm a new user reaches their first useful result. This one has 12 checks across sign-up, setup and first win, plus a template you can copy. Run it on your own product before you change anything.',
     eyebrow: 'Guide · UX audit',
-    h1: 'SaaS onboarding checklist: 12 checks for the first week',
-    published: '2026-12-01', updated: '2026-12-10',
+    h1: 'SaaS onboarding checklist: a 30-day plan and 12 first-week checks',
+    published: '2026-12-01', updated: '2026-12-16',
     faq: [
       ['How many checks should I run?', 'All 12 once, then re-run the ones that failed after each change.'],
       ['Who should run it?', 'A product person and a designer, using a real new-user account.'],
@@ -706,6 +706,12 @@ export const pages = [
     blocks: [
       { type: 'prose', title: 'What onboarding is for', html: `<p>Onboarding is the first week of a new user's life in your product. Its job is to get them to one first useful result, quickly and without help. If they reach it, they are much more likely to stay. If they don't, they usually leave without telling you why.</p><p>Run the checklist with a real new-user account, not your admin account. Go from the first sign-up screen to the first result, and answer each check yes or no.</p>` },
       { type: 'prose', title: 'The checklist: 12 checks', html: `<h3>Sign-up (4 checks)</h3><ol><li><strong>Is every field needed right now?</strong> Count the fields before the first useful screen. Each one should be needed for the next step, not "nice to have" later.</li><li><strong>Can people sign up with the login they already use?</strong> If your buyers use Google or Microsoft at work, offer it.</li><li><strong>Is the password rule shown before people type?</strong> Showing it after a failed attempt makes people guess.</li><li><strong>Does verification wait until it's needed?</strong> If email verification blocks people before they see any value, ask whether it can come later.</li></ol><h3>Setup (4 checks)</h3><ol start="5"><li><strong>Is setup separate from value?</strong> If people must configure everything before they see anything, move the first result ahead of the setup.</li><li><strong>Is there sample data or a template?</strong> An empty first screen gives the user nothing to act on.</li><li><strong>Can the user skip the tour and come back to it?</strong> A forced tour makes people click through screens they don't need.</li><li><strong>Does the progress show how many steps are left?</strong> Name the steps and mark the current one.</li></ol><h3>First win (4 checks)</h3><ol start="9"><li><strong>Is the first win defined?</strong> Write one sentence: what does a good new user do in their first session? Every check depends on this.</li><li><strong>Can a new user reach the first win in one session?</strong> Time it on a real account.</li><li><strong>Do empty states say what to do next?</strong> Each empty screen needs one clear action, not just a blank page.</li><li><strong>Does someone who stops halfway get a reason to come back?</strong> An email or reminder should bring them back to the next step.</li></ol>` },
+      { type: 'table', title: '30-day SaaS onboarding checklist', intro: 'The 12 checks cover the first week. Use this list to keep checking until day 30.', head: ['When', 'What to check', 'Signal that it\'s working'], rows: [
+        ['Day 1', 'The user reaches one first win before setup ends', 'They complete the first key action in their first session'],
+        ['Day 7', 'The 12 first-week checks above', 'They come back on their own at least once'],
+        ['Day 14', 'A second use case or a teammate invite', 'They use a second feature or invite someone'],
+        ['Day 30', 'Whether they still use it, and why people left', 'They\'re active in week 4; you know the top reason people stopped'],
+      ], note: 'If a row fails, fix the earliest one first. Each later row depends on the one before it.' },
       { type: 'table', title: 'Template: copy into a spreadsheet', head: ['Check', 'Pass / Fail', 'Owner', 'Fix'], rows: [
         ['Every field is needed right now', '', '', ''],
         ['Sign-up with the login buyers already use', '', '', ''],
@@ -762,7 +768,7 @@ function block(b, idx) {
     case 'steps': return `<section class="cp-sec"><div class="wrap"><h2 class="cp-h2">${b.title}</h2><ol class="cp-steps" data-n="${b.items.length}">${b.items.map(([t, x], n) => `<li><span class="sn">0${n + 1}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>`;
     case 'figure': return `<section class="cp-sec cp-fig"><div class="wrap"><figure><img src="${b.src}" alt="${esc(b.alt)}" width="${b.w}" height="${b.h}" loading="lazy"><figcaption>${b.caption}</figcaption></figure></div></section>`;
     case 'cause': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose cp-cause"><h2 class="cp-h2"><span class="cn">${b.n}</span>${b.title}</h2><p>${b.text}</p><p class="cp-fix"><b>Fix:</b> ${b.fix}</p>${b.nng ? `<p class="cp-nng"><b>Principle:</b> ${b.nng}</p>` : ''}</div></div></section>`;
-    case 'table': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title}</h2><div class="cp-tbl" tabindex="0" role="region" aria-label="${b.title.replace(/<[^>]*>/g, '')} (scrolls sideways on small screens)"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p>${b.note}</p>` : ''}</div></div></section>`;
+    case 'table': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title}</h2>${b.intro ? `<p>${b.intro}</p>` : ''}<div class="cp-tbl" tabindex="0" role="region" aria-label="${b.title.replace(/<[^>]*>/g, '')} (scrolls sideways on small screens)"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p>${b.note}</p>` : ''}</div></div></section>`;
     case 'faq': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title || 'Questions'}</h2><div class="cp-faq">${b.items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>`;
     case 'links': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><h2 class="cp-h2">${b.title}</h2><ul class="cp-links">${b.items.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}{{icon:ext}}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></div></div></section>`;
     case 'note': return `<section class="cp-sec"><div class="wrap"><div class="cp-prose"><p class="cp-note">${b.html}</p></div></div></section>`;
