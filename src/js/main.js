@@ -133,12 +133,15 @@
   /* events: generate_lead and checklist_download are called where they happen; these are delegated clicks */
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
-    if (a.dataset.ba) track('book_audit_click', { button_location: a.dataset.ba });
-    if (a.dataset.bc) track('book_call_click', { button_location: a.dataset.bc });
-    if (a.dataset.sp) track('sample_pdf_download', { location: a.dataset.sp });
     if (a.dataset.sc) track('select_content', { content_type: 'checklist', location: a.dataset.sc });
     if (a.dataset.track === 'checklist_download') track('checklist_download');
     if ((a.getAttribute('href') || '').startsWith('mailto:hello@')) track('email_click');
+    const href = a.getAttribute('href') || '';
+    /* resource_download, booking_click, whatsapp_click (replace book_audit_click, book_call_click, sample_pdf_download). Params are labels only, never personal data. */
+    const dl = href.match(/^\/downloads\/([^?#]+\.(pdf|xlsx|docx))$/i);
+    if (dl) track('resource_download', { file_name: dl[1], file_extension: dl[2].toLowerCase(), link_url: href });
+    if (a.dataset.ba || a.dataset.bc || /^book a free (20-minute )?call/i.test((a.textContent || '').trim())) track('booking_click', { button_location: a.dataset.ba || a.dataset.bc || 'link', destination: href.indexOf('/start/') === 0 ? 'start' : 'calendar' });
+    if (/^https:\/\/wa\.me\//.test(href)) track('whatsapp_click', { button_location: a.closest('footer') ? 'footer' : (a.closest('.offer, .offer-link, [class*=cta]') ? 'cta' : 'page') });
   });
   const ck = $('[data-checklist]');
   if (ck) {

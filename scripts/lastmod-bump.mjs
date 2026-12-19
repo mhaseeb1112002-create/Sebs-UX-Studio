@@ -41,3 +41,15 @@ export const BUMP_ROUTES = new Set([
   "/work/meemi-art-design-system/",
   "/work/str-academy-landing-page/"
 ]);
+
+// 19 Dec 2026 batch: pages changed by the download, link and tracking-free content edits.
+export const BUMP2_DATE = '2026-12-19';
+export const BUMP2_ROUTES = new Set([
+  "/guides/saas-onboarding-checklist/",
+  "/guides/ux-audit-report-example/",
+  "/guides/what-is-a-ux-audit/",
+  "/guides/kyc-onboarding-process/",
+  "/guides/kyc-drop-off-ux/",
+  "/guides/kyc-crypto/",
+  "/services/ux-audit/"
+]);
