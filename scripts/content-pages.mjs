@@ -242,7 +242,8 @@ export const pages = [
     dek: 'KYC verification is the process of confirming that a customer is who they say they are. For the company, it is a compliance step. For the person going through it, it is a set of forms, a document photo and a selfie, and a wait for a decision.',
     h1: 'KYC verification meaning: what it is and what users go through',
     published: '2026-12-17',
-    dateModified: '2026-12-17',
+    updated: '2026-12-19',
+    dateModified: '2026-12-19',
     read: 5,
     faqSeparate: true,
     faq: [
@@ -251,6 +252,9 @@ export const pages = [
       ['What is the difference between KYC and KYB?', 'KYC checks individual customers. KYB, or "know your business", checks companies, including their registration, ownership and the people who control them.'],
       ['Why does a company ask for my ID?', 'Regulated companies must confirm who their customers are to prevent fraud and money laundering. The check is required by law in many countries, even when the company wants a smooth sign-up.'],
       ['How long does KYC verification take?', 'It depends on the company and on whether the case needs a manual review. Some checks finish in minutes; others take longer. A good company tells you the expected time while you wait.'],
+      ['What does "KYC verification failed" mean?', "It means the company couldn't confirm your identity from what you submitted. Common causes are details that don't match your ID, a blurry or glared document photo, a selfie that doesn't match the ID photo, or a document type the company doesn't accept. A good company tells you which one it was and lets you redo just that step."],
+      ['What does "KYC pending" mean?', "Your details have been submitted and are waiting for a decision. Some checks finish within minutes; others need a person to review them. While it's pending, you usually can't use features that move money."],
+      ['Can I use a financial app without KYC verification?', 'Usually only in a limited way. Regulated companies must verify customers before allowing certain actions, such as sending money or raising limits. Some let you explore the app first and ask for verification when you reach those actions.'],
     ],
     related: [['KYC in crypto: what exchanges ask for, and where users quit', '/guides/kyc-crypto/'], ['KYC onboarding process: the steps and where users drop off', '/guides/kyc-onboarding-process/'], ['Why users drop off at ID verification', '/guides/kyc-drop-off-ux/']],
     blocks: [
@@ -264,6 +268,12 @@ export const pages = [
         ['4. Review', 'Nothing; the user waits', 'No time estimate, and no way to tell whether something failed'],
         ['5. Decision', 'Approval, rejection or a request for more documents', 'A rejection with no reason given'],
       ] },
+      { type: 'table', title: 'Worked example: one KYC check from start to finish', intro: `<p><em>Illustrative example, not client data. Ovalto is the fictional payments product from our <a href="/guides/ux-audit-report-example/">sample UX audit report</a>.</em></p><p>A small-business owner signs up for Ovalto to pay suppliers abroad. Before she can send money, Ovalto has to verify her identity.</p><p><strong>1. Personal details.</strong> She types her first and last name. Her passport also shows a middle name. The form accepts it without comment.</p><p><strong>2. ID document.</strong> She photographs her passport on a desk under a lamp. The app takes the photo without checking it.</p><p><strong>3. Selfie.</strong> The app asks for camera access. She allows it and takes a selfie.</p><p><strong>4. Review.</strong> The screen says "We're reviewing your details." There's no time estimate, so she keeps the app open and waits.</p><p><strong>5. Decision.</strong> The next day she gets an email: "We couldn't verify your identity." It gives no reason. She doesn't know whether to fix her name, retake the photo or give up.</p><p><strong>What went wrong, and the fix for each step</strong></p>`, head: ['Step', 'What went wrong', 'Fix'], rows: [
+        ['Personal details', "The typed name didn't match the passport, and nothing flagged it.", 'Ask for the name exactly as it appears on the ID, and show an example.'],
+        ['ID document', "Lamp glare hid part of the passport, and the app didn't check the photo.", 'Check the photo for glare and cropping before upload, and say what to change.'],
+        ['Review', 'No time estimate, so she waited with the app open.', 'Say how long the review usually takes and that she can close the app.'],
+        ['Decision', 'The rejection gave no reason and no next step.', 'Name the problem in one sentence and link straight to the step that needs redoing.'],
+      ], note: 'None of these fixes changes what the check requires. They change how clearly it is explained, which is where most avoidable drop-off happens.' },
       { type: 'prose', title: 'Verification versus KYB', html: `<p>KYC is about individual customers. KYB, or "know your business", applies the same idea to companies. Instead of an ID document, the company asks for registration papers, company ownership details and the identity of the people who control it. The meaning of "verification" is the same, but the documents and the people checked are different.</p>` },
       { type: 'prose', title: 'Why the process causes drop-off', html: `<p>People abandon verification for predictable reasons. The check asks for documents they don't have to hand, it rejects them without saying which field was wrong, or it leaves them waiting with no estimate. Each of these is a design problem, not a compliance requirement. The check itself has to stay; the way it is explained and paced does not.</p>` },
       { type: 'prose', title: 'What good verification UX looks like', html: `<ul><li><strong>Say what is needed before the camera opens.</strong> List the accepted documents for the user's country.</li><li><strong>Match the details to the ID before submitting.</strong> Show the user what the document says next to what they typed.</li><li><strong>Explain every failure in one plain sentence.</strong> "The photo has glare. Tilt the card away from the light."</li><li><strong>Give a time estimate and a status.</strong> Tell the user how long the review usually takes and that they can close the app.</li></ul><p>For a fuller set of causes and fixes, see <a href="/guides/kyc-crypto/">KYC in crypto: what exchanges ask for, and where users quit</a>.</p>` },

@@ -51,5 +51,6 @@ export const BUMP2_ROUTES = new Set([
   "/guides/kyc-onboarding-process/",
   "/guides/kyc-drop-off-ux/",
   "/guides/kyc-crypto/",
-  "/services/ux-audit/"
+  "/services/ux-audit/",
+  "/guides/kyc-verification-meaning/"
 ]);
