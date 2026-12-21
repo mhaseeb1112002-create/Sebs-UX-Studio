@@ -24,7 +24,7 @@ const GA_ON = !!GA_ID;
 const CF_RAW = (process.env.CF_BEACON_TOKEN || '').trim(); // optional: Cloudflare Web Analytics token (cookie-free, counts every visit). Anything but a 32-character token (for example "off") turns it off.
 const CF_TOKEN = /^[a-f0-9]{32}$/.test(CF_RAW) ? CF_RAW : '';
 const CF_ON = !!CF_TOKEN;
-import { BUMP_DATE, BUMP_ROUTES, BUMP2_DATE, BUMP2_ROUTES, BUMP3_DATE, BUMP3_ROUTES } from './lastmod-bump.mjs';
+import { BUMP_DATE, BUMP_ROUTES, BUMP2_DATE, BUMP2_ROUTES, BUMP3_DATE, BUMP3_ROUTES, BUMP4_DATE, BUMP4_ROUTES } from './lastmod-bump.mjs';
 const SITE_DATE = '2026-11-17'; // lastmod for pages without their own date: the last site-wide content change. Pages set their own (guides: published).
 const OWNER_LINK = ADMIN_ON ? ' · <a href="/admin/login/" rel="nofollow">Owner log in</a>' : '';
 const read = p => fs.readFileSync(src(p), 'utf8');
@@ -151,7 +151,7 @@ for (const [from, to] of REDIRECTS) {
   fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>${canon}<meta http-equiv="refresh" content="0; url=${target}">${js}</head><body><p>This page has moved to <a href="${target}">${to}</a>.</p></body></html>\n`);
 }
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /assets/Sebs-Onboarding-KYC-UX-Audit-Checklist.pdf\n${ADMIN_ON ? 'Disallow: /admin/\n' : ''}Sitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${(() => { let d = p.lastmod || SITE_DATE; if (BUMP_ROUTES.has(p.route) && d < BUMP_DATE) d = BUMP_DATE; if (BUMP2_ROUTES.has(p.route) && d < BUMP2_DATE) d = BUMP2_DATE; if (BUMP3_ROUTES.has(p.route) && d < BUMP3_DATE) d = BUMP3_DATE; return d; })()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${(() => { let d = p.lastmod || SITE_DATE; if (BUMP_ROUTES.has(p.route) && d < BUMP_DATE) d = BUMP_DATE; if (BUMP2_ROUTES.has(p.route) && d < BUMP2_DATE) d = BUMP2_DATE; if (BUMP3_ROUTES.has(p.route) && d < BUMP3_DATE) d = BUMP3_DATE; if (BUMP4_ROUTES.has(p.route) && d < BUMP4_DATE) d = BUMP4_DATE; return d; })()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
 
 // IndexNow verifies ownership through a public text file at the site root.

@@ -293,3 +293,12 @@
 
 /* long button labels wrap instead of overflowing on narrow screens */
 .cp-prose .btn{white-space:normal;max-width:100%;text-align:center;line-height:1.3}
+
+/* before / after boxes */
+.cp-ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cp-ba>div{min-width:0;border-radius:var(--radius-md);padding:16px 18px;border:1px solid var(--primitive-gray-200)}
+.cp-ba-a{background:var(--primitive-green-100);border-color:transparent!important}
+.cp-ba p{margin:0 0 8px;color:var(--primitive-ink-900)}
+.cp-ba p:last-child{margin-bottom:0}
+.cp-ba .cp-ba-l{font:700 13px/20px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--primitive-slate-500)}
+@media (max-width:640px){.cp-ba{grid-template-columns:1fr}}

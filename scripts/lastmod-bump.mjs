@@ -68,3 +68,13 @@ export const BUMP3_ROUTES = new Set([
   "/guides/signup-flows-worth-copying/",
   "/guides/wise-signup-teardown/"
 ]);
+
+// 22 Dec 2026 batch: new KYC waiting-time guide and the pages that link to it.
+export const BUMP4_DATE = '2026-12-22';
+export const BUMP4_ROUTES = new Set([
+  "/guides/how-long-does-kyc-verification-take/",
+  "/guides/",
+  "/guides/kyc-crypto/",
+  "/guides/kyc-drop-off-ux/",
+  "/guides/kyc-onboarding-process/"
+]);
