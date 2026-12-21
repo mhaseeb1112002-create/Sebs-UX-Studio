@@ -54,3 +54,17 @@ export const BUMP2_ROUTES = new Set([
   "/services/ux-audit/",
   "/guides/kyc-verification-meaning/"
 ]);
+
+// 21 Dec 2026 batch: internal links and teardown wording.
+export const BUMP3_DATE = '2026-12-21';
+export const BUMP3_ROUTES = new Set([
+  "/",
+  "/guides/id-upload-ux-checklist/",
+  "/guides/explain-ai-rejections/",
+  "/guides/drop-off-method/",
+  "/guides/calendly-onboarding-teardown/",
+  "/guides/cut-fields-not-steps/",
+  "/guides/signup-drop-off-analysis/",
+  "/guides/signup-flows-worth-copying/",
+  "/guides/wise-signup-teardown/"
+]);
