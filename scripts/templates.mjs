@@ -1,12 +1,15 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cases, order, filters } from './cases-data.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const have = rel => fs.existsSync(path.join(root, 'src/assets/work', rel));
+// Content hash in the URL, so a replaced image is not served from an old cache.
+const ver = rel => createHash('sha1').update(fs.readFileSync(path.join(root, 'src/assets/work', rel))).digest('hex').slice(0, 8);
 // Image slot: real <img> if the exported asset exists, otherwise a labelled placeholder (no broken requests).
 export function img(rel, alt, w, h, cls = '', lazy = true, fit = 'cover') {
-  if (have(rel)) return `<img class="${cls} fit-${fit}" src="/assets/work/${rel}" alt="${esc(alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}>`;
+  if (have(rel)) return `<img class="${cls} fit-${fit}" src="/assets/work/${rel}?v=${ver(rel)}" alt="${esc(alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}>`;
   return `<div class="img-ph ${cls}" role="img" aria-label="${esc(alt)}" data-asset="${rel}"><span>${w}×${h} · ${rel}</span></div>`;
 }
 const bySlug = Object.fromEntries(cases.map(c => [c.slug, c]));
