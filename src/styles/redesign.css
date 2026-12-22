@@ -830,3 +830,6 @@ body:not(.hold) .cta-offer .btn-primary:hover{background:#5BE3A6}
 .cx .nw{white-space:nowrap}
 @media (min-width:768px) and (max-width:1279px){body.polish .cp-hero-copy .work-title{font-size:54px}}
 @media (min-width:768px) and (max-width:1279px){body.polish .cp-hero-copy .work-title .hl{margin-inline:0;padding-inline:0}}
+/* case study images keep their shape at every width */
+.cc-cover{height:auto;aspect-ratio:588/400}
+.case-cover .cover-img{height:auto;aspect-ratio:1200/640}
