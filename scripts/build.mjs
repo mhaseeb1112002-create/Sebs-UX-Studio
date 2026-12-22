@@ -58,22 +58,29 @@ const consentInit = "try{if(!localStorage.getItem('sebs-consent'))document.docum
 
 // header navigation: the home page has its own anchor links; every other page shares four links. aria-current marks the section.
 const CHEV = '<svg class="hd-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true" focusable="false" fill="currentColor"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
-const NAV_HOME = [['How it works', '#how'], ['Case studies', '#work'], ['Pricing', '#pricing'], ['Guides', '#guides'], ['About', '#about']];
-const NAV_SITE = [['Services', '/services/', 'services'], ['Case studies', '/work/', 'work'], ['Guides', '/guides/', 'guides'], ['About', '/#about', 'about']];
+const NAV = [['Services', '/services/', 'services'], ['Case studies', '/work/', 'work'], ['Pricing', '#pricing', ''], ['Guides', '/guides/', 'guides'], ['About', '#about', '']];
 function navFor(route) {
   const cur = route.startsWith('/services/') ? 'services' : route.startsWith('/work/') ? 'work' : route.startsWith('/guides/') ? 'guides' : '';
-  const links = route === '/' ? NAV_HOME.map(([t, h]) => [t, h, '']) : NAV_SITE.map(([t, h, k]) => [t, h, k]);
+  const links = NAV.map(([t, h, k]) => [t, h[0] === '#' && route !== '/' ? '/' + h : h, k]);
   const aria = k => (k && k === cur) ? ' aria-current="page"' : '';
   return {
     hdnav: links.map(([t, h, k]) => `<a href="${h}"${aria(k)}>${t}</a>`).join(''),
     hdmenu: links.map(([t, h, k]) => `<a class="hd-mlink" href="${h}"${aria(k)}><span>${t}</span>${CHEV}</a>`).join(''),
   };
 }
+// Job 5: the line under the closing-box button. The two HOLD pages keep their current design and copy until 4 January (only the menu changes).
+const HOLD = new Set(['/guides/kyc-verification-meaning/', '/guides/saas-onboarding-checklist/']);
+const CAL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ32INOt4NQ-jlcI16lQGxmhzbZtDGwv-fZxmy0i0vkRTPTd_fSq0ubC-Y2jnK8IqYn7hVKk2KGv';
+function ctaLine(route) {
+  if (route === '/guides/ux-audit-report-example/') return '';
+  if (HOLD.has(route)) return `<a class="offer-link" href="${CAL}" target="_blank" rel="noopener"><span class="ol-q">Not sure yet?</span> <span class="ol-a">Book a free 20-minute call</span></a>`;
+  return '<a class="offer-link" href="/guides/ux-audit-report-example/" data-sample="closing"><span class="ol-q">Not sure yet?</span> <span class="ol-a">See a sample report</span></a>';
+}
 const pages = (await import('./pages.mjs')).default;
 const shell = read('partials/shell.html');
 for (const pg of pages) {
   const bodySrc = pg.body.startsWith('<<') ? read(`pages/${pg.body.slice(2, -2)}.html`) : pg.body;
-  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: COOKIE_NOTE, ...(pg.vars || {}) }), {});
+  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ctaline: ctaLine(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: COOKIE_NOTE, ...(pg.vars || {}) }), {});
   const canonical = SITE + (pg.canonical || pg.route);
   let html = subst(shell, {
     gainit: GA_ON ? `<script>${consentInit}</script>\n` : '',
@@ -88,7 +95,7 @@ for (const pg of pages) {
     ogtype: pg.og ? (pg.og.type || 'article') : 'website',
     ogdims: pg.og ? `<meta property="og:image:width" content="${pg.og.w}"><meta property="og:image:height" content="${pg.og.h}"><meta property="og:image:alt" content="${String(pg.og.alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">` : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sebs UX Studio: find where users drop off, then fix it">',
     jsonld: (pg.jsonld ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld)}</script>` : '') + (pg.jsonld2 ? `<script type="application/ld+json">${JSON.stringify(pg.jsonld2)}</script>` : ''),
-    pageclass: pg.pageClass || '', body, ckconnect: CK_ORIGIN ? ' ' + CK_ORIGIN : '',
+    pageclass: HOLD.has(pg.route) ? 'hold' : pg.route === '/services/build-and-polish/' ? 'polish' : pg.pageClass || '', body, ckconnect: CK_ORIGIN ? ' ' + CK_ORIGIN : '',
   });
   if (pg.route === '/') html = html.replace('href="/styles.css"', 'href="/home.css"');
   if (pg.route === '/404') html = html.replace(/<link rel="canonical" href="[^"]*">\n?/, '');

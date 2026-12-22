@@ -55,12 +55,27 @@
     io4.observe(fin);
   }
 
-  /* home: the hero story plays once, "Replay the story" restarts it. With reduced motion the final state shows and nothing animates. */
-  const hx = $('.hx');
-  if (hx) {
-    const play = () => { hx.classList.remove('hx-play'); void hx.offsetWidth; hx.classList.add('hx-play'); };
-    if (!reduce) play();
-    $('.hx-replay', hx)?.addEventListener('click', play);
+  /* home: hero video. Loads the file for this screen size only when it is near, plays while at least 40% is on screen,
+     and stays paused once the visitor presses Pause. With reduced motion the poster shows until Play is pressed. */
+  const heroBox = $('[data-hv]');
+  if (heroBox) {
+    const v = $('video', heroBox), btn = $('.hv-btn', heroBox);
+    let want = !reduce, seen = false;
+    v.muted = true;
+    const load = () => { if (!v.getAttribute('src')) v.src = matchMedia('(max-width:860px)').matches ? v.dataset.mobile : v.dataset.desktop; };
+    const label = () => { const on = !v.paused; btn.setAttribute('aria-label', on ? 'Pause video' : 'Play video'); heroBox.classList.toggle('is-playing', on); };
+    const sync = () => {
+      if (want && seen) { load(); v.play().catch(label); } else v.pause();
+    };
+    v.addEventListener('playing', () => { heroBox.classList.add('is-ready'); label(); });
+    v.addEventListener('pause', label);
+    btn.hidden = false;
+    btn.addEventListener('click', () => { want = v.paused; seen = true; sync(); });
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && want) { load(); near.disconnect(); } }, { rootMargin: '200px 0px' });
+      near.observe(heroBox);
+      new IntersectionObserver(es => { const e = es[es.length - 1]; seen = e.intersectionRatio >= 0.4; sync(); }, { threshold: [0, 0.4] }).observe(heroBox);
+    }
   }
 
   /* home: "Price your quit point". Sliders and number inputs stay in sync; the spoken result updates 700ms after the last change. */
@@ -134,6 +149,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
     if (a.dataset.sc) track('select_content', { content_type: 'checklist', location: a.dataset.sc });
+    if (a.dataset.sample) track('select_content', { content_type: 'sample_report', location: a.dataset.sample });
     if (a.dataset.track === 'checklist_download') track('checklist_download');
     if ((a.getAttribute('href') || '').startsWith('mailto:hello@')) track('email_click');
     const href = a.getAttribute('href') || '';

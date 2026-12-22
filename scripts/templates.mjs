@@ -19,7 +19,7 @@ export function workBody(active) {
       <div class="cc-meta"><h3>${esc(c.card.title)}</h3><p>${esc(c.card.text)}</p><span class="cc-link"><span>Read case study</span><span class="arr" aria-hidden="true">{{icon:arrow}}</span></span></div></a></li>`).join('\n');
   return `{{> nav}}
 <main id="main">
-<section class="work-head"><div class="wrap">
+<section class="work-head hero-green"><div class="wrap">
   <p class="t-label eyebrow-g">Work</p>
   <h1 class="work-title t-display">Work that removes <span class="hl">friction</span></h1>
   <p class="t-lg work-sub">Selected projects across fintech, e-commerce, ed-tech and public services. Each one starts with where users get stuck.</p>

@@ -777,3 +777,56 @@ body.cx{font:400 16px/normal Inter,system-ui,sans-serif;color:#0F1A15;background
 .cx .m6{flex-direction:column;gap:12px}
 .cx .hero-sec{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
 .cx .hero-sec .cx-link{font-size:15px;line-height:24px;font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px;padding:6px 4px}
+
+/* ===== brand tidy-up, 22 Dec 2026 ===== */
+/* one headline font */
+.cx h1,.cx h2,.cx h3{font-family:var(--font-head)!important}
+.cx h1,.cx h2{font-weight:800!important}
+.cx h3{font-weight:700!important;letter-spacing:-.02em!important}
+.cx h1{letter-spacing:-.04em!important;line-height:1.08!important}
+.cx h2{letter-spacing:-.03em!important;line-height:1.15!important}
+/* menu anchors stay clear of the sticky header */
+#pricing,#about{scroll-margin-top:72px}
+/* green hero on the pages that sell */
+.hero-green{background:#fff;color:#0F1A15;position:relative;z-index:0}
+.hero-green .eyebrow-g,.hero-green .work-title,.hero-green .work-sub,.hero-green .cp-price,.hero-green .crumb-path,.hero-green .crumb-path a,.hero-green .crumb-path span{color:#0F1A15}
+.hero-green .btn-secondary:hover{background:#F3F9F6}
+.hero-green a:focus-visible{outline:3px solid #0F1A15;outline-offset:3px;box-shadow:none}
+.hero-green+.work-list{padding-top:32px}
+/* one button style (not on the two pages held until 4 January) */
+body:not(.hold) .btn{border-radius:999px;font-weight:700}
+body:not(.hold) .btn-primary{background:#0F1A15;color:#fff}
+body:not(.hold) .btn-primary:hover{background:#26342D}
+body:not(.hold) .btn-primary:active{background:#0F1A15}
+body:not(.hold) .cta-offer .btn-primary{background:#2BD98C;color:#0F1A15}
+body:not(.hold) .cta-offer .btn-primary:hover{background:#5BE3A6}
+/* homepage video */
+.cx .hv-wrap{max-width:1248px;margin:20px auto 0;padding:0 24px 28px;box-sizing:border-box}
+.cx .hv{position:relative;width:100%;aspect-ratio:16/9;border:3px solid #0F1A15;border-radius:24px;overflow:hidden;background:#fff;box-sizing:border-box}
+.cx .hv picture img,.cx .hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.cx .hv video{opacity:0}
+.cx .hv.is-ready video{opacity:1}
+.cx .hv-btn{position:absolute;right:12px;bottom:12px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:999px;background:#0F1A15;color:#fff;cursor:pointer;padding:0}
+.cx .hv-btn[hidden]{display:none}
+.cx .hv-btn:focus-visible{outline:3px solid #0F1A15;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.cx .hv-i-pause,.cx .hv.is-playing .hv-i-play{display:none}
+.cx .hv.is-playing .hv-i-pause{display:block}
+@media (max-width:860px){.cx .hv{aspect-ratio:4/5}}
+.hero-green .cp-crumbbar a,.hero-green .cp-crumbbar li,.hero-green .cp-crumbbar svg{color:#0F1A15}
+.cx h1,.cx h2,.cx h3{text-wrap:balance}
+.hero-green .crumb-path ol li a{color:#0F1A15}
+/* homepage hero, simplified: 20 / 28 / 16 / 40px */
+.cx #top .m4{margin-top:0}
+.cx #top .m5{margin-top:20px;max-width:none}
+.cx #top .m6{margin-top:28px;gap:16px}
+.cx #top .hero-sec .cx-link{padding:0;display:inline-block}
+.cx #top .hv-wrap{margin-top:40px}
+.cx #top .hero-proof{margin-top:20px}
+/* white top sections */
+.cx #top.m1,.cx .cx-green.u97{background:#fff}
+.cx #top .hero-h1 .hl{display:inline;position:static;padding-inline:.06em;margin-inline:-.06em;background:linear-gradient(transparent 58%,#FFD84D 58%,#FFD84D 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cx #top .hero-h1 .hl::before{content:none}
+.cx #top .hero-proof{background:#DDF5E9}
+.cx .nw{white-space:nowrap}
+@media (min-width:768px) and (max-width:1279px){body.polish .cp-hero-copy .work-title{font-size:54px}}
+@media (min-width:768px) and (max-width:1279px){body.polish .cp-hero-copy .work-title .hl{margin-inline:0;padding-inline:0}}
