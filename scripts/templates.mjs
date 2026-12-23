@@ -110,7 +110,8 @@ export const startBody = `{{> nav}}
       <div class="field"><label for="f-site">Product or website *</label><input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="yourproduct.com" required><p class="err" id="e-site">Please add your product name or website.</p></div>
       <fieldset class="field"><legend>What do you need? *</legend>
         <div class="chips">
-          <label><input type="radio" name="service" value="UX audit" required><span>UX audit</span></label>
+          <label><input type="radio" name="service" value="Free 3-point teardown" required><span>Free 3-point teardown</span></label>
+          <label><input type="radio" name="service" value="UX audit"><span>UX audit</span></label>
           <label><input type="radio" name="service" value="Conversion redesign sprint"><span>Redesign sprint</span></label>
           <label><input type="radio" name="service" value="Product design (new product)"><span>New product design</span></label>
           <label><input type="radio" name="service" value="AI-built product polish"><span>AI product polish</span></label>

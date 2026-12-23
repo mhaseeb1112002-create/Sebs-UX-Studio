@@ -112,37 +112,52 @@ export const pages = [
   {
     route: '/guides/kyc-drop-off-ux/', kind: 'guide', slug: 'kyc-drop-off-ux', topic: 'kyc', topicLabel: 'KYC & identity', coverAlt: 'Illustration: an ID card marked with a red cross and an arrow pointing away.',
     takeaways: [
-      'Signicat found 60% of European consumers abandoned an online financial application in the last year (2026), down from 68% in 2022. Most of them were confused by one screen, not against verifying.',
+      'There is no single normal rate. Signicat found that 60% of European consumers abandoned an online financial application in the last year (2026). That covers the whole application, not only the ID check.',
       'Ten UX causes explain most of the why, from vague errors to unexplained AI rejections, each with a fix.',
       'To find your worst step, map the steps, count who reaches each one, and watch about five people go through it.',
     ], crumb: ['Guides', '/guides/'], name: 'Why users drop off at ID verification',
-    title: 'KYC UX: Why Users Drop Off at ID Verification | Sebs UX Studio',
-    description: 'Ten UX causes of KYC drop-off, from vague errors to unexplained AI rejections, with a fix for each and a way to find your own worst step.',
-    dek: 'KYC drop-off is when people start identity verification but leave before they finish. Most don\'t decide against verifying: one screen confuses them. Published identity verification abandonment rates are hard to compare: Signicat found 60% abandonment of financial applications in Europe in 2026, down from 68% in 2022. Below are ten UX causes, a fix for each, and a way to find your own worst step.',
+    title: 'KYC Drop-Off and ID Verification Abandonment: Rates and Fixes',
+    description: 'Published identity verification abandonment rates, ten causes with a fix for each, and a simple way to measure how many users your ID check loses.',
+    cardDesc: 'Ten UX causes of KYC drop-off, from vague errors to unexplained AI rejections, with a fix for each and a way to find your own worst step.', cardRead: 7, hubDate: '2026-12-02', endCard: 'teardown',
+    dek: 'KYC drop-off is when people start identity verification but leave before they finish. Common causes are unclear requirements, ID photos that keep failing, and rejections with no reason. Below are the published abandonment rates, ten causes with a fix for each, and a way to measure your own.',
     eyebrow: 'Guide · KYC',
-    h1: 'Why users drop off at <span class="hl">ID verification</span>',
-    updated: '2026-12-02',
+    h1: 'Why users abandon <span class="hl">identity verification</span>, and how to fix it',
+    updated: '2026-12-23',
+    dateModified: '2026-12-23',
     published: '2026-11-01',
     faqSeparate: true,
     faq: [
       ['How do we reduce KYC drop-off?', 'Start by finding the step where users leave, then fix that one first. Most drop-off comes from unclear requirements, failed ID photos with no retry guidance, and dead ends with no second route. Tell users what each step needs before the camera opens, explain why each document is requested, and always offer a second option when a check fails.'],
-      ['What is a normal KYC abandonment rate?', 'Published rates vary widely by study and by product. Signicat measured 60% abandonment in 2026, down from 68% in 2022, but that figure covers financial onboarding as a whole, not one check. Measure your own completion rate for each step and compare it over time, rather than against a single benchmark.'],
+      ['What is a normal KYC abandonment rate?', 'There isn\'t one agreed rate. Signicat\'s 60% (Europe, 2026) covers the whole financial application, not only the ID check. Track your own quit rate at each step, and compare it with last month.'],
       ['Does removing the ID check reduce drop-off?', 'Not if the check is required. Keep the check, and change how users reach it: explain what they need before they start, show their progress, and offer a second route if the check fails.'],
+      ['How do businesses measure drop-off caused by identity verification?', 'Count how many people start the check, submit it and get approved. People who start but don\'t submit have quit. People who submit and are rejected have failed. Keep the two numbers separate, because the fixes are different.'],
     ],
     blocks: [
-      { type: 'prose', html: '<p>In Signicat\'s 2026 research, 60% of European consumers abandoned an online financial application in the last year, down from 68% in 2022. Most of them did not decide against verifying. One screen confused them. A <a href="/services/ux-audit/">UX audit for KYC onboarding</a> shows which screen causes it.</p>' },
+      { type: 'prose', html: '<p>Published rates tell you the problem is common. They don\'t tell you which of your screens causes it. A <a href="/services/ux-audit/">UX audit for KYC onboarding</a> does.</p>' },
       { type: 'short', title: 'Short answer', text: 'To reduce KYC drop-off, find the step where users leave, then fix that step first. Most drop-off comes from unclear requirements, failed ID photos with no retry guidance, and dead ends with no second route. Tell users what each step needs before the camera opens, and always offer a second option when a check fails.' },
       { type: 'prose', html: '<p>New to the term? Read <a href="/guides/kyc-verification-meaning/">what KYC verification means</a>.</p>' },
       { type: 'prose', title: 'Where people leave', html: `<p>A few steps lose most people: taking the ID photo, the selfie or liveness check, and waiting for the result. Your own funnel shows which step is yours. The <a href="/guides/drop-off-method/">Drop-off Method</a> shows how to find it. See <a href="/guides/how-long-does-kyc-verification-take/">how long KYC verification takes at 10 apps</a>.</p><p>Analytics tells you where. It does not tell you why. The causes below explain most of the why, and each one maps to a usability principle.</p>` },
-      { type: 'prose', title: 'Identity verification abandonment rates: what the published figures show', html: `<p>Published figures vary a lot between studies, because they measure different things. Three examples:</p><ul><li><a href="https://financialit.net/news/artificial-intelligence/financial-providers-are-ready-agentic-ai-onboarding-consumers-arent" target="_blank" rel="noopener">Signicat (2026)</a>: 60% of users abandoned an online financial application in the last year, down from 68% in 2022. Asking for too much personal information was one of the top reasons.</li><li><a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics (2021)</a>: 63% of users completed active liveness checks, compared with 99.9% for passive liveness. This comes from one customer, so treat it as a single case.</li><li><a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">Flatstudio (2026)</a>: drop-off fell from 48% to 30% after UX changes on one European banking project.</li></ul><p>Use these as direction, not as benchmarks for your product. The most useful number is your own completion rate for each step. Track it, and fix the step where most users leave first.</p>` },
+      { type: 'prose', title: 'Identity verification abandonment rates: what the published figures show', html: `<p>Published figures vary because they measure different things. Some count people who quit. Others count people who pass or fail the check.</p><ul><li><b>Whole application, Europe:</b> 60% of consumers abandoned an online financial application in the last year (<a href="https://financialit.net/news/artificial-intelligence/financial-providers-are-ready-agentic-ai-onboarding-consumers-arent" target="_blank" rel="noopener">Signicat, 2026</a>).</li><li><b>Digital bank account opening:</b> 3.36 applications are abandoned for every 1 completed, or about 77%. This comes from nearly 150 banks and credit unions (<a href="https://www.crnrstone.com/gritty-insights/research/2026-digital-banking-performance-metrics" target="_blank" rel="noopener">Cornerstone Advisors, 2026</a>, commissioned by Alkami).</li><li><b>Passing the check, US tax service:</b> the authentication rate was about 70% with a newer online identity check, compared with about 40% on the old system. This is a success rate, not a count of people who quit (<a href="https://www.gao.gov/assets/gao-25-107273.pdf" target="_blank" rel="noopener">GAO, 2025</a>, quoting 2022 testimony).</li><li><b>One European bank project:</b> drop-off fell from 48% to 30% after UX changes (<a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">Flatstudio, 2026</a>).</li></ul><p>We found no public benchmark, with a stated method, for mobile ID checks in lending. If someone quotes you one, ask what was counted and how many people were in the sample.</p>` },
       { type: 'table', title: 'What the research says', head: ['Finding', 'Figure', 'Source'], rows: [
         ['Consumers who abandoned a financial application during onboarding (Europe)', '60% in 2026, down from 68% in 2022', '<a href="https://financialit.net/news/artificial-intelligence/financial-providers-are-ready-agentic-ai-onboarding-consumers-arent" target="_blank" rel="noopener">Signicat, The Battle to Onboard 2026 (via Financial IT)</a>'],
         ['A top reason for quitting', '"Too much personal information is required"', '<a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat, 2022</a>'],
-        ['Potential customers who abandon account opening over frustrating onboarding', 'Over 60%', '<a href="https://www.usertesting.com/blog/digital-bank-account-opening-ecommerce-ux" target="_blank" rel="noopener">UserTesting, 2025</a> (citing The Financial Brand)'],
+        ['Digital bank account applications abandoned for every 1 completed', '3.36', '<a href="https://www.crnrstone.com/gritty-insights/research/2026-digital-banking-performance-metrics" target="_blank" rel="noopener">Cornerstone Advisors, 2026 (commissioned by Alkami)</a>'],
         ['Step completion, active vs passive liveness', '63% vs 99.9%', '<a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics, one customer\'s deployment, 2021</a>'],
         ['Drop-off after the flow moved into the bank\'s own interface', '48% → 30%', '<a href="https://www.flatstudio.co/blog/fintech-onboarding-ux-kyc-drop-off" target="_blank" rel="noopener">Flatstudio, one European banking project, 2026</a>'],
       ], note: 'Each figure links to its source. Years and samples differ, so treat them as directional.' },
       { type: 'figure', src: gd('kyc-drop-off-pains.webp'), w: 2400, h: 1100, alt: 'Five identity verification screens: a vague error, a camera that cannot read the ID, too many liveness tasks, no sign of progress and a rejection with no reason', caption: 'Five screens that cost you users.' },
+      { type: 'table', title: 'What causes high abandonment, and how to fix it', head: ['Cause', 'What the user sees', 'Fix'], rows: [
+        ['Vague errors', '"Upload failed"', 'Say what went wrong and what to do'],
+        ['Unreadable ID photo', 'The same retake again and again', 'Show a frame, live hints and a file upload'],
+        ['Too many selfie tasks', 'Blink, turn, read aloud', 'Ask for the fewest actions your risk rules allow'],
+        ['No progress', 'A spinner with no end', 'Show the steps left and the expected wait'],
+        ['Rejection with no reason', '"Not approved"', 'Give the reason, keep progress, offer a person'],
+        ['Permission with no reason', 'A camera request out of nowhere', 'Explain why at that moment'],
+        ['Sudden redirect', 'A page that looks like another company', 'Keep the look, or warn before the move'],
+        ['Reversed approval', '"Approved", then not', 'Say "pending" until it\'s final'],
+        ['Too many questions', 'Fields with no clear purpose', 'Remove them, or say why you ask'],
+        ['Poor accessibility', 'A check some people can\'t do', 'Offer another route'],
+      ] },
       { type: 'cause', n: 1, title: 'Vague errors', text: 'The screen says "Invalid." or "Upload failed." The user cannot tell what to change, so they try the same thing again, or give up.', fix: 'Say what went wrong and how to fix it: "The photo is blurry. Hold your phone steady and try again."', nng: 'Help users recognize, diagnose and recover from errors: use plain language, name the specific problem, do not blame the user and keep what they typed.' },
       { type: 'cause', n: 2, title: 'The camera cannot read the ID', text: 'There is no frame to line the card up with, the light is bad, or the document is an unusual type. The user retakes the photo again and again.', fix: 'Show a framing guide, give live hints about light and glare, capture automatically when the card is in focus, and let people upload a file as a backup.', nng: 'Error prevention and visibility of system status: a guide and live hints stop the bad photo before it happens, instead of reporting it afterwards.' },
       { type: 'cause', n: 3, title: 'Too many liveness tasks', text: '"Blink. Turn your head. Read this phrase." Every action is another place to fail, and some people cannot do them easily. In one vendor\'s production deployment, step completion was about 63% with active liveness tasks and 99.9% with passive liveness (<a href="https://www.innovatrics.com/news/passive-liveness-check-compared-to-active-check/" target="_blank" rel="noopener">Innovatrics, one deployment</a>, so directional).', fix: 'Ask for the fewest actions your risk model allows. Explain each one in a line before the camera starts, and offer another way for people who cannot do it.', nng: 'User control and flexibility : ask for as little as you need, and always leave people another route.' },
@@ -155,6 +170,8 @@ export const pages = [
         ['Asking for too much', 'In <a href="https://www.signicat.com/the-battle-to-onboard-2022/abandonment-to-financial-service-onboarding-over-the-years" target="_blank" rel="noopener">Signicat\'s 2022 research</a>, "too much personal information is required" was one of the top reasons people gave for quitting. Ask only for what you need, and say why.'],
         ['Gaps in accessibility', 'Face checks reject people with disabilities more often, and a passport fallback fails people whose hands shake. Test with these users and offer another route.'],
       ] },
+      { type: 'prose', title: 'How to measure drop-off caused by identity verification', html: `<p>Count three groups separately, because each needs a different fix:</p><ol><li><strong>Quit:</strong> they started the check but never submitted it. Look at the screens first.</li><li><strong>Failed:</strong> they submitted it and were rejected. This can be photo quality, the rules or fraud.</li><li><strong>Waiting:</strong> they submitted it and have no result yet. Look at speed and messages.</li></ol><p>Quit rate = people who started but didn't submit ÷ people who started.</p><p>Example with made-up numbers: 1,000 people start the check and 700 submit it. The quit rate is 30%. Of those 700, 620 are approved, 50 are rejected and 30 are waiting. The biggest loss is the 300 who quit, so start with the screens before "Submit".</p><p>Split the numbers by phone type, country and document type. One weak spot can hide inside a good average.</p>` },
+      { type: 'prose', title: 'How to reduce verification drop-off in banking and lending apps', html: `<ul><li>List the documents before the first question, not in the middle.</li><li>Save progress, so people can come back when they have the right document.</li><li>If your rules allow it, show the person what they qualify for before you ask for ID.</li><li>Say how long the check takes and how you'll send the result.</li><li>When the online check fails, offer another route, such as a video call or a branch.</li></ul><p>Agree every change with your compliance team first.</p>` },
       { type: 'steps', title: 'How to find your worst step', items: [
         ['Map the steps', 'List every screen from signup to verified.'],
         ['Count who reaches each step', 'Your analytics shows where the biggest drop is.'],
@@ -889,7 +906,7 @@ const guideBySlug = sl => pages.find(p => p.kind === 'guide' && p.slug === sl);
 export const coverSrc = (g, w) => g.coverBase ? `${g.coverBase}-${w}.webp` : `/assets/guides/covers/${g.slug}-${w}.webp`;
 export const coverOg = g => g.coverBase ? `${g.coverBase}-1200.webp` : `/assets/guides/covers/${g.slug}-og.jpg`;
 export const guideLastmod = () => GUIDE_UPDATED;
-export const hubLastmod = () => pages.filter(p => p.updated || p.dateModified).map(p => p.updated || p.dateModified).sort().pop() || GUIDE_UPDATED;
+export const hubLastmod = () => pages.filter(p => p.updated || p.dateModified).map(p => p.hubDate || p.updated || p.dateModified).sort().pop() || GUIDE_UPDATED;
 const strip = h => String(h).replace(/\{\{icon:\w+\}\}/g, '').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ');
 const readCache = new Map();
 function readMin(g) {
@@ -917,7 +934,7 @@ export function relatedGuides(g) {
 
 // One card = one link: the title is the link text, and a stretched ::after makes the whole card clickable.
 export function guideCard(g, large = false) {
-  return `<li class="gc${large ? ' gc-lg' : ''}" data-topic="${g.topic}"><img class="gc-img" src="${coverSrc(g, 800)}" srcset="${coverSrc(g, 800)} 800w, ${coverSrc(g, 1200)} 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="${esc(g.coverAlt)}" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">${g.topicLabel}</span><h3 class="gc-title"><a class="gc-a" href="${g.route}">${g.name}</a></h3><p class="gc-sum">${g.description}</p><span class="gc-meta">${readMin(g)} min read</span></div></li>`;
+  return `<li class="gc${large ? ' gc-lg' : ''}" data-topic="${g.topic}"><img class="gc-img" src="${coverSrc(g, 800)}" srcset="${coverSrc(g, 800)} 800w, ${coverSrc(g, 1200)} 1200w" sizes="(min-width:1024px) 380px, (min-width:640px) 46vw, 100vw" width="1200" height="630" alt="${esc(g.coverAlt)}" loading="lazy" decoding="async"><div class="gc-body"><span class="gc-topic">${g.topicLabel}</span><h3 class="gc-title"><a class="gc-a" href="${g.route}">${g.name}</a></h3><p class="gc-sum">${g.cardDesc || g.description}</p><span class="gc-meta">${g.cardRead || readMin(g)} min read</span></div></li>`;
 }
 
 // the sample UX audit report page is a standalone page (not a guide entry), so its hub card is written here
@@ -973,7 +990,7 @@ function guideBody(p) {
   <aside class="gd-rail"><nav class="gd-toc" aria-label="On this page"><h2 class="gd-toc-h">On this page</h2>${tocList}</nav></aside>
 </div>
 <section class="cp-sec cp-last gd-related"><div class="wrap"><h2 class="gx-h2">Related guides</h2><ul class="gx-grid">${rel.map(g => guideCard(g)).join('')}</ul></div></section>
-{{> cta-flush}}
+{{> ${p.endCard ? 'cta-' + p.endCard : 'cta-flush'}}}
 </main>
 {{> footer}}`;
 }

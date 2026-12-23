@@ -833,3 +833,9 @@ body:not(.hold) .cta-offer .btn-primary:hover{background:#5BE3A6}
 /* case study images keep their shape at every width */
 .cc-cover{height:auto;aspect-ratio:588/400}
 .case-cover .cover-img{height:auto;aspect-ratio:1200/640}
+/* UX audit page: teardown buttons */
+.cx .cx-pill-o{background:transparent;color:#0F1A15;box-shadow:inset 0 0 0 1.5px #0F1A15}
+.cx .cx-pill-o:hover{background:#F3F9F6;color:#0F1A15}
+.cx .ux-under{margin:12px 0 0;font-size:15px;line-height:23px}
+.cx .ux-under+.ux-under{margin-top:6px}
+.cx .ux-under .cx-link{margin-left:-4px}

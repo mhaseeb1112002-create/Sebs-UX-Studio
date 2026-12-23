@@ -377,6 +377,10 @@
   const intake = $('#intake');
   if (intake) {
     const card = $('#intake-card');
+    if (new URLSearchParams(location.search).get('need') === 'teardown') {
+      intake.querySelector('input[name=service][value="Free 3-point teardown"]').checked = true;
+      $('.start-time').textContent = 'Send me your sign-up link. I\u2019ll reply within 2 working days with 3 marked screenshots and the fixes.';
+    }
     const val = {
       name: f => f.value.trim().length > 1,
       email: f => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()),
