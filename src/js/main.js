@@ -409,7 +409,9 @@
         const r = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams({ name: d.name.trim(), email: d.email.trim(), product: d.site.trim(), service: d.service, notes: (d.msg || '').trim() }) });
         if (!r.ok) throw new Error(String(r.status));
         track('generate_lead', { form_name: 'project_request', service: d.service }); /* service is a menu choice, never personal data */
-        $('#done-msg', card).textContent = `Got it, ${d.name.trim()}. I’ll reply within 24 hours with a time for your free 20-minute call.`;
+        $('#done-msg', card).textContent = d.service === 'Free 3-point teardown'
+          ? `Got it, ${d.name.trim()}. I’ll reply within 2 working days with 3 marked screenshots and the fixes.`
+          : `Got it, ${d.name.trim()}. I’ll reply within 24 hours with a time for your free 20-minute call.`;
         card.classList.add('is-done'); $('.form-done', card).focus();
       } catch (_) {
         sbtn.disabled = false; sbtn.classList.remove('is-busy'); sbt.textContent = 'Send request'; fail.hidden = false;
