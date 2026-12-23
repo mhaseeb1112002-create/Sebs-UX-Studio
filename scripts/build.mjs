@@ -21,6 +21,8 @@ const CK_ORIGIN = origins.join(' ');
 const GA_RAW = (process.env.GA_ID || '').trim(); // optional: GA4 measurement ID, loaded only after the visitor accepts analytics cookies
 const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(GA_RAW) ? GA_RAW : '';
 const GA_ON = !!GA_ID;
+const CLARITY_RAW = (process.env.CLARITY_ID || '').trim(); // optional: Microsoft Clarity project ID, loaded only after Accept (same banner as GA4)
+const CLARITY_ID = GA_ON && /^[a-z0-9]{6,20}$/.test(CLARITY_RAW) ? CLARITY_RAW : '';
 const CF_RAW = (process.env.CF_BEACON_TOKEN || '').trim(); // optional: Cloudflare Web Analytics token (cookie-free, counts every visit). Anything but a 32-character token (for example "off") turns it off.
 const CF_TOKEN = /^[a-f0-9]{32}$/.test(CF_RAW) ? CF_RAW : '';
 const CF_ON = !!CF_TOKEN;
@@ -52,6 +54,7 @@ const subst = (html, vars) => html.replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon
 
 const COOKIE_OFF = 'This website does not use cookies or analytics. It is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
 const COOKIE_ON = 'This website uses Google Analytics 4 to count which pages are visited, but only if you press Accept on the cookie banner. Until then no analytics script is loaded and no analytics cookies are set. If you accept, Google sets cookies named _ga and _ga_ followed by an ID, and receives page views, your approximate location and device details. I turn off advertising features and do not send names or email addresses. Your choice is saved in your browser. You can change it at any time with "Cookie settings" in the footer; declining removes the cookies. The site is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.';
+const CLARITY_NOTE = 'If you accept cookies, I also use Microsoft Clarity to see how visitors use the site, such as clicks, scrolling and page visits. What you type in forms is hidden. Microsoft processes this data.';
 const CF_LINE = 'This website uses Cloudflare Web Analytics to count visits. It does not use cookies or collect personal data.';
 const COOKIE_NOTE = CF_ON ? (GA_ON ? COOKIE_ON + ' ' + CF_LINE : CF_LINE + ' The site is hosted on GitHub Pages, which may keep basic server logs such as your IP address, as any web host does.') : (GA_ON ? COOKIE_ON : COOKIE_OFF);
 const consentInit = "try{if(!localStorage.getItem('sebs-consent'))document.documentElement.classList.add('cc-need')}catch(e){document.documentElement.classList.add('cc-need')}";
@@ -80,17 +83,17 @@ const pages = (await import('./pages.mjs')).default;
 const shell = read('partials/shell.html');
 for (const pg of pages) {
   const bodySrc = pg.body.startsWith('<<') ? read(`pages/${pg.body.slice(2, -2)}.html`) : pg.body;
-  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ctaline: ctaLine(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: COOKIE_NOTE, ...(pg.vars || {}) }), {});
+  const body = subst(subst(include(bodySrc), { ...navFor(pg.route), ctaline: ctaLine(pg.route), ownerlogin: OWNER_LINK, checklistendpoint: CK_ENDPOINT, startendpoint: ST_ENDPOINT, cookielink: GA_ON ? ' · <button type="button" class="f-link" data-cc-open>Cookie settings</button>' : '', cookienote: COOKIE_NOTE, claritynote: CLARITY_ID ? `\n  <p>${CLARITY_NOTE}</p>` : '', ...(pg.vars || {}) }), {});
   const canonical = SITE + (pg.canonical || pg.route);
   let html = subst(shell, {
     gainit: GA_ON ? `<script>${consentInit}</script>\n` : '',
-    gascript: GA_ON ? ` 'sha256-${createHash('sha256').update(consentInit).digest('base64')}' https://www.googletagmanager.com` : '',
-    gaimg: GA_ON ? ' https://*.google-analytics.com https://*.googletagmanager.com' : '',
-    gaconnect: GA_ON ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '',
+    gascript: GA_ON ? ` 'sha256-${createHash('sha256').update(consentInit).digest('base64')}' https://www.googletagmanager.com` + (CLARITY_ID ? ' https://*.clarity.ms https://c.bing.com' : '') : '',
+    gaimg: GA_ON ? ' https://*.google-analytics.com https://*.googletagmanager.com' + (CLARITY_ID ? ' https://*.clarity.ms https://c.bing.com' : '') : '',
+    gaconnect: GA_ON ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' + (CLARITY_ID ? ' https://*.clarity.ms https://c.bing.com' : '') : '',
     cfscript: CF_ON ? ' https://static.cloudflareinsights.com' : '',
     cfconnect: CF_ON ? ' https://cloudflareinsights.com' : '',
     cfbeacon: CF_ON ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>\n` : '',
-    consent: GA_ON ? subst(partial('consent'), { gaid: GA_ID }) : '',
+    consent: GA_ON ? subst(partial('consent'), { gaid: GA_ID, clarityid: CLARITY_ID }) : '',
     title: pg.title, description: pg.description, ogdesc: pg.ogDescription || pg.description, canonical, ogimage: SITE + (pg.og ? pg.og.src : '/assets/og.png'),
     ogtype: pg.og ? (pg.og.type || 'article') : 'website',
     ogdims: pg.og ? `<meta property="og:image:width" content="${pg.og.w}"><meta property="og:image:height" content="${pg.og.h}"><meta property="og:image:alt" content="${String(pg.og.alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">` : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sebs UX Studio: find where users drop off, then fix it">',

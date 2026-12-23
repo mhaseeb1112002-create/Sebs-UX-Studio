@@ -114,6 +114,24 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   }
+  /* Microsoft Clarity: same rule as GA4, nothing loads until Accept */
+  const CLARITY = cc?.dataset.clarity || '';
+  let clOn = false;
+  const startClarity = () => {
+    if (!CLARITY || clOn) return;
+    clOn = true;
+    if (!window.clarity) {
+      window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.clarity.ms/tag/' + CLARITY; document.head.appendChild(sc);
+    } else window.clarity('start');
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  };
+  const stopClarity = () => {
+    if (!CLARITY) return;
+    if (clOn) { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); window.clarity('stop'); }
+    clOn = false;
+    ['_clck', '_clsk'].forEach(n => { document.cookie = n + '=; Max-Age=0; path=/'; document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, ''); });
+  };
   const startGA = () => {
     if (!GA || gaOn) return;
     gaOn = true;
@@ -137,13 +155,13 @@
     let opener = null;
     $$('[data-cc]', cc).forEach(b => b.addEventListener('click', () => {
       const v = b.dataset.cc; setChoice(v);
-      if (v === 'granted') startGA(); else stopGA();
+      if (v === 'granted') { startGA(); startClarity(); } else { stopGA(); stopClarity(); }
       hideBanner(); if (opener) { opener.focus(); opener = null; }
     }));
     document.addEventListener('click', e => { const o = e.target.closest('[data-cc-open]'); if (o) { opener = o; showBanner(true); } });
     addEventListener('resize', () => { if (!cc.hidden) pad(); });
     const c = getChoice();
-    if (c === 'granted') startGA(); else if (c !== 'denied') showBanner(false);
+    if (c === 'granted') { startGA(); startClarity(); } else if (c !== 'denied') showBanner(false);
   }
   /* events: generate_lead and checklist_download are called where they happen; these are delegated clicks */
   document.addEventListener('click', e => {

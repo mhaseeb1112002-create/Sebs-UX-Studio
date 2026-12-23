@@ -82,6 +82,7 @@ export const BUMP4_ROUTES = new Set([
 // 23 Dec 2026 batch: KYC drop-off guide rewrite and teardown offer on the UX audit page.
 export const BUMP5_DATE = '2026-12-23';
 export const BUMP5_ROUTES = new Set([
+  "/privacy/",
   "/guides/kyc-drop-off-ux/",
   "/services/ux-audit/"
 ]);

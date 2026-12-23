@@ -101,7 +101,7 @@ export const startBody = `{{> nav}}
       <a href="https://www.linkedin.com/in/muhammad-haseeb-ux/" target="_blank" rel="noopener"><span>LinkedIn</span><strong>Muhammad Haseeb</strong></a>
     </div>
   </div>
-  <div class="form-card" id="intake-card">
+  <div class="form-card" id="intake-card" data-clarity-mask="true">
     <form id="intake" novalidate data-endpoint="{{startendpoint}}">
       <h2>Start your request</h2>
       <p class="req-note">Fields marked * are required.</p>
@@ -139,7 +139,7 @@ export const privacyBody = `{{> nav}}
 <section class="work-head"><div class="wrap">
   <p class="t-label eyebrow-g">Privacy</p>
   <h1 class="work-title t-display">Privacy, in plain words</h1>
-  <p class="t-lg work-sub">Last updated 3 November 2026.</p>
+  <p class="t-lg work-sub">Last updated 23 December 2026.</p>
 </div></section>
 <section class="legal"><div class="wrap"><div class="prose">
   <h2>What I collect</h2>
@@ -151,7 +151,7 @@ export const privacyBody = `{{> nav}}
   <h2>The free checklist</h2>
   <p>Your email is stored with Formspree. If you tick the optional box, I’ll email you one onboarding mistake and its fix every week. Unsubscribe anytime.</p>
   <h2 id="cookies">Cookies and tracking</h2>
-  <p>{{cookienote}}</p>
+  <p>{{cookienote}}</p>{{claritynote}}
   <h2>Other services</h2>
   <p>Links to WhatsApp, LinkedIn, Behance, Dribbble, Instagram and Google Calendar open on those services, which have their own privacy policies.</p>
   <h2>Your choices</h2>
