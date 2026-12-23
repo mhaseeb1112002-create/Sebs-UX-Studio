@@ -36,7 +36,7 @@ jobs:
           START_ENDPOINT: ${{ vars.START_ENDPOINT || 'https://formspree.io/f/myeeboav' }}
           GA_ID: ${{ vars.GA_ID || 'G-FVF8TRDVEZ' }}
           # Microsoft Clarity project ID (loads only after Accept).
-          CLARITY_ID: ${{ vars.CLARITY_ID || '' }}
+          CLARITY_ID: ${{ vars.CLARITY_ID || 'zoo01kznj4' }}
           # Cloudflare Web Analytics (cookie-free). Set the repository variable CF_BEACON_TOKEN to "off" to switch it off.
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN || 'be9fcb26cdac49938855c8894ad7549f' }}
         run: |
