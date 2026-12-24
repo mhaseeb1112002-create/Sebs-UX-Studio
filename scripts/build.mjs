@@ -26,7 +26,7 @@ const CLARITY_ID = GA_ON && /^[a-z0-9]{6,20}$/.test(CLARITY_RAW) ? CLARITY_RAW :
 const CF_RAW = (process.env.CF_BEACON_TOKEN || '').trim(); // optional: Cloudflare Web Analytics token (cookie-free, counts every visit). Anything but a 32-character token (for example "off") turns it off.
 const CF_TOKEN = /^[a-f0-9]{32}$/.test(CF_RAW) ? CF_RAW : '';
 const CF_ON = !!CF_TOKEN;
-import { BUMP_DATE, BUMP_ROUTES, BUMP2_DATE, BUMP2_ROUTES, BUMP3_DATE, BUMP3_ROUTES, BUMP4_DATE, BUMP4_ROUTES, BUMP5_DATE, BUMP5_ROUTES } from './lastmod-bump.mjs';
+import { BUMP_DATE, BUMP_ROUTES, BUMP2_DATE, BUMP2_ROUTES, BUMP3_DATE, BUMP3_ROUTES, BUMP4_DATE, BUMP4_ROUTES, BUMP5_DATE, BUMP5_ROUTES, BUMP6_DATE, BUMP6_ROUTES } from './lastmod-bump.mjs';
 const SITE_DATE = '2026-11-17'; // lastmod for pages without their own date: the last site-wide content change. Pages set their own (guides: published).
 const OWNER_LINK = ADMIN_ON ? ' · <a href="/admin/login/" rel="nofollow">Owner log in</a>' : '';
 const read = p => fs.readFileSync(src(p), 'utf8');
@@ -101,6 +101,7 @@ for (const pg of pages) {
     pageclass: HOLD.has(pg.route) ? 'hold' : pg.route === '/services/build-and-polish/' ? 'polish' : pg.pageClass || '', body, ckconnect: CK_ORIGIN ? ' ' + CK_ORIGIN : '',
   });
   if (pg.route === '/') html = html.replace('href="/styles.css"', 'href="/home.css"');
+  if (pg.css) html = html.replace('<link rel="stylesheet" href="/styles.css">', m => `${m}\n<link rel="stylesheet" href="/${pg.css}.css?v=${createHash('sha1').update(read(`styles/${pg.css}.css`)).digest('hex').slice(0, 8)}">`);
   if (pg.route === '/404') html = html.replace(/<link rel="canonical" href="[^"]*">\n?/, '');
   const out = path.join(dist, pg.route === '/' ? '' : pg.route, pg.route.endsWith('.html') ? '' : 'index.html');
   const file = pg.route === '/404' ? path.join(dist, '404.html') : out;
@@ -121,6 +122,10 @@ const homeSections = read('styles/sections.css').split('/* ===== free audit chec
 if (!homeSections) throw new Error('Missing shared checklist and consent styles');
 const homeCss = [read('styles/tokens.css'), read('styles/base.css'), read('styles/components.css'), '/* ===== free audit checklist' + homeSections, read('styles/redesign.css')].join('\n');
 fs.writeFileSync(path.join(dist, 'home.css'), BASE ? homeCss.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : homeCss);
+// styles for a single page (pg.css), loaded only there
+for (const n of new Set(pages.map(p => p.css).filter(Boolean))) fs.writeFileSync(path.join(dist, `${n}.css`), BASE ? read(`styles/${n}.css`).replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}/`) : read(`styles/${n}.css`));
+// clickable prototype, a self-contained page (noindex)
+fs.cpSync(src('prototypes/homekite'), path.join(dist, 'work/homekite-money-transfer-app/prototype'), { recursive: true });
 fs.writeFileSync(path.join(dist, 'main.js'), read('js/main.js').replace("const BASE = '';", `const BASE = ${JSON.stringify(BASE)};`));
 if (process.env.GITHUB_ACTIONS === 'true') {
   execSync('npm exec --yes --package=terser@5.44.1 -- terser dist/main.js --format comments=false --output dist/main.js', { cwd: root, stdio: 'inherit' });
@@ -161,7 +166,7 @@ for (const [from, to] of REDIRECTS) {
   fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>${canon}<meta http-equiv="refresh" content="0; url=${target}">${js}</head><body><p>This page has moved to <a href="${target}">${to}</a>.</p></body></html>\n`);
 }
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /assets/Sebs-Onboarding-KYC-UX-Audit-Checklist.pdf\n${ADMIN_ON ? 'Disallow: /admin/\n' : ''}Sitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${(() => { let d = p.lastmod || SITE_DATE; if (BUMP_ROUTES.has(p.route) && d < BUMP_DATE) d = BUMP_DATE; if (BUMP2_ROUTES.has(p.route) && d < BUMP2_DATE) d = BUMP2_DATE; if (BUMP3_ROUTES.has(p.route) && d < BUMP3_DATE) d = BUMP3_DATE; if (BUMP4_ROUTES.has(p.route) && d < BUMP4_DATE) d = BUMP4_DATE; if (BUMP5_ROUTES.has(p.route) && d < BUMP5_DATE) d = BUMP5_DATE; return d; })()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${(() => { let d = p.lastmod || SITE_DATE; if (BUMP_ROUTES.has(p.route) && d < BUMP_DATE) d = BUMP_DATE; if (BUMP2_ROUTES.has(p.route) && d < BUMP2_DATE) d = BUMP2_DATE; if (BUMP3_ROUTES.has(p.route) && d < BUMP3_DATE) d = BUMP3_DATE; if (BUMP4_ROUTES.has(p.route) && d < BUMP4_DATE) d = BUMP4_DATE; if (BUMP5_ROUTES.has(p.route) && d < BUMP5_DATE) d = BUMP5_DATE; if (BUMP6_ROUTES.has(p.route) && d < BUMP6_DATE) d = BUMP6_DATE; return d; })()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
 
 // IndexNow verifies ownership through a public text file at the site root.

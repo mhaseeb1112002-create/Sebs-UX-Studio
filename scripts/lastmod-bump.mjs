@@ -79,6 +79,12 @@ export const BUMP4_ROUTES = new Set([
   "/guides/kyc-onboarding-process/"
 ]);
 
+// 25 Dec 2026 batch: Homekite case study added to the work page.
+export const BUMP6_DATE = '2026-12-25';
+export const BUMP6_ROUTES = new Set([
+  "/work/"
+]);
+
 // 23 Dec 2026 batch: KYC drop-off guide rewrite and teardown offer on the UX audit page.
 export const BUMP5_DATE = '2026-12-23';
 export const BUMP5_ROUTES = new Set([

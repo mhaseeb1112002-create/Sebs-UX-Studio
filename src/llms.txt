@@ -19,6 +19,10 @@
 - [ID upload UX checklist](https://sebsuxstudio.com/guides/id-upload-ux-checklist/)
 - [10 best sign-up flows worth copying](https://sebsuxstudio.com/guides/signup-flows-worth-copying/)
 
+## Case studies
+- [Homekite: money transfer app (concept)](https://sebsuxstudio.com/work/homekite-money-transfer-app/): a concept app for sending money abroad, with the complaints behind it, three early ideas, the final screens and a clickable prototype.
+- [All case studies](https://sebsuxstudio.com/work/)
+
 ## Contact
 - [Book a free 20-minute call](https://sebsuxstudio.com/start/)
 - Email: hello@sebsuxstudio.com

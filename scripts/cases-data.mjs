@@ -1,6 +1,11 @@
 // Case-study content, copied from the Figma frames (Work page cards + five case-study frames).
 const BEHANCE = 'https://www.behance.net/muhammadhaseeb194';
 export const cases = [
+  // custom: true means the page has its own layout (src/partials/homekite.html) instead of the shared case-study template.
+  { slug: 'homekite-money-transfer-app', custom: 'homekite', css: 'homekite', cat: 'fintech', catLabel: 'Fintech', card: { tag: 'Fintech · Concept', title: 'Homekite: money transfer app', text: 'A concept app that always answers the question "Where is my money?"' },
+    title: 'Homekite: money transfer app', lastmod: '2026-12-25',
+    og: { src: '/assets/work/homekite/og.jpg', w: 1200, h: 630, alt: 'Where is my money? Three phones joined by one rope, with a knot, a kite and a tick', type: 'article' },
+    title_seo: 'Money Transfer App UX Case Study (Concept) | Sebs UX Studio', desc_seo: 'Homekite is a concept app for sending money abroad. See the complaints behind it, three early ideas, the final screens and a clickable prototype.' },
   { slug: 'kyc-id-upload-redesign', cat: 'fintech', catLabel: 'Fintech', card: { tag: 'Fintech · Concept', title: 'KYC ID upload: audit and redesign', text: 'A concept redesign of an ID upload step, from audit to guided scan and selfie.' },
     tag: 'FINTECH · KYC · CONCEPT', title: 'KYC ID upload: audit and redesign',
     summary: 'A concept redesign of an ID upload step. I audited the screen, ranked three issues, then designed a guided scan, a selfie step and a clear finish.',
@@ -68,6 +73,6 @@ export const cases = [
     results: ['How we framed success', [['4', 'Success metrics set before design'], ['3', 'Responsive breakpoints'], ['2', 'Core design goals']], 'Redesign concept. Suggested next steps: reviews and ratings, personalization and analytics to track where travellers still drop off.'],
     title_seo: 'Discover Pakistan Tourism Website Redesign | Sebs UX Studio', desc_seo: "Redesigning Pakistan's national tourism website with clear navigation, Explore highlights and bookings that work on every device." },
 ];
-// Work-page order (Figma "Work grid") and next-project loop (Meemi → Iris → Apply One → STR → Discover → Meemi)
-export const order = ['meemi-art-design-system', 'iris-tax-filing-redesign', 'apply-one-admissions-app', 'str-academy-landing-page', 'discover-pakistan-tourism-redesign', 'kyc-id-upload-redesign'];
-export const filters = [['all', 'All', 6], ['fintech', 'Fintech', 1], ['e-commerce', 'E-commerce', 1], ['gov-tech', 'Gov-tech', 2], ['ed-tech', 'Ed-tech', 2]];
+// Work-page order (Figma "Work grid") and next-project loop (Homekite → Meemi → Iris → Apply One → STR → Discover → KYC → Homekite)
+export const order = ['homekite-money-transfer-app', 'meemi-art-design-system', 'iris-tax-filing-redesign', 'apply-one-admissions-app', 'str-academy-landing-page', 'discover-pakistan-tourism-redesign', 'kyc-id-upload-redesign'];
+export const filters = [['all', 'All', 7], ['fintech', 'Fintech', 2], ['e-commerce', 'E-commerce', 1], ['gov-tech', 'Gov-tech', 2], ['ed-tech', 'Ed-tech', 2]];

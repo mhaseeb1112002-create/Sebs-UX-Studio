@@ -41,6 +41,8 @@ ${cards}
 
 export function caseBody(c) {
   const i = order.indexOf(c.slug); const next = bySlug[order[(i + 1) % order.length]];
+  const nextCard = `<div class="case-next"><div class="wrap"><a class="next-card" href="${route(next)}" aria-label="Next project: ${esc(next.title)}"><span class="nx-text"><span class="nx-label">NEXT PROJECT</span><span class="nx-title">${esc(next.title)}</span></span><span class="nx-arr" aria-hidden="true">{{icon:arrow}}</span></a></div></div>`;
+  if (c.custom) return `{{> nav}}\n<main id="main">\n{{> ${c.custom}}}\n<div class="hk-next">${nextCard}</div>\n</main>\n{{> footer}}`;
   const [chH, chP] = c.challenge; const [apH, apP, steps] = c.approach; const [reH, metrics, note] = c.results;
   return `{{> nav}}
 <main id="main">
@@ -63,7 +65,7 @@ export function caseBody(c) {
   <section class="cs-results" aria-labelledby="rs"><h2 class="t-label eyebrow-g" id="rs">Results</h2><p class="t-h2c">${esc(reH)}</p>
     <ul class="metrics">${metrics.map(([v, l]) => `<li><strong>${esc(v)}</strong><h3>${esc(l)}</h3></li>`).join('')}</ul><p class="res-note">${esc(note)}</p></section>
 </div></div>
-<div class="case-next"><div class="wrap"><a class="next-card" href="${route(next)}" aria-label="Next project: ${esc(next.title)}"><span class="nx-text"><span class="nx-label">NEXT PROJECT</span><span class="nx-title">${esc(next.title)}</span></span><span class="nx-arr" aria-hidden="true">{{icon:arrow}}</span></a></div></div>
+${nextCard}
 {{> cta-flush}}
 </main>
 {{> footer}}`;
