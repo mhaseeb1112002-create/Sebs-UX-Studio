@@ -204,3 +204,14 @@
 .hk .hk-crumb li+li:before{content:"/";margin-right:8px;opacity:.7}.hk .hk-crumb a{display:inline-block;padding:10px 0;background:none;border-radius:0;color:inherit;text-decoration:underline;text-underline-offset:4px}
 .hk h1,.hk h2,.hk h3{font-family:inherit;color:inherit}
 @media(max-width:900px){.hk .hk-crumb li:not(:nth-last-child(3)){display:none}.hk .hk-crumb li:nth-last-child(3):before{content:"\2190";margin-right:6px}}
+.hk .hk-hero .hk-role{text-align:center;font-size:clamp(16px,1.25vw,19px);line-height:1.4;font-weight:600;margin:10px auto 0}
+.hk .hk-try{padding:clamp(56px,6vw,92px) 0 36px;text-align:center}
+.hk .hk-try p{font-size:clamp(28px,3.2vw,46px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:0 0 26px}
+@media(max-width:640px){
+.hk .hk-cap{flex-direction:column;gap:6px;align-items:flex-start}
+.hk .hk-cap span{text-align:left}
+.hk .hk-hero{height:calc(176vw + 262px)}
+.hk .hk-hero .hk-role{margin-top:12px;max-width:19em}
+}
+@media(min-width:641px) and (max-width:1000px){.hk .hk-hero{aspect-ratio:1440/1420}}
+@media(min-width:1001px) and (max-width:1300px){.hk .hk-hero{aspect-ratio:1440/1210}}
