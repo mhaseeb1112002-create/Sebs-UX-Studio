@@ -26,7 +26,7 @@ const CLARITY_ID = GA_ON && /^[a-z0-9]{6,20}$/.test(CLARITY_RAW) ? CLARITY_RAW :
 const CF_RAW = (process.env.CF_BEACON_TOKEN || '').trim(); // optional: Cloudflare Web Analytics token (cookie-free, counts every visit). Anything but a 32-character token (for example "off") turns it off.
 const CF_TOKEN = /^[a-f0-9]{32}$/.test(CF_RAW) ? CF_RAW : '';
 const CF_ON = !!CF_TOKEN;
-import { BUMP_DATE, BUMP_ROUTES, BUMP2_DATE, BUMP2_ROUTES, BUMP3_DATE, BUMP3_ROUTES, BUMP4_DATE, BUMP4_ROUTES, BUMP5_DATE, BUMP5_ROUTES, BUMP6_DATE, BUMP6_ROUTES } from './lastmod-bump.mjs';
+import { BUMP_DATE, BUMP_ROUTES, BUMP2_DATE, BUMP2_ROUTES, BUMP3_DATE, BUMP3_ROUTES, BUMP4_DATE, BUMP4_ROUTES, BUMP5_DATE, BUMP5_ROUTES, BUMP6_DATE, BUMP6_ROUTES, BUMP7_DATE, BUMP7_ROUTES } from './lastmod-bump.mjs';
 const SITE_DATE = '2026-11-17'; // lastmod for pages without their own date: the last site-wide content change. Pages set their own (guides: published).
 const OWNER_LINK = ADMIN_ON ? ' · <a href="/admin/login/" rel="nofollow">Owner log in</a>' : '';
 const read = p => fs.readFileSync(src(p), 'utf8');
@@ -62,13 +62,31 @@ const consentInit = "try{if(!localStorage.getItem('sebs-consent'))document.docum
 // header navigation: the home page has its own anchor links; every other page shares four links. aria-current marks the section.
 const CHEV = '<svg class="hd-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true" focusable="false" fill="currentColor"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
 const NAV = [['Services', '/services/', 'services'], ['Case studies', '/work/', 'work'], ['Pricing', '#pricing', ''], ['Guides', '/guides/', 'guides'], ['About', '#about', '']];
+// the Services menu: name, what the client gets, price, link
+const SERVICES = [
+  ['UX audit', 'Find the exact step where users quit', 'From $990', '/services/ux-audit/'],
+  ['Redesign sprint', 'Fix the step that costs you most', 'From $3,000', '/services/redesign-sprint/'],
+  ['AI-built product polish', 'Make your rough version feel finished', 'From $1,500', '/services/build-and-polish/'],
+  ['Sebs Growth', 'One problem found and fixed, every month', 'From $1,500 a month', '/services/#monthly'],
+  ['Team coaching', 'Teach your team to find and fix UX problems', '', '/services/team-coaching/'],
+];
 function navFor(route) {
   const cur = route.startsWith('/services/') ? 'services' : route.startsWith('/work/') ? 'work' : route.startsWith('/guides/') ? 'guides' : '';
   const links = NAV.map(([t, h, k]) => [t, h[0] === '#' && route !== '/' ? '/' + h : h, k]);
   const aria = k => (k && k === cur) ? ' aria-current="page"' : '';
+  const here = h => h === route ? ' aria-current="page"' : '';
+  const row = ([t, d, p, h]) => `<li><a class="hd-sl" href="${h}"${here(h)}><span class="hd-st">${t}</span>${p ? `<span class="hd-sp">${p}</span>` : ''}<span class="hd-sd">${d}</span></a></li>`;
+  const list = `<ul class="hd-sv">${SERVICES.map(row).join('')}</ul>`;
+  const all = `<a class="hd-all" href="/services/"${here('/services/')}>See all services</a>`;
+  const free = '<a class="hd-free" href="/start/?need=teardown"><strong>Not sure? Test us first.</strong><span>3 problems marked, free</span></a>';
+  const cls = cur === 'services' ? ' is-cur' : '';
   return {
-    hdnav: links.map(([t, h, k]) => `<a href="${h}"${aria(k)}>${t}</a>`).join(''),
-    hdmenu: links.map(([t, h, k]) => `<a class="hd-mlink" href="${h}"${aria(k)}><span>${t}</span>${CHEV}</a>`).join(''),
+    hdnav: links.map(([t, h, k]) => k === 'services'
+      ? `<div class="hd-dd" data-dd><button type="button" class="hd-ddb${cls}" aria-expanded="false" aria-controls="services-menu">${t}${CHEV}</button><div class="hd-ddp" id="services-menu">${list}<div class="hd-ddf">${free}${all}</div></div></div>`
+      : `<a href="${h}"${aria(k)}>${t}</a>`).join(''),
+    hdmenu: links.map(([t, h, k]) => k === 'services'
+      ? `<button type="button" class="hd-mlink hd-msb${cls}" aria-expanded="false" aria-controls="services-sub"><span>${t}</span>${CHEV}</button><div class="hd-msub" id="services-sub" hidden>${list}<div class="hd-ddf">${free}${all}</div></div>`
+      : `<a class="hd-mlink" href="${h}"${aria(k)}><span>${t}</span>${CHEV}</a>`).join(''),
   };
 }
 // Job 5: the line under the closing-box button. The two HOLD pages keep their current design and copy until 4 January (only the menu changes).
@@ -166,7 +184,7 @@ for (const [from, to] of REDIRECTS) {
   fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>${canon}<meta http-equiv="refresh" content="0; url=${target}">${js}</head><body><p>This page has moved to <a href="${target}">${to}</a>.</p></body></html>\n`);
 }
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /assets/Sebs-Onboarding-KYC-UX-Audit-Checklist.pdf\n${ADMIN_ON ? 'Disallow: /admin/\n' : ''}Sitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${(() => { let d = p.lastmod || SITE_DATE; if (BUMP_ROUTES.has(p.route) && d < BUMP_DATE) d = BUMP_DATE; if (BUMP2_ROUTES.has(p.route) && d < BUMP2_DATE) d = BUMP2_DATE; if (BUMP3_ROUTES.has(p.route) && d < BUMP3_DATE) d = BUMP3_DATE; if (BUMP4_ROUTES.has(p.route) && d < BUMP4_DATE) d = BUMP4_DATE; if (BUMP5_ROUTES.has(p.route) && d < BUMP5_DATE) d = BUMP5_DATE; if (BUMP6_ROUTES.has(p.route) && d < BUMP6_DATE) d = BUMP6_DATE; return d; })()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.route !== '/404' && !p.canonical).map(p => `  <url><loc>${SITE}${p.route}</loc><lastmod>${(() => { let d = p.lastmod || SITE_DATE; if (BUMP_ROUTES.has(p.route) && d < BUMP_DATE) d = BUMP_DATE; if (BUMP2_ROUTES.has(p.route) && d < BUMP2_DATE) d = BUMP2_DATE; if (BUMP3_ROUTES.has(p.route) && d < BUMP3_DATE) d = BUMP3_DATE; if (BUMP4_ROUTES.has(p.route) && d < BUMP4_DATE) d = BUMP4_DATE; if (BUMP5_ROUTES.has(p.route) && d < BUMP5_DATE) d = BUMP5_DATE; if (BUMP6_ROUTES.has(p.route) && d < BUMP6_DATE) d = BUMP6_DATE; if (BUMP7_ROUTES.has(p.route) && d < BUMP7_DATE) d = BUMP7_DATE; return d; })()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
 
 // IndexNow verifies ownership through a public text file at the site root.

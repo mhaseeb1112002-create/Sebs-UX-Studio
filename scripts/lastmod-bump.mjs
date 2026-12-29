@@ -92,3 +92,11 @@ export const BUMP5_ROUTES = new Set([
   "/guides/kyc-drop-off-ux/",
   "/services/ux-audit/"
 ]);
+
+// 29 Dec 2026 batch: offers by customer phase and the monthly plan.
+export const BUMP7_DATE = '2026-12-29';
+export const BUMP7_ROUTES = new Set([
+  "/",
+  "/services/",
+  "/start/"
+]);

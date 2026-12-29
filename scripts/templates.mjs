@@ -117,6 +117,7 @@ export const startBody = `{{> nav}}
           <label><input type="radio" name="service" value="Conversion redesign sprint"><span>Redesign sprint</span></label>
           <label><input type="radio" name="service" value="Product design (new product)"><span>New product design</span></label>
           <label><input type="radio" name="service" value="AI-built product polish"><span>AI product polish</span></label>
+          <label><input type="radio" name="service" value="Monthly growth"><span>Monthly growth</span></label>
           <label><input type="radio" name="service" value="Team coaching"><span>Team coaching</span></label>
           <label><input type="radio" name="service" value="Something else"><span>Something else</span></label>
         </div><p class="err" id="e-service">Please choose one.</p></fieldset>

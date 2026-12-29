@@ -15,11 +15,28 @@
   /* header menu (below 860px): a full-width panel. Escape closes it and returns focus to the button. */
   const mbtn = $('.hd-menu'), mm = $('#site-menu');
   if (mbtn && mm) {
-    const setMenu = (open, back) => { mm.hidden = !open; mbtn.setAttribute('aria-expanded', String(open)); if (open) $('a', mm)?.focus(); else if (back) mbtn.focus(); };
+    const setMenu = (open, back) => { mm.hidden = !open; mbtn.setAttribute('aria-expanded', String(open)); if (open) $('a,button', mm)?.focus(); else if (back) mbtn.focus(); };
     mbtn.addEventListener('click', () => setMenu(mm.hidden));
     addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) setMenu(false, true); });
     addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setMenu(false); });
     $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    const sb = $('.hd-msb', mm), sub = $('#services-sub');
+    if (sb && sub) sb.addEventListener('click', () => { sub.hidden = !sub.hidden; sb.setAttribute('aria-expanded', String(!sub.hidden)); });
+  }
+
+  /* Services menu (above 860px): opens on hover or click. A click keeps it open; a second click, Escape, or a click elsewhere closes it. */
+  const dd = $('[data-dd]');
+  if (dd) {
+    const b = $('.hd-ddb', dd); let pinned = false, timer;
+    dd.classList.add('dd-js');
+    const set = open => { clearTimeout(timer); dd.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); if (!open) pinned = false; };
+    dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+    dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) timer = setTimeout(() => set(false), 200); });
+    b.addEventListener('click', () => { if (pinned) set(false); else { set(true); pinned = true; } });
+    dd.addEventListener('focusout', e => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('is-open')) { const inside = dd.contains(document.activeElement); set(false); if (inside) b.focus(); } });
+    document.addEventListener('pointerdown', e => { if (!dd.contains(e.target)) set(false); });
+    $$('a', dd).forEach(a => a.addEventListener('click', () => set(false)));
   }
 
   /* redesigned pages: sections fade up once when they scroll into view (the hidden state is added here, so the page works without JS) */
@@ -45,6 +62,29 @@
     };
     const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(items.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
     items.forEach(it => io3.observe(it));
+  }
+
+  /* home: why an audit matters. The people who quit turn red, once, when the dots are on screen. Without JS or with reduced motion they are already red. */
+  const why = $('[data-why]');
+  if (why && 'IntersectionObserver' in window && !reduce) {
+    why.classList.add('wy-js');
+    const io5 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { why.classList.add('play'); io5.disconnect(); } }), { threshold: .35 });
+    io5.observe(why);
+  }
+
+  /* home: the price folders stack while you scroll. A tab, or keyboard focus inside a covered folder, brings that folder back to the top. */
+  const folders = $('.fo');
+  if (folders) {
+    const items = $$('.fo-i', folders);
+    const show = i => {
+      let y = folders.getBoundingClientRect().top + scrollY - 88;
+      for (let k = 0; k < i; k++) y += items[k].offsetHeight + parseFloat(getComputedStyle(items[k + 1]).marginTop);
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    items.forEach((it, i) => {
+      $('.fo-tab a', it).addEventListener('click', e => { e.preventDefault(); show(i); });
+      it.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && getComputedStyle(it).position === 'sticky') show(i); });
+    });
   }
 
   /* home: the final illustration plays once, when the green band reaches the middle of the screen */
@@ -397,7 +437,15 @@
     const card = $('#intake-card');
     if (new URLSearchParams(location.search).get('need') === 'teardown') {
       intake.querySelector('input[name=service][value="Free 3-point teardown"]').checked = true;
-      $('.start-time').textContent = 'Send me your sign-up link. I\u2019ll reply within 2 working days with 3 marked screenshots and the fixes.';
+      /* people who come for the free teardown see that promise, not the call */
+      const sc = document.querySelector('.start-copy');
+      if (sc) {
+        sc.querySelector('.eyebrow-g').textContent = 'Free 3-point teardown';
+        sc.querySelector('h1').textContent = 'Send your sign-up link.';
+        sc.querySelector('.start-time').textContent = 'Free. No call needed.';
+        sc.querySelector('.t-lg').textContent = 'I’ll go through your sign-up as a new user, mark 3 problems on your own screens and email them to you.';
+        ['3 marked screenshots on one page', 'In your inbox within 2 working days', 'From me, not a bot. No sales call unless you ask for one'].forEach((s, i) => { const li = sc.querySelectorAll('.start-list li')[i]; if (li) li.lastChild.textContent = s; });
+      }
     }
     const val = {
       name: f => f.value.trim().length > 1,

@@ -6,6 +6,7 @@
 - [UX audit services](https://sebsuxstudio.com/services/ux-audit/): 5-day audit of sign-up and onboarding. Drop-off map, annotated screens, prioritized fix list. $990–$2,500.
 - [All services](https://sebsuxstudio.com/services/): UX audits, redesign sprints, AI-built product polish, team coaching.
 - [Redesign sprint](https://sebsuxstudio.com/services/redesign-sprint/): redesign of the step that loses the most users. $3,000–$8,000, 2–3 weeks.
+- [Sebs Growth, monthly plan](https://sebsuxstudio.com/services/#monthly): one step of the path from sign-up to paying user improved each month. From $1,500 a month, 3-month minimum, then cancel any time.
 
 ## Guides
 - [What is a UX audit?](https://sebsuxstudio.com/guides/what-is-a-ux-audit/): what it includes, an example, how long it takes and what it costs.
