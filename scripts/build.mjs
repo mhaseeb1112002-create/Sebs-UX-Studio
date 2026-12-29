@@ -65,6 +65,7 @@ const NAV = [['Services', '/services/', 'services'], ['Case studies', '/work/', 
 // the Services menu: name, what the client gets, price, link
 const SERVICES = [
   ['UX audit', 'Find the exact step where users quit', 'From $990', '/services/ux-audit/'],
+  ['Fintech UX design', 'For sign-up, KYC, payments and dashboards', '', '/services/fintech-ux-design/'],
   ['Redesign sprint', 'Fix the step that costs you most', 'From $3,000', '/services/redesign-sprint/'],
   ['AI-built product polish', 'Make your rough version feel finished', 'From $1,500', '/services/build-and-polish/'],
   ['Sebs Growth', 'One problem found and fixed, every month', 'From $1,500 a month', '/services/#monthly'],

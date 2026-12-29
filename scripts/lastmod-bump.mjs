@@ -98,5 +98,6 @@ export const BUMP7_DATE = '2026-12-29';
 export const BUMP7_ROUTES = new Set([
   "/",
   "/services/",
-  "/start/"
+  "/start/",
+  "/services/ux-audit/"
 ]);

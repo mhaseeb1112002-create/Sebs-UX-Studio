@@ -72,6 +72,18 @@
     io5.observe(why);
   }
 
+  /* fintech page: five questions. One is open at a time; on wide screens its phone screen shows beside the list. Without JS every answer is open. */
+  const mo = $('[data-moments]');
+  if (mo) {
+    const its = $$('.ff-ql>li', mo), stage = $('.ff-ph', mo);
+    mo.classList.add('ff-js');
+    its.forEach(li => { const c = $('img', li).cloneNode(); c.removeAttribute('loading'); c.alt = ''; stage.append(c); });
+    const pics = $$('img', stage);
+    const pick = i => its.forEach((li, k) => { const on = k === i; li.classList.toggle('is-on', on); pics[k].classList.toggle('is-on', on); $('button', li).setAttribute('aria-expanded', String(on)); });
+    its.forEach((li, i) => $('button', li).addEventListener('click', () => pick(i)));
+    pick(0);
+  }
+
   /* home: the price folders stack while you scroll. A tab, or keyboard focus inside a covered folder, brings that folder back to the top. */
   const folders = $('.fo');
   if (folders) {

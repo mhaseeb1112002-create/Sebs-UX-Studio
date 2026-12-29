@@ -18,6 +18,7 @@ const home = {
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';
 import { pages as cpages, guidesIndex, latestGuidesSection, coverOg, guideLastmod, hubLastmod, contentBody, guidesIndexBody, jsonld as cpJsonld, faqJsonld } from './content-pages.mjs';
+import { fintechFaq } from './fintech-data.mjs';
 const sub = { home: '/', workcurrent: 'aria-current="page"' };
 const work = [];
 for (const [k, label] of filters) {
@@ -41,6 +42,18 @@ const servicesTpl = {
   body: '<<services>>', pageClass: 'cx', vars: { home: '/', workcurrent: '' }, lastmod: '2026-11-27',
   jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
 };
+const fintechUrl = SITE + '/services/fintech-ux-design/';
+const fintechTpl = {
+  route: '/services/fintech-ux-design/', title: 'Fintech UX Design Agency for Apps & Payments | Sebs UX Studio',
+  description: 'Fintech UX design for sign-up, KYC, payments and dashboards. We find the step where customers quit and design the fix. Audits from $990. Free 3-point teardown.',
+  body: '<<fintech>>', pageClass: 'cx', css: 'fintech', vars: { home: '/', workcurrent: '', fintechcal: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ32INOt4NQ-jlcI16lQGxmhzbZtDGwv-fZxmy0i0vkRTPTd_fSq0ubC-Y2jnK8IqYn7hVKk2KGv',
+    fintechfaq: fintechFaq.map(([q, a]) => `<details><summary>${q}<span class="cx-plus" aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('\n') }, lastmod: '2026-12-29',
+  jsonld: [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/'], ['Fintech UX design', '/services/fintech-ux-design/']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'Fintech UX design', serviceType: 'Fintech UX design', url: fintechUrl, areaServed: 'Worldwide', description: 'UX audits, redesign sprints and monthly UX work for fintech sign-up, KYC, payments and dashboards.', provider: { '@id': SITE + '/#organization' } },
+  ],
+  jsonld2: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fintechFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+};
 const sampleTpl = {
   route: '/guides/ux-audit-report-example/', title: 'UX Audit Report Example: Free 10-Page Sample PDF | Sebs UX Studio',
   description: 'UX audit report example: a free 10-page sample PDF with a drop-off map, annotated screens and a prioritized fix list. Use it as a UX audit template.',
@@ -48,4 +61,4 @@ const sampleTpl = {
   og: { src: '/assets/guides/covers/ux-audit-report-example-og.jpg', w: 1200, h: 630, alt: 'Cover of the sample UX audit report for Ovalto, a fictional B2B payments product', type: 'article' },
   jsonld: JSON.parse(fs.readFileSync(new URL('./ux-sample.jsonld', import.meta.url), 'utf8')),
 };
-export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, sampleTpl, guidesTpl, start, privacy, nf];
+export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, fintechTpl, sampleTpl, guidesTpl, start, privacy, nf];
