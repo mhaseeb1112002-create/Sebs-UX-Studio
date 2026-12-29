@@ -459,6 +459,17 @@
         ['3 marked screenshots on one page', 'In your inbox within 2 working days', 'From me, not a bot. No sales call unless you ask for one'].forEach((s, i) => { const li = sc.querySelectorAll('.start-list li')[i]; if (li) li.lastChild.textContent = s; });
       }
     }
+    if (new URLSearchParams(location.search).get('need') === 'consulting') {
+      intake.querySelector('input[name=service][value="UX consulting session"]').checked = true;
+      const sc = document.querySelector('.start-copy');
+      if (sc) {
+        sc.querySelector('.eyebrow-g').textContent = 'UX consulting session';
+        sc.querySelector('h1').textContent = 'What’s the one problem?';
+        sc.querySelector('.start-time').textContent = '$190. 90 minutes, live, on your product.';
+        sc.querySelector('.t-lg').textContent = 'Tell me the problem in one line. I’ll reply within 24 hours with times for your session.';
+        ['Your 3 most important fixes', 'A one-page summary the next working day', '$190 off if you book an audit within 30 days'].forEach((s, i) => { const li = sc.querySelectorAll('.start-list li')[i]; if (li) li.lastChild.textContent = s; });
+      }
+    }
     const val = {
       name: f => f.value.trim().length > 1,
       email: f => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()),

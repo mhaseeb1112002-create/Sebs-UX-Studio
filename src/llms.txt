@@ -4,6 +4,7 @@
 
 ## Services
 - [UX audit services](https://sebsuxstudio.com/services/ux-audit/): 5-day audit of sign-up and onboarding. Drop-off map, annotated screens, prioritized fix list. $990–$2,500.
+- [UX consulting](https://sebsuxstudio.com/services/ux-consulting/): 90-minute live session on your own product, three fixes and a one-page summary. $190, taken off a UX audit booked within 30 days.
 - [Fintech UX design](https://sebsuxstudio.com/services/fintech-ux-design/): UX for fintech sign-up, KYC, payments and dashboards. Audits from $990, redesign sprints from $3,000.
 - [All services](https://sebsuxstudio.com/services/): UX audits, redesign sprints, AI-built product polish, team coaching.
 - [Redesign sprint](https://sebsuxstudio.com/services/redesign-sprint/): redesign of the step that loses the most users. $3,000–$8,000, 2–3 weeks.

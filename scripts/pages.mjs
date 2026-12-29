@@ -18,6 +18,7 @@ const home = {
 import { cases, filters, order } from './cases-data.mjs';
 import { workBody, caseBody, notFoundBody, startBody, privacyBody } from './templates.mjs';
 import { pages as cpages, guidesIndex, latestGuidesSection, coverOg, guideLastmod, hubLastmod, contentBody, guidesIndexBody, jsonld as cpJsonld, faqJsonld } from './content-pages.mjs';
+import { consultingFaq } from './consulting-data.mjs';
 import { fintechFaq } from './fintech-data.mjs';
 const sub = { home: '/', workcurrent: 'aria-current="page"' };
 const work = [];
@@ -54,6 +55,18 @@ const fintechTpl = {
   ],
   jsonld2: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fintechFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 };
+const consultingUrl = SITE + '/services/ux-consulting/';
+const consultingTpl = {
+  route: '/services/ux-consulting/', title: 'UX Consulting Services: 90-Minute Live Session | Sebs UX Studio',
+  description: 'UX consulting on your own product. Bring one problem to a 90-minute live session and leave with three fixes. $190, taken off a UX audit within 30 days.',
+  body: '<<consulting>>', pageClass: 'cx', css: 'consulting', lastmod: '2026-12-29',
+  vars: { home: '/', workcurrent: '', consultingfaq: consultingFaq.map(([q, a]) => `<details><summary>${q}<span class="cx-plus" aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('\n') },
+  jsonld: [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Services', '/services/'], ['UX consulting', '/services/ux-consulting/']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'UX consulting session', serviceType: 'UX consulting', url: consultingUrl, areaServed: 'Worldwide', description: 'A 90-minute live UX consulting session on your own product, with a one-page summary of the three most important fixes.', provider: { '@id': SITE + '/#organization' }, offers: { '@type': 'Offer', price: '190', priceCurrency: 'USD', url: consultingUrl } },
+  ],
+  jsonld2: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: consultingFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+};
 const sampleTpl = {
   route: '/guides/ux-audit-report-example/', title: 'UX Audit Report Example: Free 10-Page Sample PDF | Sebs UX Studio',
   description: 'UX audit report example: a free 10-page sample PDF with a drop-off map, annotated screens and a prioritized fix list. Use it as a UX audit template.',
@@ -61,4 +74,4 @@ const sampleTpl = {
   og: { src: '/assets/guides/covers/ux-audit-report-example-og.jpg', w: 1200, h: 630, alt: 'Cover of the sample UX audit report for Ovalto, a fictional B2B payments product', type: 'article' },
   jsonld: JSON.parse(fs.readFileSync(new URL('./ux-sample.jsonld', import.meta.url), 'utf8')),
 };
-export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, fintechTpl, sampleTpl, guidesTpl, start, privacy, nf];
+export default [home, ...work, ...caseTpl, ...contentTpl, servicesTpl, fintechTpl, consultingTpl, sampleTpl, guidesTpl, start, privacy, nf];
